@@ -4,6 +4,8 @@
       <app-link v-if="onlyOneChild.meta" :to="resolvePath(onlyOneChild.path, onlyOneChild.query)">
         <el-menu-item :index="resolvePath(onlyOneChild.path)" :class="{'submenu-title-noDropdown':!isNest}">
           <item :icon="onlyOneChild.meta.icon||(item.meta&&item.meta.icon)" :title="onlyOneChild.meta.title" />
+           <!-- <img src="../../../assets/images//flex1.png" alt=""> -->
+            <!-- <span>{{ onlyOneChild.meta.title }}</span> -->
         </el-menu-item>
       </app-link>
     </template>
@@ -18,7 +20,7 @@
         :is-nest="true"
         :item="child"
         :base-path="resolvePath(child.path)"
-        class="nest-menu"
+        class="c"
       />
     </el-submenu>
   </div>
@@ -97,3 +99,17 @@ export default {
   }
 }
 </script>
+<style>
+.c{
+  width: 50% !important;
+  float: left;
+}
+.c  .svg-icon{
+    display: none;
+  }
+.el-menu-item{
+  
+  padding: 0px !important;
+  padding-left: 20px !important;
+}
+</style>

@@ -1,0 +1,231 @@
+<template>
+    <div class="content">
+        <div class="topbox">
+            <span class="title">充电用户</span>
+        </div>
+        <div  class="echboxright">
+          <div class="t1">
+            <div class="echart" id="mychart" :style="myChartStyle"></div>
+            <div class="t3">
+              <img src="../../assets/images/chatday.png" alt="">
+              <span>昨日新增</span>
+            </div>
+          </div>
+          <div class="t2">
+            <div class="linebox">
+              <span class="linewx"></span>
+              <span class="name">小程序</span>
+              <span class="lineapp"></span>
+              <span class="name">APP</span>
+            </div>
+            <div class="usernum">
+              <span>昨日充电用户数：30人</span>
+              <span>昨日充电用户新增：5人</span>
+            </div>
+          </div>
+        </div>
+        
+        <div  class="echboxright">
+          <div class="t1">
+            <div class="echart" id="mychart1" :style="myChartStyle"></div>
+            <div class="t3">
+              <img src="../../assets/images/chats.png" alt="">
+              <span>本月新增</span>
+            </div>
+          </div>
+          <div class="t2">
+            <div class="linebox">
+              <span class="linewx"></span>
+              <span class="name">小程序</span>
+              <span class="lineapp"></span>
+              <span class="name">APP</span>
+            </div>
+            <div class="usernum">
+              <span>本月充电用户数：30人</span>
+              <span>本月充电用户新增：5人</span>
+            </div>
+          </div>
+        </div>
+    </div>
+    </template>
+    
+    <script>
+    import * as echarts from "echarts";
+  export default {
+    data() {
+      return {
+        myChart: {},
+        myChart1:{},
+        pieName: [],
+        myChartStyle: { float: "left", width: "200px", height: "200px" } //图表样式
+      };
+    },
+    mounted() {
+      this.initEcharts();
+    },
+    methods: {
+      initEcharts() {
+        // 饼图
+        const option = {
+            tooltip: {
+    trigger: 'item'
+  },
+  legend: {
+    top: '5%',
+    left: 'center',
+    show: false
+  },
+  series: [
+    {
+      name: '充电用户',
+      type: 'pie',
+      radius: ['50%', '80%'],
+      avoidLabelOverlap: false,
+      label: {
+        show: false,
+        position: 'center'
+      },
+      color: ['#7E8E7E', '#D4D9D7'],
+      tooltip: {
+        // formatter: '{a} <br/>{b}: {c} 占比({d}%)'
+        formatter: '{b}: {c}人 <br/>占比({d}%)'
+      },
+      emphasis: {
+        label: {
+          show: false,
+          fontSize: 12,
+          fontWeight: 'bold'
+        }
+      },
+      labelLine: {
+        show: false
+      },
+      data: [
+        { value: 1048, name: '小程序用户' },
+        { value: 735, name: 'APP用户' }
+      ]
+    }
+  ]
+        };
+        console.log(this.seriesData);
+        this.myChart = echarts.init(document.getElementById("mychart"));
+        this.myChart.setOption(option);
+        //随着屏幕大小调节图表
+        window.addEventListener("resize", () => {
+          this.myChart.resize();
+        });
+
+        
+        this.myChart1 = echarts.init(document.getElementById("mychart1"));
+        this.myChart1.setOption(option);
+        //随着屏幕大小调节图表
+        window.addEventListener("resize", () => {
+          this.myChart1.resize();
+        });
+      }
+    }
+  };
+   
+    </script>
+    
+    <style lang="scss" scoped>
+    .content{
+        background: #ffffff;
+        height: 506px;
+    border-radius: 4px;
+    margin-top: 10px;
+    }
+    .topbox{
+        width: 100%;
+        height: 70px;
+        padding: 18px 20px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        .title{
+            font-weight: 500;
+            font-size: 18px;
+            color: #000000;
+        }
+    }
+    .echboxright{
+      display: flex;
+      width: 100%;
+      .t1{
+        width: 200px;
+        height: 200px;
+        position: relative;
+      }
+      .t3{
+        width: 100px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: calc(50% - 12px);
+        left: 50px;
+        span{
+          font-weight: 500;
+font-size: 14px;
+color: #000000;
+        }
+        img{
+          width: 14px;
+          height: 14px;
+          margin-right: 10px;
+        }
+      }
+    
+      .t2{
+        width: calc(100% - 220px);
+        .linebox{
+          display: flex;
+          height: 65px;
+          align-items: center;
+          .name{
+            font-weight: 500;
+            font-size: 14px;
+            color: #333333;
+          }
+          .linewx{
+            width: 30px;
+            height: 2px;
+            background: #7E8E7E;
+            margin: 0px 9px;
+          }
+          .lineapp{
+            width: 30px;
+            height: 2px;
+            background: #D4D9D7;
+            margin: 0px 9px 0px 27px;
+          }
+        }
+        .usernum{
+          width: 100%;
+          padding: 0px 16px;
+          background-color: #f5f5f5;
+          height: 105px;
+          padding-top: 12px;
+          box-sizing: border-box;
+          span{
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            color: #333333;
+            line-height: 40px;
+          }
+        }
+      }
+    }
+    </style>
+
+
+
+
+
+
+
+
+
+      

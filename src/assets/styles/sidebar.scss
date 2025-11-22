@@ -5,6 +5,7 @@
     transition: margin-left .28s;
     margin-left: $base-sidebar-width;
     position: relative;
+    background-color: #f5f5f5;
   }
 
   .sidebarHide {
@@ -15,7 +16,8 @@
     -webkit-transition: width .28s;
     transition: width 0.28s;
     width: $base-sidebar-width !important;
-    background-color: $base-menu-background;
+    // background-color: $base-menu-background !important;
+    background-color: #f5f5f5 !important;
     height: 100%;
     position: fixed;
     font-size: 0px;
@@ -24,8 +26,8 @@
     left: 0;
     z-index: 1001;
     overflow: hidden;
-    -webkit-box-shadow: 2px 0 6px rgba(0,21,41,.35);
-    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.1);
+    // -webkit-box-shadow: 2px 0 6px rgba(0,21,41,.35);
+    // box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.1);
 
     // reset element-ui css
     .horizontal-collapse-transition {
@@ -42,11 +44,16 @@
 
     .el-scrollbar {
       height: 100%;
+      background-color: #ffffff;
     }
 
     &.has-logo {
       .el-scrollbar {
-        height: calc(100% - 50px);
+        width: calc(100% - 20px);
+        margin-left: 10px;
+        margin-top: 10px;
+        height: calc(100% - 70px);
+        border-radius: 8px;
       }
     }
 
@@ -90,7 +97,8 @@
 
     & .nest-menu .el-submenu>.el-submenu__title,
     & .el-submenu .el-menu-item {
-      min-width: $base-sidebar-width !important;
+      // min-width: $base-sidebar-width !important;
+      min-width: 100px !important;
 
       &:hover {
         background-color: rgba(0, 0, 0, 0.06) !important;
@@ -109,11 +117,11 @@
 
   .hideSidebar {
     .sidebar-container {
-      width: 54px !important;
+      width: 74px !important;
     }
 
     .main-container {
-      margin-left: 54px;
+      margin-left: 74px;
     }
 
     .submenu-title-noDropdown {
@@ -192,6 +200,7 @@
 
 // when menu collapsed
 .el-menu--vertical {
+  max-width: 200px !important;
   &>.el-menu {
     .svg-icon {
       margin-right: 16px;

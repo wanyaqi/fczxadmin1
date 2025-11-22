@@ -18,3 +18,52 @@ export default {
   display: none;
 }
 </style>
+<style lang="scss">
+	@font-face {
+			font-family: 'PingFang SC';
+			src: url('https://img.sxfczx.com/PINGFANG%20MEDIUM_DOWNCC.OTF') format('truetype');
+			font-weight: normal;
+			font-style: normal;
+		}
+  
+.searchboxlist .el-input__inner {
+    padding-left: 80px !important;
+}
+.searchboxlist .el-select--medium{
+  width: 100% !important;
+}
+.listtooltip{
+  color: red !important;
+  box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.29);
+}
+/* 修改提示信息的背景色 */
+.listtooltip{
+  background: #ffffff !important; /* 自定义背景颜色 */
+  border-color: #f5f5f5 !important; /* 自定义边框颜色 */
+  color: red !important;
+}
+
+/* 修改提示信息的文字颜色 */
+.listtooltip .popper__arrow, /* 箭头颜色 */
+.listtooltip .popper__arrow::after {
+  border-top-color: #f5f5f5 !important; /* 箭头颜色 */
+}
+
+.listtooltip .el-tooltip__popper__content {
+  color: red !important; /* 自定义文字颜色 */
+}
+
+.dialogclass{
+    padding: 0px;
+    width: 292px;
+    .el-dialog__header{
+        padding: 0px !important;
+    }
+    .el-dialog__body{
+        padding: 0px;
+    }
+    .el-dialog__headerbtn{
+        display: none;
+    }
+}
+</style>

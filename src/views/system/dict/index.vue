@@ -242,6 +242,9 @@ export default {
   methods: {
     /** 查询字典类型列表 */
     getList() {
+      console.log(this.queryParams)
+      console.log(this.dateRange)
+      console.log(this.addDateRange(this.queryParams, this.dateRange))
       this.loading = true
       listType(this.addDateRange(this.queryParams, this.dateRange)).then(response => {
           this.typeList = response.rows

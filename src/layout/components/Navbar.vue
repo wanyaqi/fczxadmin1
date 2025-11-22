@@ -8,8 +8,10 @@
     <div class="right-menu">
       <template v-if="device!=='mobile'">
         <search id="header-search" class="right-menu-item" />
-
-        <el-tooltip content="源码地址" effect="dark" placement="bottom">
+        <div class="right-menu-item">
+            <i class="el-icon-s-comment"></i>
+          </div>
+        <!-- <el-tooltip content="源码地址" effect="dark" placement="bottom">
           <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />
         </el-tooltip>
 
@@ -21,24 +23,51 @@
 
         <el-tooltip content="布局大小" effect="dark" placement="bottom">
           <size-select id="size-select" class="right-menu-item hover-effect" />
-        </el-tooltip>
+        </el-tooltip> -->
 
       </template>
-
-      <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="hover">
+      <div class="right-menu-item" style="padding-right: 0px;">
+        <span style="font-size: 14px;color: #333333;line-height: 46px;">2025年11月10日，欢迎回来</span>
+        <span style="margin-left: 8px;font-size: 14px;color: #333333;line-height: 50px;">|</span>
+      </div>
+      <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="hover" style="">
         <div class="avatar-wrapper">
-          <img :src="avatar" class="user-avatar">
-          <span class="user-nickname"> {{ nickName }} </span>
+          <!-- <img :src="avatar" class="user-avatar"> -->
+          <!-- <span class="user-nickname"> {{ nickName }} </span> -->
+          <span class="user-nickname">山西即刻行新能源科技有限公司 </span>
         </div>
         <el-dropdown-menu slot="dropdown">
           <router-link to="/user/profile">
-            <el-dropdown-item>个人中心</el-dropdown-item>
+            <!-- <el-dropdown-item>个人中心</el-dropdown-item> -->
+            <div class="openuser">
+              <img :src="avatar" class="user-avatar">
+              <div>
+                <span>山西即刻行新能源科技有限公司</span>
+                <span>ID:2655455444</span>
+              </div>
+            </div>
           </router-link>
+          <div class="frbox">
+            <span>官方账号</span>
+            <span>183****5061</span>
+            <span class="t1">主账号</span>
+          </div>
+          <div class="companyinfo">
+            <div class="t1">企业信息</div>
+            <div class="t2">
+              <span class="t3">法人(负责人)</span>
+              <span class="t4">路文波</span>
+            </div>
+            <div class="t2">
+              <span class="t3">身份证/组织机构代码</span>
+              <span class="t4">MA0L4BBY6</span>
+            </div>
+          </div>
           <el-dropdown-item @click.native="setLayout" v-if="setting">
             <span>布局设置</span>
           </el-dropdown-item>
           <el-dropdown-item divided @click.native="logout">
-            <span>退出登录</span>
+            <span style="text-align: center;display: block;">退出登录</span>
           </el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
@@ -95,7 +124,7 @@ export default {
       this.$emit('setLayout')
     },
     logout() {
-      this.$confirm('确定注销并退出系统吗？', '提示', {
+      this.$confirm('确定退出登录吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
@@ -115,7 +144,7 @@ export default {
   overflow: hidden;
   position: relative;
   background: #fff;
-  box-shadow: 0 1px 4px rgba(0,21,41,.08);
+  // box-shadow: 0 1px 4px rgba(0,21,41,.08);
 
   .hamburger-container {
     line-height: 46px;
@@ -159,7 +188,7 @@ export default {
       height: 100%;
       font-size: 18px;
       color: #5a5e66;
-      vertical-align: text-bottom;
+      // vertical-align: text-bottom;
 
       &.hover-effect {
         cursor: pointer;
@@ -173,13 +202,15 @@ export default {
 
     .avatar-container {
       margin-right: 0px;
-      padding-right: 0px;
-
+      padding-right: 20px;
+      line-height: 50px;
       .avatar-wrapper {
-        margin-top: 10px;
-        right: 8px;
+        margin-top: 0px;
+        right: 0px;
         position: relative;
-
+        display: flex;
+        align-items: center;
+      line-height: 50px;
         .user-avatar {
           cursor: pointer;
           width: 30px;
@@ -189,10 +220,15 @@ export default {
 
         .user-nickname{
           position: relative;
-          bottom: 10px;
+          bottom: 0px;
+          height: 50px;
+          line-height: 50px;
           left: 2px;
+          display: block;
           font-size: 14px;
-          font-weight: bold;
+          // font-weight: bold;
+          font-size: 14px;
+color: #333333;
         }
 
         .el-icon-caret-bottom {
@@ -203,6 +239,87 @@ export default {
           font-size: 12px;
         }
       }
+    }
+  }
+}
+.welcome{
+  display: inline-block;
+  height: 50px;
+  margin-top: 0px;
+  span{
+    // line-height: 50px;
+    font-size: 14px;
+    color: #333333;
+  }
+}
+.openuser{
+  display: flex;
+  align-items: center;
+  width: 270px;
+  height: 50px;
+  background: #F5F5F5;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  img{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+  div{
+    span{
+      display: block;
+      font-size: 14px;
+      color: #333333;
+    }
+  }
+}
+.frbox{
+  height: 42px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #EBEEF5;
+  padding-left: 11px;
+  box-sizing: border-box;
+  span{
+    font-size: 14px;
+    color: #333333;
+    margin-right: 13px;
+  }
+  .t1{
+    display: inline-block;
+    height: 19px;
+    background: #F5F5F5;
+    border-radius: 2px;
+    font-size: 14px;
+    color: #F56D1C;
+    font-weight: 500;
+    padding: 0px 5px;
+    margin-right: 0px;
+  }
+}
+.companyinfo{
+  box-sizing: border-box;
+  padding: 8px 0px 3px 11px;
+  span{
+    line-height: 30px;
+  }
+  .t1{
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+    line-height: 30px;
+  }
+  .t2{
+    display: flex;
+    .t3{     
+      font-size: 14px;
+      color: #898B8F;
+    }
+    .t4{
+      font-size: 14px;
+      margin-left: 10px;
+      color: #333333;
     }
   }
 }

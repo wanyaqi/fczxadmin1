@@ -71,13 +71,16 @@ export default {
 .hasTagsView {
   .app-main {
     /* 84 = navbar + tags-view = 50 + 34 */
-    min-height: calc(100vh - 84px);
+    min-height: calc(100vh - 120px);
   }
 
   .fixed-header + .app-main {
-    margin-top: 84px;
-    height: calc(100vh - 84px);
+    margin-top: 120px;
+    height: calc(100vh - 130px);
+    border-radius: 8px;
     min-height: 0px;
+    width: calc(100% - 10px);
+    background-color: #ffffff;
   }
 }
 </style>

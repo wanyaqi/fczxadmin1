@@ -9,6 +9,7 @@
                 :text-color="settings.sideTheme === 'theme-dark' ? variables.menuColor : variables.menuLightColor"
                 :unique-opened="true"
                 :active-text-color="settings.theme"
+                :default-openeds="activeMenuarr"
                 :collapse-transition="false"
                 mode="vertical"
             >
@@ -51,6 +52,15 @@ export default {
         },
         isCollapse() {
             return !this.sidebar.opened
+        },
+        activeMenuarr() {
+            // console.log(this.$store.getters.sidebarRouters)
+            const route = this.$store.getters.sidebarRouters
+            let arr = route.map((item,index) => {
+                return item.path
+            })            
+             console.log('route', arr)
+            return arr
         }
     }
 }
