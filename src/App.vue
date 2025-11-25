@@ -56,6 +56,8 @@ export default {
 .dialogclass{
     padding: 0px;
     width: 292px;
+    border-radius: 4px !important;
+    overflow: hidden;
     .el-dialog__header{
         padding: 0px !important;
     }
@@ -65,5 +67,16 @@ export default {
     .el-dialog__headerbtn{
         display: none;
     }
+}
+.inforight .el-radio{
+  margin-right: 15px;
+}
+.loadingbox{
+  width: 100%;
+  img{
+    width: 300px;
+    margin: 100px auto;
+    margin-left: calc(50% - 150px);
+  }
 }
 </style>

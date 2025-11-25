@@ -23,7 +23,7 @@
                     </div>
                 </el-col>
                 <el-col :span="12">
-                    <div class="occupynameleft">
+                    <div class="occupynameleft leftblue">
                         <span class="t1">今日占位时长</span>
                         <div class="t2">
                             <span>12:25:</span>
@@ -45,13 +45,20 @@
                     <div style="width: 100%;height: 10px;background-color: #ffffff;"></div>
                     <div class="topheaderpos">
                         <el-row :gutter="10">
-                            <el-col :span="4"><span>电站信息</span></el-col>
-                            <el-col :span="3"><span>占位信息</span></el-col>
-                            <el-col :span="4"><span>用户昵称</span></el-col>
-                            <el-col :span="3"><span>插枪时间</span></el-col>
-                            <el-col :span="3"><span>交易信息</span></el-col>
-                            <el-col :span="3"><span>占位时长</span></el-col>
-                            <el-col :span="4"><span>操作</span></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">电站信息</span><span class="t2"></span></div></el-col>
+                            <el-col :span="3">
+                                <div class="linerig"><span class="t1">占位信息</span><span class="t2"></span></div></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">用户昵称</span><span class="t2"></span></div></el-col>
+                            <el-col :span="3">
+                                <div class="linerig"><span class="t1">插枪时间</span><span class="t2"></span></div></el-col>
+                            <el-col :span="3">
+                                <div class="linerig"><span class="t1">交易信息</span><span class="t2"></span></div></el-col>
+                            <el-col :span="3">
+                                <div class="linerig"><span class="t1">占位时长</span><span class="t2"></span></div></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">操作</span></div></el-col>
                         </el-row>
                     </div>
                 </div>
@@ -217,12 +224,26 @@ export default {
         box-sizing: border-box;
     }
 
-    span {
+   
+    .linerig{
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;    
+    .t1{
         display: block;
         line-height: 42px;
         font-weight: 500;
         font-size: 14px;
         color: #000000;
+        }
+        .t2{
+            width: 1px;
+            height: 16px;
+            display: block;
+            background: #C2C3C5;
+            margin-left: auto;
+        }
     }
 }
 
@@ -338,6 +359,9 @@ margin-left: 5px;
                 text-align: center;
             }
         }
+    }
+    .leftblue{
+        background: linear-gradient(0deg, #FFFFFF, #EFF6FE);
     }
 }
 .ordernum {

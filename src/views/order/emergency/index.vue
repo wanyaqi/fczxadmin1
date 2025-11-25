@@ -77,12 +77,18 @@
                     <div style="width: 100%;height: 10px;background-color: #ffffff;"></div>
                     <div class="topheaderpos">
                         <el-row :gutter="10">
-                            <el-col :span="4"><span>故障提醒</span></el-col>
-                            <el-col :span="5"><span>故障名称</span></el-col>
-                            <el-col :span="4"><span>故障时间</span></el-col>
-                            <el-col :span="3"><span>故障等级</span></el-col>
-                            <el-col :span="4"><span>所属电站</span></el-col>
-                            <el-col :span="4"><span>详情</span></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">故障提醒</span><span class="t2"></span></div></el-col>
+                            <el-col :span="5">
+                                <div class="linerig"><span class="t1">故障名称</span><span class="t2"></span></div></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">故障时间</span><span class="t2"></span></div></el-col>
+                            <el-col :span="3">
+                                <div class="linerig"><span class="t1">故障等级</span><span class="t2"></span></div></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">所属电站</span><span class="t2"></span></div></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">详情</span></div></el-col>
                         </el-row>
                     </div>
                 </div>
@@ -280,12 +286,25 @@ export default {
         box-sizing: border-box;
     }
 
-    span {
+    .linerig{
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;    
+    .t1{
         display: block;
         line-height: 42px;
         font-weight: 500;
         font-size: 14px;
         color: #000000;
+        }
+        .t2{
+            width: 1px;
+            height: 16px;
+            display: block;
+            background: #C2C3C5;
+            margin-left: auto;
+        }
     }
 }
 

@@ -13,10 +13,10 @@
       </el-col>
     </el-row>
     <el-row :gutter="10">
-      <el-col :xs="24" :sm="24" :md="12" :lg="16">
+      <el-col :xs="24" :sm="24" :md="24" :lg="16">
         <chargedata></chargedata>
       </el-col>
-      <el-col :xs="24" :sm="24" :md="12" :lg="8">
+      <el-col :xs="24" :sm="24" :md="24" :lg="8">
         <chargeechart></chargeechart>
       </el-col>
     </el-row>

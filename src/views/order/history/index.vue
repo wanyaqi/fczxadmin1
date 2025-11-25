@@ -179,23 +179,30 @@
                 <span class="t2">共300条信息 | 微信小程序 200条 | 蜂潮智行APP 100条 | 会员订单 100条 | 机构订单 10条</span>
             </div>
             <div>
-                <div class="topheader">
+                <!-- <div class="topheader">
                     <div style="width: 100%;height: 10px;background-color: #ffffff;"></div>
                     <div class="topheaderpos">
                         <el-row :gutter="10">
-                            <el-col :span="5"><span>订单信息</span></el-col>
-                            <el-col :span="5"><span>电站信息</span></el-col>
-                            <el-col :span="4"><span>用户信息</span></el-col>
-                            <el-col :span="4"><span>充电信息</span></el-col>
-                            <el-col :span="4"><span>结算信息</span></el-col>
-                            <el-col :span="2"><span>详情</span></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">订单信息</span><span class="t2"></span></div>
+                            </el-col>
+                            <el-col :span="5">
+                                <div class="linerig"><span class="t1">电站信息</span><span class="t2"></span></div></el-col>
+                            <el-col :span="5">
+                                <div class="linerig"><span class="t1">用户信息</span><span class="t2"></span></div></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">充电信息</span><span class="t2"></span></div></el-col>
+                            <el-col :span="4">
+                                <div class="linerig"><span class="t1">结算信息</span><span class="t2"></span></div></el-col>
+                            <el-col :span="2">
+                                <div class="linerig"><span class="t1">详情</span></div></el-col>
                         </el-row>
                     </div>
-                </div>
+                </div> -->
                 <div class="listboxstawm">
-                    <div v-for="i in 10" :key="i" class="listboxsta">
+                    <!-- <div v-for="i in 10" :key="i" class="listboxsta"> -->
                         <orderitem></orderitem>
-                    </div>
+                    <!-- </div> -->
                 </div>
                 <div style="width: 100%;height: 45px;"></div>
                 <div class="pagination">
@@ -313,13 +320,25 @@ export default {
         padding-right: 20px;
         box-sizing: border-box;
     }
-
-    span {
+    .linerig{
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;    
+    .t1{
         display: block;
         line-height: 42px;
         font-weight: 500;
         font-size: 14px;
         color: #000000;
+        }
+        .t2{
+            width: 1px;
+            height: 16px;
+            display: block;
+            background: #C2C3C5;
+            margin-left: auto;
+        }
     }
 }
 
@@ -351,7 +370,7 @@ export default {
 
         :hover {
             // background: red;
-            background: linear-gradient(0deg, #FFFFFF, #FFF9F7);
+            // background: linear-gradient(0deg, #FFFFFF, #FFF9F7);
         }
     }
 }
