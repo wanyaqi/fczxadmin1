@@ -42,7 +42,7 @@
             <div class="openuser">
               <img :src="avatar" class="user-avatar">
               <div>
-                <span>山西即刻行新能源科技有限公司</span>
+                <span>山西即刻行新能源科技有限公司{{ id }}</span>
                 <span>ID:2655455444</span>
               </div>
             </div>
@@ -103,7 +103,8 @@ export default {
       'sidebar',
       'avatar',
       'device',
-      'nickName'
+      'nickName',
+      'id'
     ]),
     setting: {
       get() {

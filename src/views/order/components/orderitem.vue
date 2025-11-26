@@ -1,7 +1,7 @@
 <template>
-    <div class="content" style="width: 100%;">
-        <el-table :data="tableData"  style="width: 100%"  :header-cell-style="tableRowClassName">
-            <el-table-column fixed label="订单信息" width="260">
+    <div class="content tablestyle" style="width: 100%;">
+        <el-table  v-loading="loadingtype" :data.sync="tabledata"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+            <el-table-column label="订单信息" width="290">
                 <template slot-scope="scope">
                     <div class="listflexbox">
                         <div>
@@ -16,15 +16,16 @@
                         </div>
                         <div>
                             <strong>充电单号：</strong>
-                            <span>2411041103589601</span>
+                            <span>{{scope.row.orderNumber}}</span>
                         </div>
                         <div>
                             <strong>登录账号：</strong>
-                            <span>176****3504</span>
+                            <span>{{scope.row.user?scope.row.user.replace(/.(?=.{4})/g,'*'):'-'}}</span>
                         </div>
                         <div>
                             <strong>充电方式：</strong>
-                            <span>蜂潮智行-APP</span>
+                            <span>
+                                <dict-tag :options="dict.type.charging_method" :value="scope.row.chargingMethod"/></span>
                         </div>
                     </div>
                 </template>
@@ -34,19 +35,19 @@
                     <div class="listflexbox">
                         <div>
                             <strong>电站名称：</strong>
-                            <span>乐聪即刻行充电站(星瑞众创)</span>
+                            <span>{{scope.row.stationName}}</span>
                         </div>
                         <div>
                             <strong>运营商：</strong>
-                            <span>乐聪（山西）智能科技有限公司</span>
+                            <span>{{scope.row.merchantName}}</span>
                         </div>
                         <div>
                             <strong>终端名称：</strong>
-                            <span>XRZC006-B</span>
+                            <span>{{scope.row.gunName}}</span>
                         </div>
                         <div>
                             <strong>设备类型：</strong>
-                            <span>直流</span>
+                            <span><dict-tag :options="dict.type.deviceld_type" :value="scope.row.deviceId"/></span>
                         </div>
                     </div>
                 </template>
@@ -57,16 +58,16 @@
                     <div class="listflexbox">
                         <div>
                             <strong>企业名称：</strong>
-                            <span>-</span>
+                            <span>{{scope.row.companyName?scope.row.companyName:'-'}}</span>
                         </div>
                         <div>
                             <strong>用户昵称：</strong>
-                            <strong style="color: #333333;">蜂潮智行_bR7Ho</strong>
-                            <span style="color: #F56D1C;margin-left: 5px;">VIP 1</span>
+                            <strong style="color: #333333;">{{scope.row.nickName?scope.row.nickName:'-'}}</strong>
+                            <span v-if="scope.row.level!=0" style="color: #F56D1C;margin-left: 5px;">VIP {{scope.row.level}}</span>
                         </div>
                         <div>
                             <strong>车牌号：</strong>
-                            <span>晋ADU1230</span>
+                            <span>{{scope.row.licensePlate?scope.row.licensePlate:'-'}}</span>
                         </div>
                         <div>
                             <strong>VIN码：</strong>
@@ -80,19 +81,19 @@
                     <div class="listflexbox">
                         <div>
                             <strong>充电已充：</strong>
-                            <span>65 分钟</span>
+                            <span>{{scope.row.durationMinute}}分钟</span>
                         </div>
                         <div>
                             <strong>起始SOC：</strong>
-                            <span>21%</span>
+                            <span>{{scope.row.startSoc}}%</span>
                         </div>
                         <div>
                             <strong>结束SOC：</strong>
-                            <span>99%</span>
+                            <span>{{scope.row.endSoc}}%</span>
                         </div>
                         <div>
                             <strong>开始充电：</strong>
-                            <span>2025-11-12 17:43:15</span>
+                            <span>{{ scope.row.startTime?parseTime(scope.row.startTime):'-' }}</span>
                         </div>
                     </div>
                 </template>
@@ -102,19 +103,22 @@
                     <div class="listflexbox">
                         <div>
                             <strong>订单金额：</strong>
-                            <span>50.00</span>
+                            <span>{{scope.row.chargePrice}}</span>
                         </div>
                         <div>
                             <strong>订单折扣：</strong>
-                            <span>9折</span>
+                            <span>{{ scope.row.rValue?'+'+scope.row.rValue+'折':'-' }}</span>
                         </div>
                         <div>
                             <strong>支付时间：</strong>
-                            <span>2025-11-11 17:43:15</span>
+                            <span>{{ scope.row.payTime?parseTime(scope.row.payTime):'-' }}</span>
                         </div>
                         <div>
                             <strong>支付方式：</strong>
-                            <span>微信支付</span>
+                            <span>
+                                <dict-tag :options="dict.type.pay_mode" :value="scope.row.payMode"/>
+                                
+                            </span>
                         </div>
                     </div>
                 </template>
@@ -125,120 +129,7 @@
                 </template>
             </el-table-column>
         </el-table>
-        <!-- <el-row :gutter="10">
-            <el-col :span="4">
-                <div class="listflexbox">
-                    <div>
-                        <strong>订单状态：</strong>
-                        <span style="color: #F56D1C;">进行中</span>
-                        <span style="color: red;margin-right: 5px;" class="actsta">进行中-异常订单</span>
-                        <el-tooltip class="item" popper-class="listtooltip" :toopstyle="toopstyle" content="当前订单在[实时订单]已超过5个小时未结束" placement="top"  effect="light">
-                            <i class="el-icon-question" style="color: #F56D1C;"></i>
-                        </el-tooltip>
-                        
-                    </div>
-                    <div>
-                        <strong>充电单号：</strong>
-                        <span>2411041103589601</span>
-                    </div>
-                    <div>
-                        <strong>登录账号：</strong>
-                        <span>176****3504</span>
-                    </div>
-                    <div>
-                        <strong>充电方式：</strong>
-                        <span>蜂潮智行-APP</span>
-                    </div>
-                </div>
-            </el-col>
-
-            <el-col :span="5">                   
-                <div class="listflexbox">
-                    <div>
-                        <strong>电站名称：</strong>
-                        <span>乐聪即刻行充电站(星瑞众创)</span>
-                    </div>
-                    <div>
-                        <strong>运营商：</strong>
-                        <span>乐聪（山西）智能科技有限公司</span>
-                    </div>
-                    <div>
-                        <strong>终端名称：</strong>
-                        <span>XRZC006-B</span>
-                    </div>
-                    <div>
-                        <strong>设备类型：</strong>
-                        <span>直流</span>
-                    </div>
-                </div>
-            </el-col>
-            <el-col :span="5">
-                <div class="listflexbox">
-                    <div>
-                        <strong>企业名称：</strong>
-                        <span>-</span>
-                    </div>
-                    <div>
-                        <strong>用户昵称：</strong>
-                        <strong style="color: #333333;">蜂潮智行_bR7Ho</strong>
-                        <span style="color: #F56D1C;margin-left: 5px;">VIP 1</span>
-                    </div>
-                    <div>
-                        <strong>车牌号：</strong>
-                        <span>晋ADU1230</span>
-                    </div>
-                    <div>
-                        <strong>VIN码：</strong>
-                        <span>-</span>
-                    </div>
-                </div>
-            </el-col>
-               
-            <el-col :span="4">
-                <div class="listflexbox">
-                    <div>
-                        <strong>充电已充：</strong>
-                        <span>65 分钟</span>
-                    </div>
-                    <div>
-                        <strong>起始SOC：</strong>
-                        <span>21%</span>
-                    </div>
-                    <div>
-                        <strong>结束SOC：</strong>
-                        <span>99%</span>
-                    </div>
-                    <div>
-                        <strong>开始充电：</strong>
-                        <span>2025-11-12 17:43:15</span>
-                    </div>
-                </div>
-            </el-col>
-               
-            <el-col :span="4">
-                <div class="listflexbox">
-                    <div>
-                        <strong>订单金额：</strong>
-                        <span>50.00</span>
-                    </div>
-                    <div>
-                        <strong>订单折扣：</strong>
-                        <span>9折</span>
-                    </div>
-                    <div>
-                        <strong>支付时间：</strong>
-                        <span>2025-11-11 17:43:15</span>
-                    </div>
-                    <div>
-                        <strong>支付方式：</strong>
-                        <span>微信支付</span>
-                    </div>
-                </div>
-            </el-col>
-            <el-col :span="2">
-                <span class="btnstyle">订单详情</span>
-            </el-col>
-        </el-row> -->
+       
     </div>
 </template>
 
@@ -246,28 +137,24 @@
 
 export default {
     name: 'realorder',
+    dicts: ['charging_method','merchant_type','pay_mode','deviceld_type'],
     data() {
         return {
             toopstyle: { color: 'red' },
-            tableData: [{
-                date: '2016-05-02',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }]
         }
     },
     computed: {
 
+    },
+    props: {
+        loadingtype: {
+            type: Boolean,
+            default: false
+        },
+        
+        tabledata: {
+            default: []
+        }
     },
     mounted() {
     },
@@ -275,10 +162,6 @@ export default {
         
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};
-        console.log('row',row);
-        console.log('column',column);
-        console.log('rowIndex',rowIndex);
-        console.log('columnIndex',columnIndex);
         rowBackground.background = "#f5f5f5";
         if(columnIndex != 5){
             rowBackground.borderRight = "1px solid #EBEEF5";

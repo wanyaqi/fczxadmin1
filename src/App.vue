@@ -79,4 +79,17 @@ export default {
     margin-left: calc(50% - 150px);
   }
 }
+.el-table__body tr .current-row > td {
+
+background: #1890FF !important;
+
+color: #ffffff !important;
+
+}
+.tablestyle .el-table__body tr.current-row>td.el-table__cell{
+  background: linear-gradient(0deg, #FFFFFF, #FFF9F7) !important;
+}
+.tablestyle .el-table__body tr.hover-row>td.el-table__cell{
+  background: linear-gradient(0deg, #FFFFFF, #FFF9F7) !important;
+}
 </style>

@@ -73,81 +73,8 @@
                 <span class="t2">共300条信息</span>
             </div>
             <div>
-                <div class="topheader">
-                    <div style="width: 100%;height: 10px;background-color: #ffffff;"></div>
-                    <div class="topheaderpos">
-                        <el-row :gutter="10">
-                            <el-col :span="4">
-                                <div class="linerig"><span class="t1">故障提醒</span><span class="t2"></span></div></el-col>
-                            <el-col :span="5">
-                                <div class="linerig"><span class="t1">故障名称</span><span class="t2"></span></div></el-col>
-                            <el-col :span="4">
-                                <div class="linerig"><span class="t1">故障时间</span><span class="t2"></span></div></el-col>
-                            <el-col :span="3">
-                                <div class="linerig"><span class="t1">故障等级</span><span class="t2"></span></div></el-col>
-                            <el-col :span="4">
-                                <div class="linerig"><span class="t1">所属电站</span><span class="t2"></span></div></el-col>
-                            <el-col :span="4">
-                                <div class="linerig"><span class="t1">详情</span></div></el-col>
-                        </el-row>
-                    </div>
-                </div>
-                <div class="listboxstawm">
-                    <div v-for="i in 10" :key="i" class="listboxsta">
-                        <div style="padding: 9px 20px;">
-                            <el-row :gutter="10">
-                                <el-col :span="4">
-                                    <div class="leftcode textd">
-                                        <img src="../../../assets/images/order/emergency3.png" alt="">
-                                        <span>XRZC006-B</span>
-                                    </div>
-                                </el-col>
-                                <el-col :span="5"><span class="textd">桩体内部环境温度过高故障</span></el-col>
-                                <el-col :span="4"><span class="textd">2025-11-14 09:38</span></el-col>
-                                <el-col :span="3"><span class="textd">高风险</span></el-col>
-                                <el-col :span="4"><span class="textd">乐聪即刻行充电站(星瑞众创)</span></el-col>
-                                <el-col :span="4">
-                                    <div>
-                                        <div v-if="i == 1">
-                                            <span style="color: #F56D1C;" @click="dialogTableVisible = true">设备一键报修</span>
-                                        </div>
-                                        <template v-else-if="i == 2">
-                                            <div>
-                                                <span style="color: #03BF8F;">维修中</span>
-                                                <i class="el-icon-arrow-down" style="font-size: 16px;margin-left: 5px;"></i>
-                                            </div>
-                                            <div class="openinfo">
-                                                <span>已派工</span>
-                                                <span>维修人：王师傅</span>
-                                                <span>电话：18335505085</span>
-                                                <span>预估工时：3小时</span>
-                                            </div>
-                                        </template>
-                                        
-                                        <template v-else-if="i == 3">
-                                            <div>
-                                            <span style="color: #7E7E7E;">已完成</span>
-                                            <i class="el-icon-arrow-down" style="font-size: 16px;margin-left: 5px;"></i>
-                                            </div>
-                                            <div class="openinfo" >
-                                                <span>维修人：王师傅</span>
-                                                <span>电话：18335505085</span>
-                                                <span>工时：3小时</span>
-                                                <span>原因：有人按下急停按钮，已复位。</span>
-                                            </div>
-                                        </template>
-                                        
-                                        
-                                        <div v-else>
-                                            <span style="color: #7E7E7E;">已完成</span>
-                                            <i class="el-icon-arrow-down" style="font-size: 16px;margin-left: 5px;"></i>
-                                        </div>
-                                    </div>
-                                </el-col>
-                            </el-row>
-                        </div>
-                    </div>
-                </div>
+                <emergencyitem></emergencyitem>
+               
                 <div style="width: 100%;height: 45px;"></div>
                 <div class="pagination">
                     <el-pagination background layout="prev, pager, next" :total="1000">
@@ -188,10 +115,13 @@
 
 <script>
 
+import emergencyitem from '../components/emergencyitem'
 export default {
-    name: 'realorder',
+    
+    name: 'emergency',
     dicts: ['charge_mode'],
     components: {
+        emergencyitem
     },
     data() {
         return {
@@ -268,45 +198,6 @@ export default {
     }
 }
 
-.topheader {
-    height: 52px;
-    position: sticky;
-    background: #ffffff;
-    top: 0px;
-    z-index: 1;
-
-    .topheaderpos {
-        height: 42px;
-        background: #F5F5F5;
-        border-radius: 8px 8px 0px 0px;
-        border: 1px solid #F1F1F1;
-
-        padding-left: 20px;
-        padding-right: 20px;
-        box-sizing: border-box;
-    }
-
-    .linerig{
-    display: flex;
-    height: 100%;
-    width: 100%;
-    align-items: center;    
-    .t1{
-        display: block;
-        line-height: 42px;
-        font-weight: 500;
-        font-size: 14px;
-        color: #000000;
-        }
-        .t2{
-            width: 1px;
-            height: 16px;
-            display: block;
-            background: #C2C3C5;
-            margin-left: auto;
-        }
-    }
-}
 
 .pagination {
     width: 100%;
@@ -318,66 +209,6 @@ export default {
     align-items: center;
     display: flex;
     justify-content: flex-end;
-}
-
-.listboxstawm {
-    .listboxsta {
-        border-bottom: 1px solid #F2F2F2;
-        border-left: 1px solid #F2F2F2;
-        border-right: 1px solid #F2F2F2;
-        
-        box-sizing: border-box;
-        cursor: pointer;
-        font-weight: 500;
-        font-size: 14px;
-        line-height: 25px;
-        color: #333333;
-        // background-color: red;
-        >:nth-child(2n) {
-            // background: linear-gradient(180deg, #FFFFFF, #FFF9F7);
-        }
-        .textd{
-            overflow: hidden;/*超出部分隐藏*/
-            white-space: nowrap;/*不换行*/
-            text-overflow:ellipsis;/*超出部分文字以...显示*/
-            width: 100%;
-            display: block;
-        }
-        .leftcode{
-            display: flex;
-            align-items: center;
-            height: 25px;
-            img{
-                width: 16px;
-                height: 16px;
-                margin-right: 10px;
-                margin-top: -4px;
-            }
-            span{
-                display: block;
-                line-height: 25px;
-            }
-        }
-        .openinfo{
-            span{
-                display: block;
-                border-bottom: 1px solid #F1F1F1;
-                line-height: 25px;
-                overflow: hidden;/*超出部分隐藏*/
-                white-space: nowrap;/*不换行*/
-                text-overflow:ellipsis;/*超出部分文字以...显示*/
-                width: 100%;
-                display: block;
-            }
-            :last-child{
-                border-bottom: none;
-            }
-        }
-        :hover {
-            // background: red;
-            background: linear-gradient(0deg, #FFFFFF, #FFF9F7);
-        }
-    }
 }
 
 .searchboxlist {

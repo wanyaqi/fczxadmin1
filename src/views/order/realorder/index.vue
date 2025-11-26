@@ -38,7 +38,7 @@
         </el-row>
             <el-collapse-transition>
         <div v-show="show3">
-            <el-row :gutter="20">
+            <el-row :gutter="10">
             <el-col :span="8">
                 <div class="searchboxlist">
                     <span>用户昵称</span>
@@ -82,7 +82,7 @@
                 <div class="searchboxlist">
                     <span>用户星级</span>
                     <el-select v-model="queryParams.status" placeholder="设备类型" clearable>
-                        <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label" :value="dict.value" />
+                        <el-option v-for="dict in dict.type.user_level" :key="dict.value" :label="dict.label" :value="dict.value" />
                     </el-select>
                 </div>
             </el-col>
@@ -171,7 +171,7 @@
 import orderitem from '../components/orderitem'
 export default {
     name: 'realorder',
-    dicts: ['charge_mode'],
+    dicts: ['charge_mode','user_level'],
     components: {
         orderitem,
     },
@@ -235,43 +235,6 @@ font-size: 14px;
 color: #333333;
   }
 }
-}
-.topheader{
-    height: 52px;
-position: sticky;
-background: #ffffff;
-top: 0px;
-z-index: 1;
-.topheaderpos{
-height: 42px;
-    background: #F5F5F5;
-border-radius: 8px 8px 0px 0px;
-border: 1px solid #F1F1F1;
-
-padding-left: 20px;
-padding-right: 20px;
-box-sizing: border-box;
-}
-.linerig{
-    display: flex;
-    height: 100%;
-    width: 100%;
-    align-items: center;    
-    .t1{
-        display: block;
-        line-height: 42px;
-        font-weight: 500;
-        font-size: 14px;
-        color: #000000;
-        }
-        .t2{
-            width: 1px;
-            height: 16px;
-            display: block;
-            background: #C2C3C5;
-            margin-left: auto;
-        }
-    }
 }
 
 .pagination{

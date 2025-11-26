@@ -14,7 +14,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>支付时间</span>
-                        <el-date-picker v-model="dateRange" style="width: 100%" value-format="yyyy-MM-dd"
+                        <el-date-picker v-model="queryParams.payTime" style="width: 100%" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
                             end-placeholder="结束日期"></el-date-picker>
                     </div>
@@ -22,7 +22,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>结束时间</span>
-                        <el-date-picker v-model="dateRange" style="width: 100%" value-format="yyyy-MM-dd"
+                        <el-date-picker v-model="queryParams.endTime" style="width: 100%" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
                             end-placeholder="结束日期"></el-date-picker>
                     </div>
@@ -30,35 +30,31 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>快捷选择</span>
-                        <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                            <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
+                        <el-select v-model="queryParams.timeType" placeholder="请选择" clearable>
+                            <el-option v-for="dict in dict.type.order_day_type" :key="dict.value" :label="dict.label"
                                 :value="dict.value" />
                         </el-select>
                     </div>
                 </el-col>
                 <el-col :span="8">
-                            <div class="searchboxlist">
-                                <span>订单编号</span>
-                                <el-input v-model="input" class='el-input' placeholder="请输入">
-                                </el-input>
-                            </div>
+                        <div class="searchboxlist">
+                            <span>订单编号</span>
+                            <el-input v-model="queryParams.orderNumber" class='el-input' placeholder="请输入">
+                            </el-input>
+                        </div>
                         </el-col>
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>登录账号</span>
-                                <el-select v-model="queryParams.status" placeholder="请输入" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value"
-                                        :label="dict.label" :value="dict.value" />
-                                </el-select>
+                                <el-input v-model="queryParams.user" class='el-input' placeholder="请输入">
+                                </el-input>
                             </div>
-                        </el-col>
+                        </el-col>                        
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>用户昵称</span>
-                                <el-select v-model="queryParams.status" placeholder="请输入" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value"
-                                        :label="dict.label" :value="dict.value" />
-                                </el-select>
+                                <el-input v-model="queryParams.nickName" class='el-input' placeholder="请输入">
+                                </el-input>
                             </div>
                         </el-col>
             </el-row>
@@ -86,8 +82,8 @@
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>设备类型</span>
-                                <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
+                                <el-select v-model="queryParams.deviceType" placeholder="请选择" clearable>
+                                    <el-option v-for="dict in dict.type.deviceld_type" :key="dict.value" :label="dict.label"
                                         :value="dict.value" />
                                 </el-select>
                             </div>
@@ -103,20 +99,16 @@
                         </el-col>
                         <el-col :span="8">
                             <div class="searchboxlist">
-                                <span>车牌号码</span>
-                                <el-select v-model="queryParams.status" placeholder="请输入" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value"
-                                        :label="dict.label" :value="dict.value" />
-                                </el-select>
+                                <span>车牌号码</span>                                
+                                <el-input v-model="queryParams.carNumber" class='el-input' placeholder="请输入">
+                                </el-input>
                             </div>
                         </el-col>
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>VIN码</span>
-                                <el-select v-model="queryParams.status" placeholder="请输入" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value"
-                                        :label="dict.label" :value="dict.value" />
-                                </el-select>
+                                <el-input v-model="queryParams.vin" class='el-input' placeholder="请输入">
+                                </el-input>
                             </div>
                         </el-col>
                         <el-col :span="8">
@@ -142,7 +134,7 @@
             </el-collapse-transition>
 
             <div class="filtratebox">
-                <el-button type="primary" size="small">查询</el-button>
+                <el-button type="primary" size="small" @click="toquery()"  :loading="serloading">查询</el-button>
                 <el-button size="small">重置</el-button>
                 <el-button size="small">导出订单</el-button>
                 <div class="filtratetext" @click="show3 = !show3">
@@ -179,34 +171,24 @@
                 <span class="t2">共300条信息 | 微信小程序 200条 | 蜂潮智行APP 100条 | 会员订单 100条 | 机构订单 10条</span>
             </div>
             <div>
-                <!-- <div class="topheader">
-                    <div style="width: 100%;height: 10px;background-color: #ffffff;"></div>
-                    <div class="topheaderpos">
-                        <el-row :gutter="10">
-                            <el-col :span="4">
-                                <div class="linerig"><span class="t1">订单信息</span><span class="t2"></span></div>
-                            </el-col>
-                            <el-col :span="5">
-                                <div class="linerig"><span class="t1">电站信息</span><span class="t2"></span></div></el-col>
-                            <el-col :span="5">
-                                <div class="linerig"><span class="t1">用户信息</span><span class="t2"></span></div></el-col>
-                            <el-col :span="4">
-                                <div class="linerig"><span class="t1">充电信息</span><span class="t2"></span></div></el-col>
-                            <el-col :span="4">
-                                <div class="linerig"><span class="t1">结算信息</span><span class="t2"></span></div></el-col>
-                            <el-col :span="2">
-                                <div class="linerig"><span class="t1">详情</span></div></el-col>
-                        </el-row>
-                    </div>
-                </div> -->
                 <div class="listboxstawm">
                     <!-- <div v-for="i in 10" :key="i" class="listboxsta"> -->
-                        <orderitem></orderitem>
+                        <orderitem :loadingtype="loading" :tabledata="tabledata"></orderitem>
                     <!-- </div> -->
                 </div>
                 <div style="width: 100%;height: 45px;"></div>
                 <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
                     </el-pagination>
                 </div>
             </div>
@@ -216,11 +198,13 @@
 
 <script>
 
+
+    import { historyList } from "@/api/order/index"
 import orderitem from '../components/orderitem'
 import itemllist from '../components/history/itemllist'
 export default {
     name: 'realorder',
-    dicts: ['charge_mode'],
+    dicts: ['charge_mode','order_day_type','deviceld_type'],
     components: {
         orderitem,
         itemllist
@@ -228,10 +212,25 @@ export default {
     data() {
         return {
             show3: false,
+            serloading:false,
+            loading: false,
+            tabledata:[],
             dateRange: '',
             input: '',
+            total: 0,
             queryParams: {
-                status: '1'
+                timeType:null,
+                deviceType:null,
+                orderNumber:null,
+                vin:null,
+                carNumber:null,
+                endTime:null,
+                payTime:null,
+                status: '1',
+                nickName:null,
+                user:null,
+                pageNum: 1,
+                pageSize: 10
             }
         }
     },
@@ -239,8 +238,36 @@ export default {
 
     },
     mounted() {
+        this.getList()
     },
     methods: {
+        //筛选
+        toquery(){
+            this.queryParams.pageNum = 1
+            this.serloading = true
+            this.getList()
+        },
+        /** 查询字典类型列表 */
+        getList() {
+            let that = this
+        this.loading = true
+        historyList(this.queryParams).then(response => {
+            that.tabledata=[]
+            console.log(response)
+            that.loading = false
+            that.serloading = false
+            that.total = response.total
+            that.tabledata = response.rows
+        })
+        },
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getList()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getList()
+        }
     }
 }
 </script>
@@ -303,55 +330,18 @@ export default {
     }
 }
 
-.topheader {
-    height: 52px;
-    position: sticky;
-    background: #ffffff;
-    top: 0px;
-    z-index: 1;
-
-    .topheaderpos {
-        height: 42px;
-        background: #F5F5F5;
-        border-radius: 8px 8px 0px 0px;
-        border: 1px solid #F1F1F1;
-
-        padding-left: 20px;
-        padding-right: 20px;
-        box-sizing: border-box;
-    }
-    .linerig{
-    display: flex;
-    height: 100%;
-    width: 100%;
-    align-items: center;    
-    .t1{
-        display: block;
-        line-height: 42px;
-        font-weight: 500;
-        font-size: 14px;
-        color: #000000;
-        }
-        .t2{
-            width: 1px;
-            height: 16px;
-            display: block;
-            background: #C2C3C5;
-            margin-left: auto;
-        }
-    }
-}
 
 .pagination {
     width: 100%;
     position: fixed;
-    right: 20px;
+    right: 50px;
     bottom: 36px;
     background-color: #ffffff;
     height: 40px;
     align-items: center;
     display: flex;
     justify-content: flex-end;
+    z-index: 10;
 }
 
 .listboxstawm {
