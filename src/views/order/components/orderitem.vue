@@ -4,12 +4,30 @@
             <el-table-column label="订单信息" width="290">
                 <template slot-scope="scope">
                     <div class="listflexbox">
-                        <div>
+                        <div v-if="type != 1">
+                            <strong>结束原因：</strong>
+                            <strong v-if="scope.row.endReason" style="color: #F56D1C;"><dict-tag :options="dict.type.charge_newend" :value="scope.row.endReason"/></strong>
+                            <strong v-else style="color: #F56D1C;">正常结算</strong>
+                             <!-- {{ dict.type.charge_end }} -->
+                            <!-- <dict-tag :options="dict.type.charge_end" :value="scope.row.endReason"/> -->
+                            <span style="color: red;margin-right: 5px;" class="actsta"></span>
+                            <el-tooltip class="item" popper-class="listtooltip" :toopstyle="toopstyle" v-if="scope.row.endReason"
+                                 placement="top" effect="light">
+                                <div slot="content"><dict-tag :options="dict.type.charge_newend" :value="scope.row.endReason"/></div>
+                                <i class="el-icon-question" style="color: #F56D1C;"></i>
+                            </el-tooltip>
+
+                        </div>
+                        <div v-else>
                             <strong>订单状态：</strong>
-                            <!-- <span style="color: #F56D1C;">进行中</span> -->
-                            <span style="color: red;margin-right: 5px;" class="actsta">进行中-异常订单</span>
-                            <el-tooltip class="item" popper-class="listtooltip" :toopstyle="toopstyle"
-                                content="当前订单在[实时订单]已超过5个小时未结束" placement="top" effect="light">
+                            <strong v-if="scope.row.endReason" style="color: #F56D1C;"><dict-tag :options="dict.type.charge_newend" :value="scope.row.endReason"/></strong>
+                            <strong v-else style="color: #F56D1C;">进行中</strong>
+                             <!-- {{ dict.type.charge_end }} -->
+                            <!-- <dict-tag :options="dict.type.charge_end" :value="scope.row.endReason"/> -->
+                            <span style="color: red;margin-right: 5px;" class="actsta"></span>
+                            <el-tooltip class="item" popper-class="listtooltip" :toopstyle="toopstyle" v-if="scope.row.endReason"
+                                 placement="top" effect="light">
+                                <div slot="content"><dict-tag :options="dict.type.charge_newend" :value="scope.row.endReason"/></div>
                                 <i class="el-icon-question" style="color: #F56D1C;"></i>
                             </el-tooltip>
 
@@ -52,7 +70,7 @@
                     </div>
                 </template>
             </el-table-column>
-            <el-table-column label="用户信息" width="260">
+            <el-table-column label="用户信息" width="320">
 
                 <template slot-scope="scope">
                     <div class="listflexbox">
@@ -137,7 +155,7 @@
 
 export default {
     name: 'realorder',
-    dicts: ['charging_method','merchant_type','pay_mode','deviceld_type'],
+    dicts: ['charging_method','merchant_type','pay_mode','deviceld_type','charge_newend'],
     data() {
         return {
             toopstyle: { color: 'red' },
@@ -151,7 +169,10 @@ export default {
             type: Boolean,
             default: false
         },
-        
+        type: {
+            type: String,
+            default: '2'
+        },
         tabledata: {
             default: []
         }

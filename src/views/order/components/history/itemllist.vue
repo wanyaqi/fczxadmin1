@@ -1,12 +1,13 @@
 <template>
     <div class="content1" :class="styletype == 2 ? 'bgcolor2' : 'bgcolor1'">
         <span class="t1">{{title}}</span>
-        <span class="t2">{{num}}</span>
+        <span class="t2">{{num ||'-'}}</span>
         <div class="t3">
-            <span>较上月同时段</span>
-            <span v-if="ratio == 0">持平</span>
+            <span>较{{timeType==1?'昨日':timeType==2?'前天':timeType==3?'上周':timeType==4?'上月':'昨日'}}同时段</span>
+            <span v-if="ratio === 0">持平</span>
             <span class="t4" v-else-if="ratio > 0">+{{ratio}}</span>
-            <span class="t5" v-else>{{ratio}}</span>
+            <span class="t5" v-else-if="ratio<0">{{ratio}}</span>
+            <span v-else>-</span>
         </div>
     </div>
 </template>
@@ -25,18 +26,17 @@ export default {
             type: String,
             default: '1'
         },
-        
+        timeType:{
+
+        },
         title: {
             type: String,
-            title: '1'
         },
         
         num: {
-            default: '1'
+            default: '-'
         },
         ratio: {
-            type: Number,
-            default: '1'
         }
     },
     computed: {

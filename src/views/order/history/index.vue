@@ -14,9 +14,9 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>支付时间</span>
-                        <el-date-picker v-model="queryParams.payTime" style="width: 100%" value-format="yyyy-MM-dd"
+                        <el-date-picker  v-model="queryParams.payTime" style="width: 100%" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期"></el-date-picker>
+                            end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
                     </div>
                 </el-col>
                 <el-col :span="8">
@@ -60,22 +60,22 @@
             </el-row>
             <el-collapse-transition>
                 <div v-show="show3">
-                    <el-row :gutter="20">
+                    <el-row :gutter="10">
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>电站名称</span>
-                                <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
-                                        :value="dict.value" />
+                                <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                                    <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
+                                        :value="item.stationId" />
                                 </el-select>
                             </div>
                         </el-col>
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>终端编号</span>
-                                <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
-                                        :value="dict.value" />
+                                <el-select v-model="queryParams.gunName" placeholder="请选择" clearable>
+                                    <el-option v-for="dict in gunlist" :key="dict.gunId" :label="dict.name"
+                                        :value="dict.name" />
                                 </el-select>
                             </div>
                         </el-col>
@@ -91,10 +91,10 @@
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>企业名称</span>
-                                <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
-                                        :value="dict.value" />
-                                </el-select>
+                                <el-select v-model="queryParams.companyId" placeholder="请选择" clearable>
+                                    <el-option v-for="dict in companylist" :key="dict.companyId" :label="dict.name"
+                                        :value="dict.companyId" />
+                                </el-select>    
                             </div>
                         </el-col>
                         <el-col :span="8">
@@ -114,8 +114,8 @@
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>用户星级</span>
-                                <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value"
+                                <el-select v-model="queryParams.levelId" placeholder="请选择" clearable>
+                                    <el-option v-for="dict in dict.type.user_level" :key="dict.value"
                                         :label="dict.label" :value="dict.value" />
                                 </el-select>
                             </div>
@@ -123,8 +123,8 @@
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>结束原因</span>
-                                <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                                    <el-option v-for="dict in dict.type.charge_mode" :key="dict.value"
+                                <el-select v-model="queryParams.endReason" placeholder="请选择" clearable>
+                                    <el-option v-for="dict in dict.type.charge_newend" :key="dict.value"
                                         :label="dict.label" :value="dict.value" />
                                 </el-select>
                             </div>
@@ -135,7 +135,7 @@
 
             <div class="filtratebox">
                 <el-button type="primary" size="small" @click="toquery()"  :loading="serloading">查询</el-button>
-                <el-button size="small">重置</el-button>
+                <el-button size="small" @click="reshdata">重置</el-button>
                 <el-button size="small">导出订单</el-button>
                 <div class="filtratetext" @click="show3 = !show3">
                     <span>更多筛选</span>
@@ -149,26 +149,26 @@
             <div class="topmenu">
                 <el-row :gutter="10" >
                     <el-col :span="5">
-                        <itemllist styletype="2" title="充电电量（度）" :num="860.43" :ratio="0"></itemllist>
+                        <itemllist styletype="2" title="充电电量（度）" :timeType="timeType"  :num="dataNum.degree" :ratio="dataNum.degreeCompare"></itemllist>
                     </el-col>
                     <el-col :span="5">
-                        <itemllist styletype="1" title="充电次数（单）" :num="45" :ratio="-28"></itemllist>
+                        <itemllist styletype="1" title="充电次数（单）" :timeType="timeType" :num="dataNum.count" :ratio="dataNum.countCompare"></itemllist>
                     </el-col>
                     <el-col :span="5">
-                        <itemllist styletype="2" title="订单总金额（元）" :num="733.14" :ratio="100"></itemllist>
+                        <itemllist styletype="2" title="订单总金额（元）" :timeType="timeType" :num="dataNum.totalPrice" :ratio="dataNum.totalPriceCompare"></itemllist>
                     </el-col>
                     <el-col :span="5">
-                        <itemllist styletype="1" title="订单总电费（元）" :num="400.52" :ratio="-28"></itemllist>
+                        <itemllist styletype="1" title="订单总电费（元）" :timeType="timeType" :num="dataNum.elePrice" :ratio="dataNum.elePriceCompare"></itemllist>
                     </el-col>
                     <el-col :span="5">
-                        <itemllist styletype="2" title="订单总服务费（元）" :num="332.62" :ratio="-28"></itemllist>
+                        <itemllist styletype="2" title="订单总服务费（元）" :timeType="timeType" :num="dataNum.servicePrice" :ratio="dataNum.servicePriceCompare"></itemllist>
                     </el-col>
                 </el-row>
                 
             </div>
             <div class="ordernum">
                 <span class="t1">订单列表</span>
-                <span class="t2">共300条信息 | 微信小程序 200条 | 蜂潮智行APP 100条 | 会员订单 100条 | 机构订单 10条</span>
+                <span class="t2">共{{dataNum.totalNum}}条信息 | 微信小程序 {{dataNum.minNum}}条 | 蜂潮智行APP {{dataNum.appNum}}条 | 会员订单 {{dataNum.vipNum}}条 | 机构订单 {{dataNum.companyNum}}条</span>
             </div>
             <div>
                 <div class="listboxstawm">
@@ -197,14 +197,12 @@
 </template>
 
 <script>
-
-
-    import { historyList } from "@/api/order/index"
+import { historyList,stationList,gunList,companyList,historystatistics } from "@/api/order/index"
 import orderitem from '../components/orderitem'
 import itemllist from '../components/history/itemllist'
 export default {
     name: 'realorder',
-    dicts: ['charge_mode','order_day_type','deviceld_type'],
+    dicts: ['order_day_type','deviceld_type','charge_newend','user_level'],
     components: {
         orderitem,
         itemllist
@@ -215,14 +213,24 @@ export default {
             serloading:false,
             loading: false,
             tabledata:[],
+            gunlist:[],
+            companylist:[],
+            stationlist:[],
             dateRange: '',
             input: '',
             total: 0,
+            dataNum:{},
+            timeType:null,
             queryParams: {
+                levelId:null,
                 timeType:null,
                 deviceType:null,
+                stationId:null,
                 orderNumber:null,
+                endReason:null,
                 vin:null,
+                companyId:null,
+                gunName:null,
                 carNumber:null,
                 endTime:null,
                 payTime:null,
@@ -230,7 +238,11 @@ export default {
                 nickName:null,
                 user:null,
                 pageNum: 1,
-                pageSize: 10
+                pageSize: 10,
+                endStartTime: null,
+                endEndTime: null,
+                payStartTime: null,
+                payEndTime: null
             }
         }
     },
@@ -239,13 +251,77 @@ export default {
     },
     mounted() {
         this.getList()
+        this.getstationList()
+        this.getgunList()
+        this.getcompanyList()
+        this.gethistorystatistics()
     },
     methods: {
+        reshdata(){
+            this.queryParams = {
+                levelId:null,
+                timeType:null,
+                deviceType:null,
+                stationId:null,
+                orderNumber:null,
+                endReason:null,
+                vin:null,
+                companyId:null,
+                gunName:null,
+                carNumber:null,
+                endTime:null,
+                payTime:null,
+                status: '1',
+                nickName:null,
+                user:null,
+                pageNum: 1,
+                pageSize: 10,
+                endStartTime: null,
+                endEndTime: null,
+                payStartTime: null,
+                payEndTime: null
+            }
+            this.timeType = null
+            this.getList()
+        },
+        gethistorystatistics(){
+            let that = this
+            historystatistics(this.queryParams).then(response => {
+                console.log(response)
+                this.dataNum = response.data
+            })
+        },
+        //获取公司列表
+        getcompanyList(){
+            let that = this
+            companyList().then(response => {
+                console.log(response)
+                that.companylist = response.data
+            })
+        },
+        //获取电枪列表
+        getgunList(){
+            let that = this
+            gunList().then(response => {
+                console.log(response)
+                that.gunlist = response.data
+            })
+        },
+        //获取电站列表
+        getstationList(){
+            let that = this
+            stationList().then(response => {
+                console.log(response)
+                that.stationlist = response.data
+            })
+        },
         //筛选
         toquery(){
             this.queryParams.pageNum = 1
-            this.serloading = true
+            this.serloading = true            
+            this.timeType = this.queryParams.timeType
             this.getList()
+            this.gethistorystatistics()
         },
         /** 查询字典类型列表 */
         getList() {
@@ -267,6 +343,27 @@ export default {
         handleCurrentChange(val) {
             this.queryParams.pageNum = val
             this.getList()
+        },
+        paytimefun(val){
+            console.log(val)
+            if(val){
+                this.queryParams.payStartTime = val[0]
+                this.queryParams.payEndTime = val[1]
+            }else{
+                this.queryParams.payStartTime = null
+                this.queryParams.payEndTime = null
+            }
+        },
+        statimefun(val){
+            if(val){
+                this.queryParams.endStartTime = val[0]
+                this.queryParams.endEndTime = val[1]
+            }else{
+                this.queryParams.endStartTime = null
+                this.queryParams.endEndTime = null
+            }
+            
+            console.log(val)
         }
     }
 }

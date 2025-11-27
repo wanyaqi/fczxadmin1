@@ -9,3 +9,45 @@ export function historyList(data) {
     params: data
   })
 }
+//查看电站列表
+export function stationList(data) {
+  return request({
+    url: '/station/list',
+    method: 'get',
+    params: data
+  })
+}
+//抢列表
+
+export function gunList(data) {
+  return request({
+    url: '/gun/list',
+    method: 'get',
+    params: data
+  })
+}
+//企业列表
+export function companyList(data) {
+  return request({
+    url: '/company/list',
+    method: 'get',
+    params: data
+  })
+}
+//获取历史订单统计
+
+export function historystatistics(data) {
+  return request({
+    url: '/order/history/statistics',
+    method: 'get',
+    params: data
+  })
+}
+//获取实时订单
+export function stationorderlist(data) {
+  return request({
+    url: '/station/list',
+    method: 'get',
+    params: data
+  })
+}
