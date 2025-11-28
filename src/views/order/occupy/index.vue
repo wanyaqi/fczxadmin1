@@ -49,7 +49,7 @@
       </div>
       <div>
         <occupyitem></occupyitem>
-        <div style="width: 100%; height: 45px"></div>
+        <div style="width: 100%; height: 10px"></div>
         <div class="pagination">
           <el-pagination background layout="prev, pager, next" :total="1000">
           </el-pagination>
@@ -167,6 +167,7 @@ export default {
   align-items: center;
   display: flex;
   justify-content: flex-end;
+  z-index: 10;
 }
 
 .listboxstawm {

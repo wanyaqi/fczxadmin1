@@ -1,6 +1,6 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
-        <el-table :data="tableData"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+        <el-table :data="tableData"  :height="tableAotoHeight"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <el-table-column label="电站信息" min-width="260">
                 <template slot-scope="scope">
                     <span>乐聪即刻行充电站(星瑞众创)</span>
@@ -29,7 +29,13 @@
                 <div v-if="openshow" style="height: 155px;"></div>
             </el-table-column>
             <el-table-column label="占位时长" min-width="200">
-                <span>040302</span>
+                <div>
+                    <span style="color: #FF0101;">04</span>
+                    <span>:</span>
+                    <span style="color: #FF0101;">30</span>
+                    <span>:</span>
+                    <span style="color: #FF0101;">04</span>
+                </div>
                 
                 <div v-if="openshow" style="height: 155px;"></div>
             </el-table-column>
@@ -71,6 +77,7 @@ export default {
     data() {
         return {
             openshow:false,
+            tableAotoHeight:0,
             toopstyle: { color: 'red' },
             tableData: [{
                 date: '2016-05-02',
@@ -93,6 +100,11 @@ export default {
 
     },
     mounted() {
+        this.$nextTick(() => {
+            var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+                console.log(windowHeight)
+                this.tableAotoHeight = windowHeight - 206
+        })
     },
     methods: {
         

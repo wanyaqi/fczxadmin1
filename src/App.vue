@@ -92,4 +92,5 @@ color: #ffffff !important;
 .tablestyle .el-table__body tr.hover-row>td.el-table__cell{
   background: linear-gradient(0deg, #FFFFFF, #FFF9F7) !important;
 }
+.tablestyle .el-table__fixed-right-patch{background-color: #f5f5f5;}
 </style>

@@ -46,7 +46,7 @@ export function historystatistics(data) {
 //获取实时订单
 export function stationorderlist(data) {
   return request({
-    url: '/station/list',
+    url: '/order/realorder/list',
     method: 'get',
     params: data
   })

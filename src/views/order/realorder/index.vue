@@ -1,8 +1,7 @@
 <template>
     <div class="content">
         <div class="topflextitle">
-            <div class="titlename">历史订单</div>
-            <span class="toplable">温馨提示：历史订单默认查询一个月充电订单数据，需要查看其他数据请使用查询功能。</span>
+            <div class="titlename">实时订单</div>
             <div class="sybox">
                 <img src="../../../assets/images/syicon.png" alt="">
                 <span>使用指南</span>
@@ -28,7 +27,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>充电方式</span>
-                        <el-select v-model="queryParams.timeType" placeholder="请选择" clearable>
+                        <el-select v-model="queryParams.payType" placeholder="请选择" clearable>
                             <el-option v-for="dict in dict.type.charging_method" :key="dict.value" :label="dict.label"
                                 :value="dict.value" />
                         </el-select>
@@ -103,8 +102,8 @@
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>订单状态</span>
-                                <el-select v-model="queryParams.prdertype" placeholder="请选择" clearable>
-                                    <el-option v-for="dict in dict.type.user_level" :key="dict.value"
+                                <el-select v-model="queryParams.orderStatus" placeholder="请选择" clearable>
+                                    <el-option v-for="dict in ordertype" :key="dict.value"
                                         :label="dict.label" :value="dict.value" />
                                 </el-select>
                             </div>
@@ -134,7 +133,7 @@
                         <orderitem :loadingtype="loading" :tabledata="tabledata" type="1"></orderitem>
                     <!-- </div> -->
                 </div>
-                <div style="width: 100%;height: 45px;"></div>
+                <div style="width: 100%;height: 10px;"></div>
                 <div class="pagination">
                     <!-- <el-pagination background layout="prev, pager, next" :total="1000">
                     </el-pagination> -->
@@ -142,6 +141,7 @@
                     background
                         @size-change="handleSizeChange"
                         @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
                         :current-page="queryParams.pageNum"
                         :page-sizes="[10, 20, 50, 100]"
                         :page-size="queryParams.pageSize"
@@ -159,7 +159,7 @@ import { stationorderlist,stationList,gunList,companyList } from "@/api/order/in
 import orderitem from '../components/orderitem'
 export default {
     name: 'realorder',
-    dicts: ['charging_method','deviceld_type','user_level'],
+    dicts: ['charging_method','deviceld_type','user_level','pay_mode'],
     components: {
         orderitem
     },
@@ -172,33 +172,29 @@ export default {
             gunlist:[],
             companylist:[],
             stationlist:[],
-            dateRange: '',
+            ordertype: [{
+                value: 1,
+                label: '实时订单'
+                }, {
+                value: 2,
+                label: '异常订单'
+            }],
             input: '',
             total: 0,
             queryParams: {
                 paymode:null,
                 levelId:null,
-                prdertype:null,
-                timeType:null,
                 deviceType:null,
                 stationId:null,
+                payType:null,
                 orderNumber:null,
-                endReason:null,
-                vin:null,
+                orderStatus:null,
                 companyId:null,
                 gunName:null,
-                carNumber:null,
-                endTime:null,
-                payTime:null,
-                status: '1',
                 nickName:null,
                 user:null,
                 pageNum: 1,
                 pageSize: 10,
-                endStartTime: null,
-                endEndTime: null,
-                payStartTime: null,
-                payEndTime: null
             }
         }
     },
@@ -214,27 +210,19 @@ export default {
     methods: {
         reshdata(){
             this.queryParams = {
+                paymode:null,
                 levelId:null,
-                timeType:null,
                 deviceType:null,
                 stationId:null,
+                payType:null,
                 orderNumber:null,
-                endReason:null,
-                vin:null,
+                orderStatus:null,
                 companyId:null,
                 gunName:null,
-                carNumber:null,
-                endTime:null,
-                payTime:null,
-                status: '1',
                 nickName:null,
                 user:null,
                 pageNum: 1,
                 pageSize: 10,
-                endStartTime: null,
-                endEndTime: null,
-                payStartTime: null,
-                payEndTime: null
             }
             this.getList()
         },
@@ -278,7 +266,7 @@ export default {
             that.loading = false
             that.serloading = false
             that.total = response.total
-            that.tabledata = response.data
+            that.tabledata = response.rows
         })
         },
         handleSizeChange(val) {

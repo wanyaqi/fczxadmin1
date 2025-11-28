@@ -69,7 +69,7 @@ export default {
   position: fixed;
   top: 50vh;
   right: 20px;
-  z-index: 100;
+  z-index: 20001;
   box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.29);
 }
 .listbox{

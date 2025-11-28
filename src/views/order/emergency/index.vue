@@ -73,9 +73,10 @@
                 <span class="t2">共300条信息</span>
             </div>
             <div>
+                <div class="sticktop0"></div>
                 <emergencyitem></emergencyitem>
                
-                <div style="width: 100%;height: 45px;"></div>
+                <div style="width: 100%;height: 10px;"></div>
                 <div class="pagination">
                     <el-pagination background layout="prev, pager, next" :total="1000">
                     </el-pagination>
@@ -209,6 +210,7 @@ export default {
     align-items: center;
     display: flex;
     justify-content: flex-end;
+    z-index: 10;
 }
 
 .searchboxlist {

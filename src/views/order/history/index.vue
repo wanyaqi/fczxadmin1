@@ -176,7 +176,7 @@
                         <orderitem :loadingtype="loading" :tabledata="tabledata"></orderitem>
                     <!-- </div> -->
                 </div>
-                <div style="width: 100%;height: 45px;"></div>
+                <div style="width: 100%;height: 10px;"></div>
                 <div class="pagination">
                     <!-- <el-pagination background layout="prev, pager, next" :total="1000">
                     </el-pagination> -->
@@ -184,6 +184,7 @@
                     background
                         @size-change="handleSizeChange"
                         @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
                         :current-page="queryParams.pageNum"
                         :page-sizes="[10, 20, 50, 100]"
                         :page-size="queryParams.pageSize"

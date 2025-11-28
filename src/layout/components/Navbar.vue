@@ -1,7 +1,9 @@
 <template>
   <div class="navbar">
     <hamburger id="hamburger-container" :is-active="sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" />
-
+    <!-- <div style="width: 300px;float: left;padding-top: 7px;margin-left: 20px;">
+      <el-input v-model="input" placeholder="请输入内容" size="small" readonly></el-input>
+    </div> -->
     <breadcrumb v-if="!topNav" id="breadcrumb-container" class="breadcrumb-container" />
     <top-nav v-if="topNav" id="topmenu-container" class="topmenu-container" />
 

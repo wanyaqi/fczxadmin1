@@ -1,6 +1,6 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
-        <el-table  v-loading="loadingtype" :data.sync="tabledata"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+        <el-table  v-loading="loadingtype" :data.sync="tabledata" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <el-table-column label="订单信息" width="290">
                 <template slot-scope="scope">
                     <div class="listflexbox">
@@ -81,7 +81,8 @@
                         <div>
                             <strong>用户昵称：</strong>
                             <strong style="color: #333333;">{{scope.row.nickName?scope.row.nickName:'-'}}</strong>
-                            <span v-if="scope.row.level!=0" style="color: #F56D1C;margin-left: 5px;">VIP {{scope.row.level}}</span>
+                            <span v-if="scope.row.companyId>0" style="color: #F56D1C;margin-left: 5px;">机构</span>
+                            <span v-else-if="scope.row.level!=0" style="color: #F56D1C;margin-left: 5px;">VIP {{scope.row.level}}</span>
                         </div>
                         <div>
                             <strong>车牌号：</strong>
@@ -158,6 +159,7 @@ export default {
     dicts: ['charging_method','merchant_type','pay_mode','deviceld_type','charge_newend'],
     data() {
         return {
+            tableAotoHeight:0,
             toopstyle: { color: 'red' },
         }
     },
@@ -178,6 +180,11 @@ export default {
         }
     },
     mounted() {
+        this.$nextTick(() => {
+            console.log(this.tabledata.length)
+            var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
+            this.tableAotoHeight = windowHeight - 206
+        },100)
     },
     methods: {
         
