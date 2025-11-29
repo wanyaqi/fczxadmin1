@@ -136,7 +136,7 @@
             <div class="filtratebox">
                 <el-button type="primary" size="small" @click="toquery()"  :loading="serloading">查询</el-button>
                 <el-button size="small" @click="reshdata">重置</el-button>
-                <el-button size="small">导出订单</el-button>
+                <el-button size="small" @click="historyexportfun">导出订单</el-button>
                 <div class="filtratetext" @click="show3 = !show3">
                     <span>更多筛选</span>
                     <i :class="show3 ? 'el-icon-arrow-up' : 'el-icon-arrow-down'" style="font-size: 14px;"></i>
@@ -198,7 +198,7 @@
 </template>
 
 <script>
-import { historyList,stationList,gunList,companyList,historystatistics } from "@/api/order/index"
+import { historyList,stationList,gunList,companyList,historystatistics,historyexport } from "@/api/order/index"
 import orderitem from '../components/orderitem'
 import itemllist from '../components/history/itemllist'
 export default {
@@ -336,6 +336,14 @@ export default {
             that.total = response.total
             that.tabledata = response.rows
         })
+        },
+        //订单导出
+        historyexportfun(){
+            let that = this
+            historyexport(this.queryParams).then(response => {
+                console.log(response)
+                const blob = new Blob
+            })
         },
         handleSizeChange(val) {
             this.queryParams.pageSize = val

@@ -20,7 +20,16 @@
                             end-placeholder="结束日期"></el-date-picker>
                     </div>
                 </el-col>
-                <el-col :span="16">
+                <el-col :span="8">
+                            <div class="searchboxlist">
+                                <span>电站名称</span>
+                                <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                                    <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
+                                        :value="item.stationId" />
+                                </el-select>
+                            </div>
+                        </el-col>
+                <el-col :span="8">
                     <div class="filtratebox">
                 <el-button type="primary" size="small">查询</el-button>
                 <el-button size="small">重置</el-button>
@@ -73,7 +82,7 @@
                                 <img v-if="index1 == 0" src="../../../assets/images/order/ranking1.png" alt="">
                                 <img v-else-if="index1 == 1" src="../../../assets/images/order/ranking2.png" alt="">
                                 <img v-else src="../../../assets/images/order/ranking3.png" alt="">
-                                <div class="rankingname">
+                                <div class="rankingname" :class="'rankingname'+(index1+1)">
                                     <span>{{item1.name}}</span>
                                     <div class="rankingnum">
                                         <span>电量：{{item1.num}} 度</span>
@@ -90,7 +99,7 @@
 </template>
 
 <script>
-
+import { stationList} from "@/api/order/index"
 export default {
     name: 'manage',
     dicts: ['charge_mode'],
@@ -99,6 +108,10 @@ export default {
     data() {
         return {
             show3: false,
+            stationlist:[],
+            queryParams:{
+                stationId:null
+            },
             list:[
                 {'name':'渠道电量','listchil':[{
                     'name':'蜂潮智行-微信小程序',
@@ -181,8 +194,18 @@ export default {
 
     },
     mounted() {
+        this.getstationList()
     },
     methods: {
+        
+        //获取电站列表
+        getstationList(){
+            let that = this
+            stationList().then(response => {
+                console.log(response)
+                that.stationlist = response.data
+            })
+        },
     }
 }
 </script>
@@ -239,6 +262,26 @@ export default {
             color: #333333;
         }
     }
+}
+
+.searchboxlist {
+    display: flex;
+    height: 34px;
+    position: relative;
+    // margin-bottom: 16px;
+
+    span {
+        display: inline-block;
+        line-height: 34px;
+        position: absolute;
+        left: 12px;
+        top: 0px;
+        z-index: 1;
+        font-weight: 500;
+        font-size: 14px;
+        color: #8D8F92;
+    }
+
 }
 
 
@@ -389,6 +432,12 @@ export default {
                         color: #7E7E7E;
                     }
                 }
+            }
+            .rankingname2{
+                background: #F4F4F5;
+            }
+            .rankingname3{
+                background: #FDF7EF;
             }
         }
     }

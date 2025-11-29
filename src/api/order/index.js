@@ -51,3 +51,19 @@ export function stationorderlist(data) {
     params: data
   })
 }
+//财务总览
+export function financeData(data) {
+  return request({
+    url: '/finance/index',
+    method: 'post',
+    data: data
+  })
+}
+//订单导出
+export function historyexport(data) {
+  return request({
+    url: '/order/export',
+    method: 'post',
+    data: data
+  })
+}

@@ -17,13 +17,13 @@
                         <!-- <span>支付时间</span> -->
                         <el-date-picker v-model="dateRange" style="width: 100%;height: 32px;" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期"></el-date-picker>
+                            end-placeholder="结束日期" @change="timeChange"></el-date-picker>
                     </div>
                 </el-col>
                 <el-col :span="16">
                     <div class="filtratebox">
-                <el-button type="primary" size="small">查询</el-button>
-                <el-button size="small">重置</el-button>
+                <el-button type="primary" size="small" @click="getfinanceData">查询</el-button>
+                <el-button size="small" @click="reshfun">重置</el-button>
                 <el-button size="small">导出订单</el-button>
             </div>
                 </el-col>
@@ -35,10 +35,10 @@
                     <span class="nametitle">待开票</span>
                     <div class="occupynameleft">
                        <div>
-                        <span class="t1">给用户开票(笔)</span><div class="t2"> <span>8</span></div>
+                        <span class="t1">给用户开票(笔)</span><div class="t2"> <span>{{viewdata.userInvoice}}</span></div>
                        </div>
                        <div>
-                        <span class="t1">待给平台开票金额(笔)</span><div class="t2"><span>8</span></div>
+                        <span class="t1">待给平台开票金额(笔)</span><div class="t2"><span>{{viewdata.platformInvoice}}</span></div>
                        </div>
                     </div>
                 </el-col>
@@ -46,10 +46,10 @@
                     <span class="nametitle">税费列表</span>
                     <div class="occupynameleft leftblue">
                         <div>
-                        <span class="t1">开票总金额(元)</span><div class="t2"><span>263.32</span></div>
+                        <span class="t1">开票总金额(元)</span><div class="t2"><span>{{viewdata.invoiceTotalPrice}}</span></div>
                        </div>
                        <div>
-                        <span class="t1">税点总金额(元)</span><div class="t2"> <span>20.65</span></div>
+                        <span class="t1">税点总金额(元)</span><div class="t2"> <span>{{viewdata.tax}}</span></div>
                        </div>
                     </div>
                 </el-col>
@@ -62,10 +62,10 @@
                     <span class="nametitle">提现总额</span>
                     <div class="occupynameleft">
                        <div style="width: 60%;">
-                        <span class="t1">已到卡金额(元)</span><div class="t2"> <span>100000.00</span></div>
+                        <span class="t1">已到卡金额(元)</span><div class="t2"> <span>{{viewdata.withdrawalBalance}}</span></div>
                        </div>
                        <div style="width: 40%;">
-                        <span class="t1">提现手续费(元)</span><div class="t2"><span>1730.00</span></div>
+                        <span class="t1">提现手续费(元)</span><div class="t2"><span>{{viewdata.commissionAmount}}</span></div>
                        </div>
                     </div>
                 </el-col>
@@ -80,13 +80,13 @@
                                 </el-tooltip>
                             </div>
                             <div class="t2 withdrawbox">
-                                <span>126826.00</span>
+                                <span>{{viewdata.balance}}</span>
                                 <!-- <span class="withdraw">提现</span> -->
                                 <el-button style="margin-left: 25px;" type="primary" size="small" @click="dialogTableVisible=true">提现</el-button>
                             </div>
                        </div>
                        <div style="width: 40%;">
-                        <div class="t1"><span>待入账金额(元)</span></div><div class="t2"> <span>16125.84</span></div>
+                        <div class="t1"><span>待入账金额(元)</span></div><div class="t2"> <span>{{viewdata.totalWaitClearingAmount}}</span></div>
                        </div>
                        <div class="infolable">用户通过余额、支付宝、微信、米豆支付的订单将统一结算到聚合账户中。</div>
                     </div>
@@ -96,10 +96,10 @@
                     <span class="nametitle">提现中</span>
                     <div class="occupynameleft">
                        <div style="width: 60%;">
-                        <span class="t1">应到卡金额(元)</span><div class="t2"> <span>100000.00</span></div>
+                        <span class="t1">应到卡金额(元)</span><div class="t2"> <span>{{viewdata.realityAmount}}</span></div>
                        </div>
                        <div style="width: 40%;">
-                        <span class="t1">提现手续费(元)</span><div class="t2"><span>130.00</span></div>
+                        <span class="t1">提现手续费(元)</span><div class="t2"><span>{{viewdata.commissionAmount}}</span></div>
                        </div>
                     </div>
                 </el-col>
@@ -144,20 +144,10 @@
                             </div>
                         </div>
                         <div class="bottomtotalcon">
-                            <div>
-                                <span>乐聪即刻行充电站(沁县一号)</span>
-                                <span>服务费20%</span>
-                                <span>236.00</span>
-                            </div>
-                            <div>
-                                <span>乐聪即刻行充电站(星瑞众创)</span>
-                                <span>服务费单笔0.25</span>
-                                <span>236.00</span>
-                            </div>
-                            <div>
-                                <span>乐聪即刻行充电站(掌合天下)</span>
-                                <span>服务费20%</span>
-                                <span>236.00</span>
+                            <div v-for="(item,index) in viewdata.stations" :key="index">
+                                <span>{{ item.name }}</span>
+                                <span>{{item.sharingRate}}</span>
+                                <span>{{item.sharingPrice}}</span>
                             </div>
                         </div>
                     </div>
@@ -166,7 +156,7 @@
                     <span class="nametitle">分润总和</span>
                     <div class="occupynamesh">
                         <span class="t1">分润总额度(元)</span>
-                        <span class="t1 t2">26826.00</span>
+                        <span class="t1 t2">{{viewdata.sharingPrice}}</span>
                         <span class="t1 t3">分润费：若是固定抽成，按每笔结算订单进行抽成（含卡券收入抽成） </span>
                         <span class="t1 t3">已在结算服务费中进行扣除，可点击查看具体明细。</span>
                     </div>
@@ -175,10 +165,11 @@
                 <el-col :xs="24" :sm="24" :md="12" :lg="8">
                     <span class="nametitle">开户信息</span>
                     <div class="occupynamesh">
-                        <span class="t1">运营商：乐聪（山西）智能科技有限公司</span>
-                        <span class="t1">家性质：加盟商</span>
-                        <span class="t1">开户行名称：农村商业银行股份有限公司保宁门支行</span>
-                        <span class="t1">收款卡号：4571712</span>
+                        <span class="t1">运营商：{{viewdata.merchantName}}</span>
+                        <span class="t1">商家性质：加盟商</span>
+                        <span class="t1">开户行名称：{{viewdata.merchantInfo.bankName}}</span>
+                        <span class="t1">收款卡号：{{viewdata.merchantInfo.bankCode}}</span>
+                        <span class="t1">预留手机号：{{viewdata.merchantInfo.legalMobile}}</span>
                     </div>
                 </el-col>
             </el-row>
@@ -256,6 +247,7 @@
 
 <script>
 
+import { financeData } from "@/api/order/index"
 export default {
     name: 'realorder',
     dicts: ['charge_mode'],
@@ -269,8 +261,13 @@ export default {
             dialogTableVisible:false,
             dateRange: '',
             input: '',
+            viewdata:{
+                merchantInfo:{},
+                stations:[],
+            },
             queryParams: {
-                status: '1'
+                endTime: null,
+                startTime: null,
             }
         }
     },
@@ -278,8 +275,32 @@ export default {
 
     },
     mounted() {
+        this.getfinanceData()
     },
     methods: {
+        reshfun(){
+            this.dateRange = null
+            this.queryParams.startTime = null
+                this.queryParams.endTime = null
+                this.getfinanceData()
+        },
+        getfinanceData(){
+            let that = this
+            financeData(this.queryParams).then(response => {
+                console.log(response)
+                this.viewdata = response.data
+            })
+        },
+        timeChange(val) {
+            if (val) {
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
+            }else {
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
+            }
+            
+        }
     }
 }
 </script>
@@ -458,7 +479,7 @@ color: #7E7E7E;
             color: #333333;
             padding:0px 20px;
             box-sizing: border-box;
-            line-height: 38px;
+            line-height: 31px;
             overflow: hidden;/*超出部分隐藏*/
             white-space: nowrap;/*不换行*/
             text-overflow:ellipsis;/*超出部分文字以...显示*/

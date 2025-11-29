@@ -29,6 +29,27 @@ export default {
 .searchboxlist .el-input__inner {
     padding-left: 80px !important;
 }
+.searchboxlist .searchbox {
+  border-left: 1px solid #DCDFE6;
+  border-right: 1px solid #DCDFE6;
+}
+.searchboxlist .searchbox .el-input__inner {
+    padding-left: 0px !important;
+    border: none;
+    height: 34px;
+    margin-top: 1px;
+    text-align: center;
+    border-radius: 0px;
+    outline: none;
+    
+}
+.searchboxlist2 .el-input__inner {
+    padding-left: 150px !important;
+}
+.searchboxlist3 .el-input__inner {
+    padding-left: 110px !important;
+}
+
 .searchboxlist .el-select--medium{
   width: 100% !important;
 }
