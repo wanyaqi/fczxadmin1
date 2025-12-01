@@ -5,7 +5,12 @@
     :max-height="tableAotoHeight" border  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
     <el-table-column
       prop="name"
-      label="电站名称/日期"
+      label="所属电站"
+      width="150">
+    </el-table-column>
+    <el-table-column
+      prop="name1"
+      label="终端名称/时间"
       width="150">
     </el-table-column>
       <el-table-column
@@ -30,6 +35,7 @@ export default {
             tableData: [{
           date: '2016-05-03',
           name: '乐聪即刻行充电站(掌合天下)',
+          name1: 'NJKX001-A',
           province: '上海',
           city: '普陀区',
           address: '上海市普陀区金沙江路 1518 弄',
