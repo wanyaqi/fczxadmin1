@@ -60,7 +60,7 @@
                 <span>故障中</span>
                 <strong>54</strong>
             </div>
-            <div>
+            <div class="active">
                 <span>停用中</span>
                 <strong>54</strong>
             </div>
@@ -83,18 +83,95 @@
             <div class="ordernum">
                 <span class="t1">设备列表</span>
             </div>
-            <div>
-                <div>
-                    <span>终端编号:LCSX001-A</span>
-                    <div>
-                        <span>01</span>
-                        <span>充电中</span>
-                        <div>
-                            <span>60%</span>
-                            <span></span>
+            <div class="indexlist">
+                <el-row :gutter="10">
+                    <el-col  :xs="12" :sm="8" :md="6" :lg="4" :xl="4" v-for="(index) in 20" :key="index">
+                        <div class="charlist">
+                            <span class="title">终端编号:LCSX001-A</span>
+                            <div class="typebox" v-if="index == 10">
+                                <span class="t1">01</span>
+                                <span class="t2">充电中</span>
+                                <div class="t3">
+                                    <span>60%</span>
+                                    <div class="jindu">
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="typebox"  v-else-if="index == 1">
+                                <span class="t1" style="background: #67C23A;">01</span>
+                                <span class="t2" style="color: #67C23A;">空闲中</span>
+                               
+                            </div>
+                            <div class="typebox"  v-else-if="index == 2">
+                                <span class="t1" style="background: #76747C;">01</span>
+                                <span class="t2" style="color: #76747C;">离线中</span>
+                               
+                            </div>
+                            <div class="typebox"  v-else-if="index == 3">
+                                <span class="t1" style="background: #E55240;">01</span>
+                                <span class="t2" style="color: #E55240;">故障中</span>
+                               
+                            </div>
+                            <div class="typebox"  v-else-if="index == 4">
+                                <span class="t1" style="background: #0090FF;">01</span>
+                                <span class="t2" style="color: #0090FF;">停用中</span>
+                               
+                            </div>
+                            <div class="typebox"  v-else>
+                                <span class="t1">01</span>
+                                <span class="t2">插枪未充</span>
+                                <div class="t4">
+                                   <span class="t5">04</span>
+                                   <span>:</span>
+                                   <span class="t5">30</span>
+                                   <span>:</span>
+                                   <span class="t5">02</span>
+                                </div>
+                            </div>
+                            <div class="boxinfo">
+                                <span class="caname">乐聪即刻行充电站(沁县一号)</span>
+                                <div>
+                                    <span>登录账号：</span>                                         
+                                    <strong>176****3504</strong>
+                                </div>
+                                <div>
+                                    <span>用户昵称：</span>
+                                    <strong>蜂潮智行_sMkp</strong>
+                                </div>
+                                <div>
+                                    <span>需求功率：</span>
+                                    <strong>26.7kw</strong>
+                                </div>
+                                <div>
+                                    <span>实时功率：</span>
+                                    <strong>26.63kw</strong>
+                                </div>
+                                <div>
+                                    <span>充电电量：</span>
+                                    <strong>3.992度</strong>
+                                </div>
+                                <div>
+                                    <span>充电方式：</span>
+                                    <strong>蜂潮智行-APP</strong>
+                                </div>
+                                <div>
+                                    <span>上次充电：</span>
+                                    <strong>2025-12-2 08:54:17</strong>
+                                </div>
+                                <div>
+                                    <span>停止原因：</span>
+                                    <strong>-</strong>
+                                </div>
+                                <div>
+                                    <span>持续时长：</span>
+                                    <strong>500天</strong>
+                                </div>
+                            </div>
+                            <div class="bottombtn">查看详情</div>
                         </div>
-                    </div>
-                </div>
+                    </el-col>
+                </el-row>
             </div>
             <div>
                 <div style="width: 100%; height: 10px"></div>
@@ -162,7 +239,144 @@ export default {
 .content {
     width: 100%;
 }
-
+.charlist{
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid #D4D9D7;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    .title{
+        height: 38px;
+        background: #EFF6FE;
+        border-bottom: 1px solid #D4D9D7;
+        display: block;
+        line-height: 38px;
+        font-weight: 600;
+font-size: 14px;
+color: #333333;
+padding-left: 13px;
+box-sizing: border-box;
+    }
+    .typebox{
+        height: 44px;
+        padding: 0px 13px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        .t1{
+            width: 20px;
+height: 20px;
+background: #F56D1C;
+border-radius: 4px;
+font-size: 14px;
+color: #FFFEFE;
+line-height: 20px;
+text-align: center;
+        }
+        .t2{
+            margin-left: 8px;
+            font-weight: 500;
+font-size: 14px;
+color: #F56D1C;
+        }
+        .t4{
+            display: flex;
+            background: #F5F5F5;
+            height: 100%;
+            padding: 0px 4px;
+            align-items: center;
+            box-sizing: border-box;
+            margin-left: 5px;
+            span{
+                color: #ABABAB;
+                display: block;
+                margin: 0px 2px;
+            }
+            .t5{
+                display: block;
+                width: 25px;
+                height: 26px;
+                background: #FFFFFF;
+                font-weight: 500;
+                font-size: 14px;
+                color: #FF0101;
+                line-height: 26px;
+                text-align: center;
+            }
+        }
+        .t3{
+            flex: 1;
+            padding: 0px 7px;
+            box-sizing: border-box;
+            span{
+                display: block;
+            }
+            :nth-child(1){
+                font-weight: 500;
+                font-size: 14px;
+                color: #F56D1C;
+                text-align: center;
+            }
+            .jindu{
+                width: 100%;
+                height: 3px;
+                margin-top: 3px;
+                background: #EBECF0;
+                position: relative;
+                span{
+                    position: absolute;
+                    display: block;
+                    left: 0px;
+                    top: 0px;
+                    height: 3px;
+                    width: 60%;
+                    background: #F56D1C;
+                }
+            }
+        }
+    }
+    .boxinfo{
+        padding: 0px 13px;
+        box-sizing: border-box;
+        .caname{
+            font-weight: 600;
+            font-size: 14px;
+            color: #333333;
+            line-height: 32px;
+        }
+        >div{
+            margin-top: 6px;
+            display: flex;
+            span{
+                font-weight: 500;
+                font-size: 14px;
+                display: block;
+                color: #7E7E7E;
+            }
+            strong{
+                font-weight: 500;
+                font-size: 14px;
+                color: #333333;
+                display: block;
+                flex: 1;
+                overflow: hidden; //超出的文本隐藏
+text-overflow: ellipsis; //溢出用省略号显示
+white-space: nowrap;  // 默认不换行；
+            }
+        }
+    }
+    .bottombtn{
+        width: 100%;
+        height: 38px;
+        margin-top: 15px;
+        line-height: 38px;
+        font-weight: 500;
+        font-size: 14px;
+        border-top: 1px solid #D4D9D7;
+        color: #F56D1C;
+        text-align: center;
+    }
+}
 .topflextitle {
     height: 50px;
     background: #FFFFFF;

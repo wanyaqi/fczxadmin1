@@ -135,6 +135,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/charging/station-data',
+    component: Layout,
+    hidden: true,
+    permissions: ['charging:monitoring:list'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/charging/management/data'),
+        name: 'Data',
+        meta: { title: '电站详情', activeMenu: '/charging/management' }
+      }
+    ]
+  },
+  {
     path: '/monitor/job-log',
     component: Layout,
     hidden: true,
