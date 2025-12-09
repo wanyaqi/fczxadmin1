@@ -67,3 +67,19 @@ export function historyexport(data) {
     data: data
   })
 }
+//提现账单统计
+export function withdrawStatics(data) {
+  return request({
+    url: '/withdraw/statics',
+    method: 'post',
+    data: data
+  })
+}
+//提现列表
+export function withdrawlist(data) {
+  return request({
+    url: '/withdraw/list',
+    method: 'get',
+    params: data
+  })
+}

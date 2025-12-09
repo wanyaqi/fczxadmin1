@@ -15,8 +15,8 @@
                     <div class="cpmpaninfo">
                         <div style="width: 100%;">
                             <span class="t1">主体名称</span>
-                            <span class="t2">乐聪（山西）智能科技有限公司</span>
-                            <span class="t3">ID：21</span>
+                            <span class="t2">{{staticsData.merchantName}}</span>
+                            <span class="t3">ID：{{staticsData.merchantId}}</span>
                         </div>
                     </div>
                 </el-col>
@@ -24,12 +24,12 @@
                     <div class="cpmpaninfo">
                        <div>
                         <span class="t1" style="color: #F56D1C;">已提现(元)</span>
-                        <span class="t2">100000.00</span>
+                        <span class="t2">{{staticsData.withdrawalAmount}}</span>
                         <span class="t3">到账金额</span>
                        </div>
                        <div>
                         <span class="t1"></span>
-                        <span class="t2">120</span>
+                        <span class="t2">{{staticsData.withdrawalCommission}}</span>
                         <span class="t3">手续费</span>
                        </div>
                     </div>
@@ -38,12 +38,12 @@
                     <div class="cpmpaninfo" style="border-right: 0px;">
                        <div>
                         <span class="t1" style="color: #03BF8F;">提现中(元)</span>
-                        <span class="t2">1200.00</span>
+                        <span class="t2">{{staticsData.withdrawingAmount}}</span>
                         <span class="t3">应到卡金额</span>
                        </div>
                        <div>
                         <span class="t1"></span>
-                        <span class="t2">120</span>
+                        <span class="t2">{{staticsData.withdrawingCommission}}</span>
                         <span class="t3">手续费</span>
                        </div>
                     </div>
@@ -56,23 +56,23 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>提现日期</span>
-                        <el-date-picker v-model="dateRange" style="width: 100%" value-format="yyyy-MM-dd"
+                        <el-date-picker v-model="queryParams.txtime" style="width: 100%" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期"></el-date-picker>
+                            end-placeholder="结束日期" @change="timefun"></el-date-picker>
                     </div>
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>提现单号</span>
-                        <el-input v-model="input" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.orderNumber" class='el-input' placeholder="请输入">
                         </el-input>
                     </div>
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>快捷选择</span>
-                        <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                            <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
+                        <el-select v-model="queryParams.withdrawType" placeholder="请选择" clearable>
+                            <el-option v-for="dict in dict.type.withdraw_status" :key="dict.value" :label="dict.label"
                                 :value="dict.value" />
                         </el-select>
                     </div>
@@ -82,64 +82,36 @@
 
             <div class="filtratebox">
                 <el-button type="primary" size="small">查询</el-button>
-                <el-button size="small">重置</el-button>
+                <el-button size="small" @click="reshdata">重置</el-button>
                 <el-button size="small">导出订单</el-button>
             </div>
         </div>
         
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-top: 0px;">
-            <div class="topmenu">
-                <el-row :gutter="10" >
-                    <el-col :span="5">
-                        <itemllist styletype="2" title="充电电量（度）" :num="860.43" :ratio="0"></itemllist>
-                    </el-col>
-                    <el-col :span="5">
-                        <itemllist styletype="1" title="充电次数（单）" :num="45" :ratio="-28"></itemllist>
-                    </el-col>
-                    <el-col :span="5">
-                        <itemllist styletype="2" title="订单总金额（元）" :num="733.14" :ratio="100"></itemllist>
-                    </el-col>
-                    <el-col :span="5">
-                        <itemllist styletype="1" title="订单总电费（元）" :num="400.52" :ratio="-28"></itemllist>
-                    </el-col>
-                    <el-col :span="5">
-                        <itemllist styletype="2" title="订单总服务费（元）" :num="332.62" :ratio="-28"></itemllist>
-                    </el-col>
-                </el-row>
-                
-            </div>
             <div class="ordernum">
                 <span class="t1">订单列表</span>
-                <span class="t2">共50条信息 | 提现成功 49条 | 提现中 1条 </span>
+                <span class="t2">共{{staticsData.totalNum}}条信息 | 提现成功 {{staticsData.withdrawalNum}}条 | 提现中 {{staticsData.withdrawingNum}}条 </span>
             </div>
             <div>
-                <div class="topheader">
-                    <div style="width: 100%;height: 10px;background-color: #ffffff;"></div>
-                    <div class="topheaderpos">
-                        <el-row :gutter="10">
-                            <el-col :span="6">
-                                <div class="linerig"><span class="t1">基本信息</span><span class="t2"></span></div>
-                            </el-col>
-                            <el-col :span="5">
-                                <div class="linerig"><span class="t1">提现金额信息</span><span class="t2"></span></div></el-col>
-                            <el-col :span="6">
-                                <div class="linerig"><span class="t1">账户信息</span><span class="t2"></span></div></el-col>
-                            <el-col :span="5">
-                                <div class="linerig"><span class="t1">操作人</span><span class="t2"></span></div></el-col>
-                            <el-col :span="2">
-                                <div class="linerig"><span class="t1">回执单</span></div></el-col>
-                        </el-row>
-                    </div>
-                </div>
                 <div class="listboxstawm">
-                    <div v-for="i in 10" :key="i" class="listboxsta">
-                        <orderitem></orderitem>
-                    </div>
+                    
+                    <orderitem :loadingtype="loading" :tabledata="tabledata"></orderitem>
+                    <!-- <div v-for="i in 10" :key="i" class="listboxsta">
+                    </div> -->
                 </div>
-                <div style="width: 100%;height: 45px;"></div>
+                <div style="width: 100%;height: 10px;"></div>
                 <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
                     </el-pagination>
                 </div>
             </div>
@@ -150,9 +122,11 @@
 <script>
 
 import orderitem from '../components/orderitem'
+import { withdrawStatics,withdrawlist } from "@/api/order/index"
+
 export default {
     name: 'realorder',
-    dicts: ['charge_mode'],
+    dicts: ['withdraw_status'],
     components: {
         orderitem,
         // itemllist
@@ -160,10 +134,20 @@ export default {
     data() {
         return {
             show3: false,
-            dateRange: '',
+            dateRange: '',    
+            total:0,        
+            loading: false,
+            staticsData:{},
+            tabledata:[],
             input: '',
             queryParams: {
-                status: '1'
+                orderNumber: null,
+                pageNum: 1,
+                pageSize: 10,
+                endTime: null,
+                txtime: null,
+                withdrawType:null,
+                startTime: null,
             }
         }
     },
@@ -171,8 +155,62 @@ export default {
 
     },
     mounted() {
+        this.getstatics()
+        this.getlist()
     },
     methods: {
+        
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getlist()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getlist()
+        },
+        reshdata(){
+            this.queryParams = {
+                orderNumber: null,
+                endTime: null,
+                pageNum: 1,
+                pageSize: 10,
+                txtime: null,
+                withdrawType:null,
+                startTime: null,
+            }
+        },
+        //获取列表
+        
+        getlist(){
+            let that = this
+            withdrawlist(this.queryParams).then(response => {
+                that.tabledata=[]
+                console.log(response)
+                that.loading = false
+                that.serloading = false
+                that.total = response.total
+                that.tabledata = response.rows
+            })
+        },
+        getstatics(){
+            let that = this
+            withdrawStatics(this.queryParams).then(response => {
+                console.log(response)
+                this.staticsData = response.data
+            })
+        },
+        
+        timefun(val){
+            console.log(val)
+            if(val){
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
+            }else{
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
+            }
+        },
+        
     }
 }
 </script>
@@ -274,17 +312,6 @@ color: #7E7E7E;
     background: #ffffff;
     top: 0px;
     z-index: 1;
-
-    .topheaderpos {
-        height: 42px;
-        background: #F5F5F5;
-        border-radius: 8px 8px 0px 0px;
-        border: 1px solid #F1F1F1;
-
-        padding-left: 20px;
-        padding-right: 20px;
-        box-sizing: border-box;
-    }
     .linerig{
     display: flex;
     height: 100%;
@@ -317,6 +344,7 @@ color: #7E7E7E;
     align-items: center;
     display: flex;
     justify-content: flex-end;
+    z-index: 10;
 }
 
 .listboxstawm {

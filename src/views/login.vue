@@ -56,7 +56,7 @@
     </el-form>
     <!--  底部  -->
     <div class="el-login-footer">
-      <span>Copyright © 2018-2025 ruoyi.vip All Rights Reserved.</span>
+      <span>ICP备案号：晋ICP备2023015477号-2A</span>
     </div>
   </div>
 </template>
