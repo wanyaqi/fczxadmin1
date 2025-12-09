@@ -9,8 +9,8 @@ const CompressionPlugin = require('compression-webpack-plugin')
 
 const name = process.env.VUE_APP_TITLE || '蜂潮智行管理系统' // 网页标题
 
-// const baseUrl = 'http://39.101.77.159:8089' // 后端接口
-const baseUrl = 'http://192.168.1.10:8080' // 后端接口
+const baseUrl = 'http://39.101.77.159:9091' // 后端接口
+// const baseUrl = 'http://192.168.1.10:8080' // 后端接口
 
 const port = process.env.port || process.env.npm_config_port || 80 // 端口
 

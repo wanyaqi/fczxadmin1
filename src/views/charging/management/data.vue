@@ -9,49 +9,42 @@
             </div>
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
-        <div style="padding:18px 20px;background-color: #ffffff;box-sizing: border-box;">
-            <el-row :gutter="10">
-                <el-col :span="8">
-                    <div class="searchboxlist">
-                        <span>电站名称</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
-                                :value="item.stationId" />
-                        </el-select>
+        <div>
+            <div class="editboxleft">
+                <span class="toptitle">基本信息</span>
+                <div class="infobox">
+                    <div class="toprdit">
+                        <strong>基本信息</strong>
+                        <span>编辑</span>
                     </div>
-                </el-col>
-                <el-col :span="8">
-                    <div class="searchboxlist">
-                        <span>终端编号</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
-                                :value="item.stationId" />
-                        </el-select>
+                    <div class="liststyle">
+                        <strong class="t1">电站头图：</strong>
+                        <img class="t3" src="../../../assets/images/order/listback.png" alt="">
+                    </div>    
+                    <div class="liststyle">
+                        <strong class="t1">电站名称：</strong>
+                        <span class="t2">乐聪即刻行充电站(星瑞众创)</span>
                     </div>
-                </el-col>
-                <el-col :span="8">
-                    <div class="filtratebox">
-                        <el-button type="primary" size="small">查询</el-button>
-                        <el-button size="small">重置</el-button>
-                        <el-button size="small">导出订单</el-button>
+                    <div class="liststyle">
+                        <strong class="t1">分润模式：</strong>
+                        <span class="t2">服务费分润</span>
                     </div>
-                </el-col>
-            </el-row>
-        </div>
-        <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
-        <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
-            <div class="ordernum">
-                <span class="t1">电站列表</span>
-                <span class="t2">共50条信息</span>
-            </div>
-            <div>
-                <div style="width: 100%; height: 10px"></div>
-                <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
-                    </el-pagination>
+                    <div class="liststyle">
+                        <strong class="t1">分润比例：</strong>
+                        <span class="t2">20%</span>
+                    </div>
+                    <div class="liststyle">
+                        <strong class="t1">运营状态：</strong>
+                        <span class="t2">经营中</span>
+                    </div>
+                    <div class="liststyle">
+                        <strong class="t1">电站地址：</strong>
+                        <div>
+                            <span class="t2">山西省长治市体育路职业高级中学</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-
         </div>
     </div>
 </template>
@@ -65,43 +58,14 @@ export default {
     },
     data() {
         return {
-            show3: false,
-            stationlist: [],
-            selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
-            queryParams: {
-                stationId: null
-            },
-            seldayId: 'daterange',
-            inputaccount: '',
-            radio: 1,
-            dialogTableVisible: false,
-            dateRange: '',
-            dateRange1: '',
-            input: '',
-            queryParams: {
-                status: '1'
-            }
         }
     },
     computed: {
 
     },
     mounted() {
-        this.getstationList()
     },
     methods: {
-        timetype() {
-            this.dateRange = null
-            this.dateRange1 = null
-        },
-        //获取电站列表
-        getstationList() {
-            let that = this
-            stationList().then(response => {
-                console.log(response)
-                that.stationlist = response.data
-            })
-        },
     }
 }
 </script>
@@ -109,6 +73,68 @@ export default {
 <style lang="scss" scoped>
 .content {
     width: 100%;
+}
+
+.editboxleft {
+    padding: 0px 20px;
+
+    .toptitle {
+        font-weight: 500;
+        font-size: 16px;
+        color: #F56D1C;
+        line-height: 50px;
+    }
+
+    .infobox {
+        width: 1000px;
+        border-radius: 4px;
+        border: 1px solid #C9C9C9;
+        padding: 0px 27px;
+        box-sizing: border-box;
+
+        .toprdit {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 50px;
+
+            strong {
+                font-weight: 500;
+                font-size: 14px;
+                color: #333333;
+            }
+
+            span {
+                height: 28px;
+                padding: 0px 10px;
+                border-radius: 4px;
+                font-size: 14px;
+                line-height: 28px;
+                display: block;
+                margin-left: auto;
+                color: #F56D1C;
+                border: 1px solid #F56D1C;
+            }
+        }
+        .liststyle{
+            display: flex;
+            margin-top: 13px;
+            .t1{
+                font-weight: 500;
+                font-size: 14px;
+                color: #7E7E7E;
+                margin-right: 40px;
+            }
+            .t3{
+                width: 102px;
+            }
+            .t2{
+                font-weight: 500;
+font-size: 14px;
+color: #333333;
+            }
+        }
+    }
 }
 
 .topflextitle {
@@ -160,104 +186,5 @@ export default {
             color: #333333;
         }
     }
-}
-
-.searchboxlist {
-    display: flex;
-    height: 34px;
-    position: relative;
-
-    span {
-        display: inline-block;
-        line-height: 34px;
-        position: absolute;
-        left: 12px;
-        top: 0px;
-        z-index: 1;
-        font-weight: 500;
-        font-size: 14px;
-        color: #8D8F92;
-    }
-
-    .searchbox {
-        position: absolute;
-        top: 0px;
-        left: 80px;
-        z-index: 10;
-        width: 60px;
-    }
-
-}
-
-
-.searchboxlist1 {
-    display: flex;
-    height: 34px;
-    position: relative;
-    // margin-bottom: 16px;
-
-    span {
-        display: inline-block;
-        line-height: 34px;
-        position: absolute;
-        left: 12px;
-        top: 0px;
-        z-index: 1;
-        font-weight: 500;
-        font-size: 14px;
-        color: #8D8F92;
-    }
-
-}
-
-.filtratebox {
-    display: flex;
-    align-content: center;
-
-    .filtratetext {
-        display: flex;
-        align-items: center;
-        margin-left: 20px;
-        cursor: pointer;
-
-        span {
-            font-weight: 500;
-            margin-right: 5px;
-            font-size: 14px;
-            color: #F56D1C;
-        }
-    }
-}
-
-.ordernum {
-    width: 100%;
-    height: 64px;
-    line-height: 64px;
-
-    .t1 {
-        font-weight: 500;
-        font-size: 16px;
-        color: #000000;
-    }
-
-    .t2 {
-        font-weight: 500;
-        font-size: 14px;
-        color: #7E7E7E;
-        margin-left: 12px;
-    }
-}
-
-.pagination {
-    width: 100%;
-    position: fixed;
-    right: 20px;
-    bottom: 36px;
-    background-color: #ffffff;
-    height: 40px;
-    align-items: center;
-    display: flex;
-    justify-content: flex-end;
-    z-index: 10;
 }
 </style>

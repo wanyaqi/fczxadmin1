@@ -1,0 +1,166 @@
+<template>
+    <div class="content">
+
+        <div class="topflextitle">
+            <div class="titlename">平台攻略</div>
+            <span class="toplable"></span>
+            <div class="sybox">
+                <img src="../../../assets/images/syicon.png" alt="">
+                <span>使用指南</span>
+            </div>
+        </div>
+        <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
+        <div style="padding-left: 20px;overflow: hidden;">
+            <div class="titlenames">平台使用攻略</div>
+            <div class="listbox" v-for="item in 13" :key="item" @click="topage">
+                <div class="topimg">
+                    <img src="../../../assets/images/syicon.png" alt="">
+                    <span>使用指南</span>
+                </div>
+                <span class="t1">订单管理使用攻略</span>
+                <span class="t2">2025-09-29 17:56:01</span>
+            </div>
+        </div>
+        <div style="padding-left: 20px;overflow: hidden;">
+            <div class="titlenames">电站活动推广</div>
+            <div class="listbox" v-for="item in 13" :key="item">
+                <div class="topimg">
+                    <img src="../../../assets/images/syicon.png" alt="">
+                    <span>使用指南</span>
+                </div>
+                <span class="t1">订单管理使用攻略</span>
+                <span class="t2">2025-09-29 17:56:01</span>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+export default {
+    name: 'astrict',
+    components: {
+    },
+    data() {
+        return {
+            form: {
+                desc: '',
+                
+            },
+            checked:false
+        }
+    },
+    computed: {
+
+    },
+    mounted() {
+    },
+    methods: {
+        topage(){
+            this.$router.push({ path: "/admin/strategy-data/detail/100", query: {id: "1", name: "若依"} });
+        }
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+.content {
+    width: 100%;
+}
+.titlenames{
+    font-weight: 500;
+        font-size: 16px;
+        color: #000000;
+        line-height: 50px;
+}
+.listbox{
+    width: calc(20% - 20px);
+    float: left;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    background: #FAFAFA;
+    cursor: pointer;
+        border-radius: 4px;
+        margin-right: 20px;
+        margin-bottom: 20px;
+    .topimg{
+        display: flex;
+        align-items: center;
+        img {
+            width: 14px;
+            height: 14px;
+        }
+
+        span {
+            font-weight: 500;
+            margin-left: 10px;
+            font-size: 14px;
+            color: #333333;
+        }
+    }
+    .t1{
+        font-weight: 500;
+font-size: 16px;
+color: #333333;
+display: block;
+margin: 10px 0px;
+padding-left: 24px;
+    }
+    .t2{
+        display: block;
+        font-weight: 500;
+font-size: 12px;
+color: #333333;
+text-align: right;
+    }
+}
+.topflextitle {
+    height: 50px;
+    background: #FFFFFF;
+    border-radius: 4px;
+    padding: 0px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    .toplable {
+        font-weight: 500;
+        font-size: 12px;
+        color: #F56D1C;
+        margin-left: 10px;
+    }
+
+    .titlename {
+        font-weight: 500;
+        font-size: 16px;
+        color: #000000;
+        line-height: 50px;
+    }
+
+    .sybox {
+        display: flex;
+        // display: inline-block;
+        width: 95px;
+        height: 50px;
+        align-items: center;
+        margin-left: auto;
+        position: absolute;
+        cursor: pointer;
+        right: 10px;
+        top: 0px;
+        background: #ffffff;
+
+        img {
+            width: 14px;
+            height: 14px;
+        }
+
+        span {
+            font-weight: 500;
+            margin-left: 10px;
+            font-size: 14px;
+            color: #333333;
+        }
+    }
+}
+</style>

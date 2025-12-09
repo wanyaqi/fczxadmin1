@@ -54,13 +54,13 @@
                             基本信息
                             </el-button>
                     </router-link>
-                   
-                    <el-button
-          @click.native.prevent="deleteRow(scope.$index, tableData)"
-          type="text"
-          size="small">
-          电价管理
-        </el-button>
+                    <router-link :to="'/charging/price/detail/' + scope.row.id" class="link-type">
+                        <el-button
+                            type="text"
+                            size="small">
+                            电价管理
+                            </el-button>
+                    </router-link>
                 </template>
             </el-table-column>
         </el-table>

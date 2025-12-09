@@ -50,7 +50,7 @@ export default {
     padding-left: 110px !important;
 }
 
-.searchboxlist .el-select--medium{
+.searchboxlist .el-select--medium,.searchboxlist .el-date-editor{
   width: 100% !important;
 }
 .listtooltip{
