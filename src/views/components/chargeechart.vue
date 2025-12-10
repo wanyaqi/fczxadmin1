@@ -142,11 +142,13 @@
         box-sizing: border-box;
         display: flex;
         align-items: center;
-        .title{
-            font-weight: 500;
-            font-size: 18px;
-            color: #000000;
-        }
+        .title {
+        font-weight: 500;
+        font-size: 18px;
+        color: #000000;
+        margin: 0px;
+    text-align: left;
+    }
     }
     .echboxright{
       display: flex;

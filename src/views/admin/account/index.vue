@@ -175,6 +175,74 @@
     </el-table>
             </div>
         </div>
+        <el-dialog :visible.sync="dialogTableVisible"  top="calc(50vh - 230px) !important" custom-class="dialogclass" width="510px" :show-close="false">
+            <div slot="title" style="padding-bottom: 20px;">
+                <div  class="diatitle">
+                    <span class="t1">余额提现</span>
+                    <span class="t2">可提现金额：{{viewdata.balance}}元</span>
+                    <img @click="dialogTableVisible = false" src="../../../assets/images/order/disclose.png" alt="">
+                </div>
+                <div class="infolist">
+                    <div class="selecttype" style="height: 40px;">
+                        <div class="infoleft">
+                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <span>提现金额</span>
+                        </div>
+                        <div class="inforight">
+                            <el-radio-group v-model="tcquery.withdrawalType">
+                                <el-radio :label="1">全部</el-radio>
+                                <el-radio :label="2">自定义</el-radio>
+                            </el-radio-group>
+                        </div>
+                    </div>
+                    <div class="selecttype">
+                        <div class="infoleft">
+                            
+                        </div>
+                        <div class="inforight">
+                            <el-input v-model="tcquery.withdrawalAmount" type="number" @blur="moneyblur" placeholder="请输入提现金额" v-if="tcquery.withdrawalType==2">
+                                <template slot="prefix">
+                                    <span style="font-weight: 500;color: #000;line-height: 36px;">￥</span>
+                                </template>
+                            </el-input>
+                            <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span>
+                        </div>
+                    </div>
+                    <div class="selecttype" style="height: 40px;">
+                        <div class="infoleft">
+                            <img src="../../../assets/images/order/tx2.png" alt="">
+                            <span>到卡金额</span>
+                        </div>
+                        <div class="inforight">
+                           <span class="pricesty">￥{{tcquery.banlance}}</span>
+                        </div>
+                    </div>
+                    <div class="selecttype" style="height: 40px;">
+                        <div class="infoleft">
+                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <span style="padding-left: 16px;">手续费</span>
+                        </div>
+                        <div class="inforight">
+                           <span class="pricesty">￥{{tcquery.commissionAmount}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="infobankname">
+                    <span>开户行名称：{{viewdata.merchantInfo.bankName}}</span>
+                    <span>收款卡号：{{viewdata.merchantInfo.bankCode}}</span>
+                </div>
+                
+                <div class="banknamebg">
+                        <span>请确保银行卡的户名与卡号正确，如需修改，请前往</span>
+                        <span class="t1" @click="tokaihu">开户信息变更</span>
+                        <span>设置</span>
+                    </div>
+                <div class="btn">
+                    <el-button type="primary" size="small" @click="towithdrawsq">提现</el-button>
+                    <el-button size="small"  @click="dialogTableVisible = false">取消</el-button>
+                </div>
+            </div>
+</el-dialog>
     </div>
 </template>
 
@@ -185,6 +253,7 @@ export default {
     },
     data() {
         return {
+            dialogTableVisible:true,
             form: {
                 desc: '',
                 
@@ -463,4 +532,116 @@ export default {
         }
     }
 }
+
+
+
+.diatitle{
+    width: 100%;
+    height: 60px;
+    display: flex;
+    background: #F5F5F5;
+border: 1px solid #F1F1F1;
+align-items: center;
+padding:0px 16px;
+box-sizing: border-box;
+    .t1{
+        font-weight: 600;
+font-size: 16px;
+color: #333333;
+    }
+    .t2{
+        margin-left: 13px;
+        font-weight: 500;
+font-size: 14px;
+color: #F56D1C;
+    }
+    img{
+        margin-left: auto;
+        width: 12px;
+        cursor: pointer;
+    }
+}
+.infolist{
+    width: 477px;
+    background: #FFFFFF;
+    border-radius: 4px;
+    padding: 10px 17px;
+    margin-left: 16px;
+    margin-top: 13px;
+    box-sizing: border-box;
+    border: 1px solid #F1F1F1;
+        .selecttype{
+            width: 100%;
+            display: flex;
+            // height: 40px;
+            align-items: center;
+            .infoleft{
+                width: 94px;
+                display: flex;
+                align-items: center;
+                img{
+                    width: 14px;
+                    height: 14px;
+                }
+                span{
+                    font-weight: 500;
+                    font-size: 14px;
+                    margin-left: 5px;
+                    color: #7E7E7E;
+                }
+            }
+            .inforight{
+                flex: 1;
+                .infotx{
+                    font-weight: 500;
+                    font-size: 12px;
+                    color: #7E7E7E;
+                    line-height: 26px;
+                }
+                .pricesty{
+                    font-weight: 500;
+                    font-size: 14px;
+                    color: #333333;
+                    line-height: 26px;
+                }
+            }
+        }
+    }
+    .infobankname{
+        width: 477px;
+        // height: 64px;
+        background: #F5F5F5;
+        border-radius: 4px;
+        margin: 8px 16px;
+        padding: 8px 0px;
+        border: 1px solid #F1F1F1;
+        span{
+            font-weight: 500;
+            font-size: 14px;
+            padding-left: 17px;
+            display: block;
+            color: #7E7E7E;
+            line-height: 29px;
+        }
+    }
+    .banknamebg{
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 17px;
+        span{
+            font-weight: 500;
+font-size: 12px;
+color: #7E7E7E;
+        }
+        .t1{
+            color: #F56D1C;
+            cursor: pointer;
+        }
+    }
+    .btn{
+        padding-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 17px;
+    }
 </style>

@@ -282,6 +282,8 @@ export default {
         font-weight: 500;
         font-size: 18px;
         color: #000000;
+        margin: 0px;
+    text-align: left;
     }
 
     .lable {

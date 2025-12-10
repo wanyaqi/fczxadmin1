@@ -144,7 +144,7 @@
             </el-table-column>
             <el-table-column fixed="right" label="详情" width="100">
                 <template slot-scope="scope">
-                    <el-button @click="handleClick(scope.row)" type="text" size="small">订单详情</el-button>
+                    <el-button @click="topage(scope.row)" type="text" size="small">订单详情</el-button>
                 </template>
             </el-table-column>
         </el-table>
@@ -187,7 +187,9 @@ export default {
         },100)
     },
     methods: {
-        
+        topage(){
+            this.$router.push({ path: "/order/order-data/detail/100", query: {id: "1", name: "若依"} });
+        },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};
         rowBackground.background = "#f5f5f5";

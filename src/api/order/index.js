@@ -83,3 +83,27 @@ export function withdrawlist(data) {
     params: data
   })
 }
+//提现申请
+export function withdrawsq(data) {
+  return request({
+    url: '/withdraw/withdraw',
+    method: 'post',
+    data: data
+  })
+}
+//结算统计
+export function plastatics(data) {
+  return request({
+    url: '/platformSettlement/statics',
+    method: 'get',
+    params: data
+  })
+}
+//结算统计列表
+export function plalist(data) {
+  return request({
+    url: '/platformSettlement/list',
+    method: 'get',
+    params: data
+  })
+}

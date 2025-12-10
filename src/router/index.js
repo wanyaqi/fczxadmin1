@@ -149,6 +149,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/order/order-data',
+    component: Layout,
+    hidden: true,
+    permissions: ['order:history:list'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/order/orderData/index'),
+        name: 'Data',
+        meta: { title: '订单详情', activeMenu: '/order/history' }
+      }
+    ]
+  },
+  {
     path: '/charging/price',
     component: Layout,
     hidden: true,

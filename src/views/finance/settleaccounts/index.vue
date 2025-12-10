@@ -48,63 +48,63 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>结算日期</span>
-                        <el-date-picker v-model="dateRange" style="width: 100%" value-format="yyyy-MM-dd"
+                        <el-date-picker v-model="queryParams.time" style="width: 100%" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期"></el-date-picker>
+                            end-placeholder="结束日期" @change="jstimefun"></el-date-picker>
                     </div>
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>结算单号</span>
-                        <el-input v-model="input" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.orderNumber" class='el-input' placeholder="请输入">
                         </el-input>
                     </div>
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>电站名称</span>
-                        <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                            <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
-                                :value="dict.value" />
-                        </el-select>
+                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                                    <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
+                                        :value="item.stationId" />
+                                </el-select>
                     </div>
                 </el-col>
             </el-row>
             
 
             <div class="filtratebox">
-                <el-button type="primary" size="small">查询</el-button>
-                <el-button size="small">重置</el-button>
+                <el-button type="primary" size="small" @click="getstatics">查询</el-button>
+                <el-button size="small" @click="reshdata()">重置</el-button>
                 <el-button size="small">导出订单</el-button>
             </div>
         </div>
         
         <div class="occupyname occupynameprice" style="margin-top: 0px;">
             <el-row :gutter="10">
-                <el-col :xs="12" :sm="12" :md="6" :lg="3">
+                <el-col :xs="12" :sm="12" :md="12" :lg="3">
                     <div class="occupynameleft">
                         <span class="t1">到账金额</span>
                         <div class="t2"> 
-                            <span>1500</span>
+                            <span>{{staticsData.amount}}</span>
                         </div>
                         <img class="toleft" src="../../../assets/images/order/icondeng.png" alt="">
                     </div>
                 </el-col>
-                <el-col :xs="12" :sm="12" :md="6" :lg="3">
+                <el-col :xs="12" :sm="12" :md="12" :lg="3">
                     <div class="occupynameleft" style="background-color: #EFF6FE;">
                         <span class="t1">充电结算金额</span>
                         <div class="t2"> 
-                            <span>1600</span>
+                            <span>{{staticsData.chargeAmount}}</span>
                         </div>
                         <img class="toleft" src="../../../assets/images/order/iconjian.png" alt="">
                     </div>
                 </el-col>
                 
-                <el-col :xs="24" :sm="24" :md="12" :lg="9">
+                <el-col :xs="24" :sm="24" :md="24" :lg="9">
                     <div class="occupynameleft">
                         <span class="t1">扣款金额</span>
                         <div class="t2"> 
-                            <span>50.00</span>
+                            <span>{{staticsData.deductionTotalAmount}}</span>
                         </div>
                         <div class="addinfo">
                             <div v-for="(item,index) in itemlist" :key="item.id">
@@ -129,7 +129,7 @@
                     <div class="occupynameleft" style="background-color: #EFF6FE;">
                         <span class="t1">平台补贴</span>
                         <div class="t2"> 
-                            <span>50.00</span>  
+                            <span>{{staticsData.subsidyAmount}}</span>  
                         </div>
                         <div class="addinfo" style="justify-content: flex-start">
                             <div v-for="(item,index) in itemlist1" :key="item.id">
@@ -161,8 +161,8 @@
                 </el-col>
                 <el-col :span="16">
                     <div class="filtratebox">
-                <el-button type="primary" size="small">查询</el-button>
-                <el-button size="small">重置</el-button>
+                <el-button type="primary" size="small" @click="getstatics()">查询</el-button>
+                <el-button size="small" @click="reshdata()">重置</el-button>
                 <el-button size="small">导出订单</el-button>
             </div>
                 </el-col>
@@ -209,6 +209,8 @@
 
 <script>
 
+import { plastatics,stationList,plalist } from "@/api/order/index"
+import { time } from "echarts";
 export default {
     name: 'realorder',
     dicts: ['charge_mode'],
@@ -221,21 +223,27 @@ export default {
             radio:1,
             dialogTableVisible:false,
             dateRange: '',
+            stationlist:[],
+            staticsData:{},
             input: '',
             itemlist:[
-                {name:'分润',remark:'分润提示消息',price:200,id:1},
-                {name:'sass费',remark:'sass费提示消息',price:200,id:2},
-                {name:'支付手续费',remark:'支付手续费提示消息',price:200,id:3},
-                {name:'引流抽成',remark:'引流抽成提示消息',price:200,id:4},
-                {name:'其他',remark:'其他提示消息',price:200,id:5},
+                {name:'分润',remark:'分润提示消息',price:0,id:1},
+                {name:'sass费',remark:'sass费提示消息',price:0,id:2},
+                {name:'支付手续费',remark:'支付手续费提示消息',price:0,id:3},
+                {name:'引流抽成',remark:'引流抽成提示消息',price:0,id:4},
+                {name:'其他',remark:'其他提示消息',price:0,id:5},
             ],
             itemlist1:[
-                {name:'优惠券',remark:'分润提示消息',price:200,id:1},
-                {name:'米豆',remark:'sass费提示消息',price:200,id:2},
-                {name:'会员折扣',remark:'支付手续费提示消息',price:200,id:3}
+                {name:'优惠券',remark:'分润提示消息',price:0,id:1},
+                {name:'米豆',remark:'sass费提示消息',price:0,id:2},
+                {name:'会员折扣',remark:'支付手续费提示消息',price:0,id:3}
             ],
             queryParams: {
-                status: '1'
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                orderNumber:null,
+                time:null
             },
             tableData: [{
                 name1: '2025-11-19 11:22',
@@ -267,9 +275,72 @@ export default {
 
     },
     mounted() {
+        this.getstationList()
+        this.getstatics()
+        this.getplalist()
     },
     methods: {
         
+        getstatics(){
+            let that = this
+            plastatics(this.queryParams).then(response => {
+                console.log(response)
+                if(response.code == 200){
+                    this.staticsData = response.data
+                    this.itemlist1[0].price = response.data.discountAmount
+                    this.itemlist1[1].price = response.data.integralAmount
+                    this.itemlist1[2].price = response.data.levelRateAmount
+                    this.itemlist[0].price = response.data.shareAmount
+                    this.itemlist[1].price = response.data.sassAmount
+                    this.itemlist[2].price = response.data.payAmount
+                    this.itemlist[3].price = response.data.referralAmount
+                    this.itemlist[4].price = response.data.otherAmount
+                }else{
+                    this.$message({
+                        message: response.msg,
+                        type: 'error'
+                    });
+                }
+               
+            })
+        },
+        //重置
+        reshdata(){
+            this.queryParams = {
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                orderNumber:null,
+                time:null
+            }
+            this.getstatics()
+        },
+        //获取电站列表
+        getstationList(){
+            let that = this
+            stationList().then(response => {
+                console.log(response)
+                that.stationlist = response.data
+            })
+        },
+        
+        getplalist(){
+            let that = this
+            plalist().then(response => {
+                console.log(response)
+                // that.stationlist = response.data
+            })
+        },
+        jstimefun(val){
+            console.log(val)
+            if(val){
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
+            }else{
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
+            }
+        },
     tableRowClassName({ row, column, rowIndex, columnIndex }) {
       let rowBackground = {};
       rowBackground.background = "#f5f5f5";

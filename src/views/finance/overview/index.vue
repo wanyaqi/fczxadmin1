@@ -178,7 +178,7 @@
             <div slot="title" style="padding-bottom: 20px;">
                 <div  class="diatitle">
                     <span class="t1">余额提现</span>
-                    <span class="t2">可提现金额：20000.00元</span>
+                    <span class="t2">可提现金额：{{viewdata.balance}}元</span>
                     <img @click="dialogTableVisible = false" src="../../../assets/images/order/disclose.png" alt="">
                 </div>
                 <div class="infolist">
@@ -188,7 +188,7 @@
                             <span>提现金额</span>
                         </div>
                         <div class="inforight">
-                            <el-radio-group v-model="radio">
+                            <el-radio-group v-model="tcquery.withdrawalType">
                                 <el-radio :label="1">全部</el-radio>
                                 <el-radio :label="2">自定义</el-radio>
                             </el-radio-group>
@@ -199,7 +199,7 @@
                             
                         </div>
                         <div class="inforight">
-                            <el-input v-model="inputaccount" placeholder="请输入提现金额">
+                            <el-input v-model="tcquery.withdrawalAmount" type="number" @blur="moneyblur" placeholder="请输入提现金额" v-if="tcquery.withdrawalType==2">
                                 <template slot="prefix">
                                     <span style="font-weight: 500;color: #000;line-height: 36px;">￥</span>
                                 </template>
@@ -213,7 +213,7 @@
                             <span>到卡金额</span>
                         </div>
                         <div class="inforight">
-                           <span class="pricesty">￥90.00</span>
+                           <span class="pricesty">￥{{tcquery.banlance}}</span>
                         </div>
                     </div>
                     <div class="selecttype" style="height: 40px;">
@@ -222,22 +222,22 @@
                             <span style="padding-left: 16px;">手续费</span>
                         </div>
                         <div class="inforight">
-                           <span class="pricesty">￥90.00</span>
+                           <span class="pricesty">￥{{tcquery.commissionAmount}}</span>
                         </div>
                     </div>
                 </div>
                 <div class="infobankname">
-                    <span>开户行名称：农村商业银行股份有限公司保宁门支行</span>
-                    <span>收款卡号：6222020202020202020</span>
+                    <span>开户行名称：{{viewdata.merchantInfo.bankName}}</span>
+                    <span>收款卡号：{{viewdata.merchantInfo.bankCode}}</span>
                 </div>
                 
                 <div class="banknamebg">
                         <span>请确保银行卡的户名与卡号正确，如需修改，请前往</span>
-                        <span class="t1">开户信息变更</span>
+                        <span class="t1" @click="tokaihu">开户信息变更</span>
                         <span>设置</span>
                     </div>
                 <div class="btn">
-                    <el-button type="primary" size="small">提现</el-button>
+                    <el-button type="primary" size="small" @click="towithdrawsq">提现</el-button>
                     <el-button size="small"  @click="dialogTableVisible = false">取消</el-button>
                 </div>
             </div>
@@ -247,7 +247,7 @@
 
 <script>
 
-import { financeData } from "@/api/order/index"
+import { financeData,withdrawsq } from "@/api/order/index"
 export default {
     name: 'realorder',
     dicts: ['charge_mode'],
@@ -268,6 +268,14 @@ export default {
             queryParams: {
                 endTime: null,
                 startTime: null,
+            },
+            tcquery:{
+                // commissionAmount:10,
+                // merchantId:null,
+                // banlance:'-',
+                // remark:'提现',
+                withdrawalAmount:null,
+                withdrawalType:1,
             }
         }
     },
@@ -278,11 +286,43 @@ export default {
         this.getfinanceData()
     },
     methods: {
+        tokaihu(){
+            this.$router.push({ path: '/admin/account' })
+        },
         reshfun(){
             this.dateRange = null
             this.queryParams.startTime = null
                 this.queryParams.endTime = null
                 this.getfinanceData()
+        },        
+        towithdrawsq(){
+            let that = this
+            if(this.tcquery.withdrawalAmount < 100){
+                this.$modal.msgWarning("提示：最低提现金额100！");
+                return
+            }
+            withdrawsq(this.tcquery).then(response => {
+                console.log(response)
+                if(response.code == 200){
+                    this.$modal.msgSuccess("申请成功");
+                    this.dialogTableVisible = false
+                    this.getfinanceData()
+                }else{
+                    this.$modal.msgError(response.msg);
+                }
+            })
+        },
+        moneyblur(){
+            if(this.tcquery.withdrawalType == 1){
+                return
+            }
+            if(this.tcquery.withdrawalAmount < 100){
+                this.$modal.msgWarning("提示：最低提现金额100！");
+                // this.tcquery.withdrawalAmount = 0
+            }else{
+                this.tcquery.commissionAmount = 10
+                this.tcquery.banlance = this.tcquery.withdrawalAmount - this.tcquery.commissionAmount
+            }
         },
         getfinanceData(){
             let that = this
@@ -673,6 +713,7 @@ color: #7E7E7E;
         }
         .t1{
             color: #F56D1C;
+            cursor: pointer;
         }
     }
     .btn{
