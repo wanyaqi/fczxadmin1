@@ -107,3 +107,19 @@ export function plalist(data) {
     params: data
   })
 }
+//开票统计
+export function invoicestatics(data) {
+  return request({
+    url: '/invoice/statics',
+    method: 'get',
+    params: data
+  })
+}
+//开票列表
+export function invoicelist(data) {
+  return request({
+    url: '/invoice/list',
+    method: 'get',
+    params: data
+  })
+}

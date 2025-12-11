@@ -154,15 +154,15 @@
                 <el-col :span="8">
                     <div class="searchboxlist1">
                         <!-- <span>支付时间</span> -->
-                        <el-date-picker v-model="dateRange" style="width: 100%;height: 32px;" value-format="yyyy-MM-dd"
+                        <el-date-picker v-model="querylistParams.time" style="width: 100%;height: 32px;" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期"></el-date-picker>
+                            end-placeholder="结束日期" @change="listtimefun"></el-date-picker>
                     </div>
                 </el-col>
                 <el-col :span="16">
                     <div class="filtratebox">
-                <el-button type="primary" size="small" @click="getstatics()">查询</el-button>
-                <el-button size="small" @click="reshdata()">重置</el-button>
+                <el-button type="primary" size="small" @click="getplalist()">查询</el-button>
+                <el-button size="small" @click="reshdata1()">重置</el-button>
                 <el-button size="small">导出订单</el-button>
             </div>
                 </el-col>
@@ -173,10 +173,11 @@
         <div class="occupyname" style="padding-top: 10px;">
             <div class="ordernum">
                 <span class="t1">订单列表</span>
-                <span class="t2">共50条信息</span>
+                <span class="t2">共{{total}}条信息</span>
             </div>
             <div>
-                <el-table :data="tableData" stripe border style="width: 100%"  :header-cell-style="tableRowClassName">
+                <settleaccountsitem :loadingtype="loading" :tabledata="tabledata"></settleaccountsitem>
+                <!-- <el-table :data="tableData" stripe border style="width: 100%"  :header-cell-style="tableRowClassName">
                     <el-table-column  prop="name1" label="流水生成时间"  width="160"> </el-table-column>
                     <el-table-column prop="name2" label="订单单号" width="220"> </el-table-column>
                     <el-table-column prop="name3" label="平台结算状态" width="130"> </el-table-column>
@@ -199,9 +200,24 @@
                     <el-table-column prop="name20" label="订单结算时间"  width="160"> </el-table-column>
                     <el-table-column prop="name21" label="关联清分单号" width="200"> </el-table-column>
                     <el-table-column prop="name22" label="清分时间"  width="160"> </el-table-column>
-                </el-table>
+                </el-table> -->
             </div>
-            
+            <div style="width: 100%;height: 15px;"></div>
+                <div class="pagination">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="querylistParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="querylistParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
+                    </el-pagination>
+                </div>
         </div>
         
     </div>
@@ -210,19 +226,24 @@
 <script>
 
 import { plastatics,stationList,plalist } from "@/api/order/index"
+
+import settleaccountsitem from '../components/settleaccountsitem'
 import { time } from "echarts";
 export default {
     name: 'realorder',
     dicts: ['charge_mode'],
     components: {
+        settleaccountsitem
     },
     data() {
         return {
             show3: false,
             inputaccount:'',
             radio:1,
+            loading:true,
             dialogTableVisible:false,
             dateRange: '',
+            total:0,
             stationlist:[],
             staticsData:{},
             input: '',
@@ -245,30 +266,14 @@ export default {
                 orderNumber:null,
                 time:null
             },
-            tableData: [{
-                name1: '2025-11-19 11:22',
-                name2: '102511190820575434043',
-                name3: '平台结算完成',
-                name4: '2025-11-20 11:22',
-                name5: '已到账',
-                name6: '214',
-                name7: '即刻行充电站（星瑞众创）',
-                name8: '蜂潮智行-微信小程序',
-                name9: '48.62',
-                name10: '0.00',
-                name11: '服务费20%',
-                name12: '0.00',
-                name13: '0.00',
-                name14: '0.00',
-                name15: '0.00',
-                name16: '0.00',
-                name17: '0.00',
-                name18: '0.00',
-                name19: '0.00',
-                name20: '2025-11-19 14:10',
-                name21: '164646464623134646',
-                name22: '2025-11-19 14:10'
-            }],
+            querylistParams: {
+                endTime:null,
+                startTime:null,
+                time:null,
+                pageNum: 1,
+                pageSize: 20,
+            },
+            tableData: [],
         }
     },
     computed: {
@@ -315,21 +320,54 @@ export default {
             }
             this.getstatics()
         },
+        
+        //重置
+        reshdata1(){
+            this.querylistParams = {
+                endTime:null,
+                startTime:null,
+                time:null,
+                pageNum: 1,
+                pageSize: 20,
+            }
+            this.getplalist()
+        },
         //获取电站列表
         getstationList(){
             let that = this
             stationList().then(response => {
-                console.log(response)
+                console.log(response)                
                 that.stationlist = response.data
             })
         },
         
         getplalist(){
             let that = this
-            plalist().then(response => {
-                console.log(response)
-                // that.stationlist = response.data
+            plalist(this.querylistParams).then(response => {
+                that.tabledata=[]
+                that.loading = false
+                that.total = response.total
+                that.tabledata = response.rows
             })
+        },
+        
+        handleSizeChange(val) {
+            this.querylistParams.pageSize = val
+            this.getplalist()
+        },
+        handleCurrentChange(val) {
+            this.querylistParams.pageNum = val
+            this.getplalist()
+        },
+        listtimefun(val){
+            console.log(val)
+            if(val){
+                this.querylistParams.startTime = val[0]
+                this.querylistParams.endTime = val[1]
+            }else{
+                this.querylistParams.startTime = null
+                this.querylistParams.endTime = null
+            }
         },
         jstimefun(val){
             console.log(val)
@@ -656,5 +694,17 @@ color: #333333;
         color: #7E7E7E;
         margin-left: 12px;
     }
+}
+.pagination {
+    width: 100%;
+    position: fixed;
+    right: 50px;
+    bottom: 36px;
+    background-color: #ffffff;
+    height: 40px;
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 10;
 }
 </style>

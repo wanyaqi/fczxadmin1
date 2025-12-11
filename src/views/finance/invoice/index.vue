@@ -48,9 +48,9 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>申请日期</span>
-                        <el-date-picker v-model="dateRange" style="width: 100%" value-format="yyyy-MM-dd"
+                        <el-date-picker v-model="queryParams.time" style="width: 100%" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期"></el-date-picker>
+                            end-placeholder="结束日期" @change="listtimefun"></el-date-picker>
                     </div>
                 </el-col>
                 <el-col :span="8">
@@ -58,7 +58,7 @@
                     <div class="searchboxlist">
                         <span>开票状态</span>
                         <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                            <el-option v-for="dict in dict.type.v_invoice_type" :key="dict.value" :label="dict.label"
+                            <el-option v-for="dict in statuslist" :key="dict.value" :label="dict.label"
                                 :value="dict.value" />
                         </el-select>
                     </div>
@@ -67,7 +67,7 @@
                     
                     <div class="searchboxlist">
                         <span>联系方式</span>
-                        <el-input v-model="input" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.user" class='el-input' placeholder="请输入">
                         </el-input>
                     </div>
                 </el-col>
@@ -75,15 +75,15 @@
             
 
             <div class="filtratebox">
-                <el-button type="primary" size="small">查询</el-button>
-                <el-button size="small">重置</el-button>
+                <el-button type="primary" size="small" @click="getinvoicelist">查询</el-button>
+                <el-button size="small" @click="reshlist">重置</el-button>
                 <el-button size="small">导出订单</el-button>
             </div>
         </div>
         
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-top: 0px;">
-            <div class="topmenu">
+            <!-- <div class="topmenu">
                 <el-row :gutter="10" >
                     <el-col :span="5">
                         <itemllist styletype="2" title="充电电量（度）" :num="860.43" :ratio="0"></itemllist>
@@ -102,13 +102,13 @@
                     </el-col>
                 </el-row>
                 
-            </div>
+            </div> -->
             <div class="ordernum">
                 <span class="t1">订单列表</span>
-                <span class="t2">共50条信息 | 待开票 1 条 | 已完成 100 条 </span>
+                <span class="t2">共{{total}}条信息 | 待开票 {{waiteddata.waitingNumber}} 条 | 已完成 {{waiteddata.waitedNumber}} 条 </span>
             </div>
             <div>
-                <div class="topheader">
+                <!-- <div class="topheader">
                     <div style="width: 100%;height: 10px;background-color: #ffffff;"></div>
                     <div class="topheaderpos">
                         <el-row :gutter="10">
@@ -125,39 +125,120 @@
                                 <div class="linerig"><span class="t1">操作</span></div></el-col>
                         </el-row>
                     </div>
-                </div>
+                </div> -->
                 <div class="listboxstawm">
-                    <div v-for="i in 10" :key="i" class="listboxsta">
-                        <invoicetem></invoicetem>
-                    </div>
+                    <!-- <div v-for="i in 10" :key="i" class="listboxsta"> -->
+                        <invoiceitem :loadingtype="loading" :tabledata="tabledata"></invoiceitem>
+                    <!-- </div> -->
                 </div>
-                <div style="width: 100%;height: 45px;"></div>
+                <div style="width: 100%;height: 10px;"></div>
                 <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
                     </el-pagination>
                 </div>
             </div>
         </div>
+
+        <el-dialog :visible.sync="dialogTableVisible"  top="calc(50vh - 230px) !important" custom-class="dialogclass" width="400px" :show-close="false">
+            <div slot="title" style="padding-bottom: 20px;">
+                <div  class="diatitle">
+                    <span class="t1">开具发票</span>
+                    <img @click="dialogTableVisible = false" src="../../../assets/images/order/disclose.png" alt="">
+                </div>
+                <div class="infolist">
+                    <div class="selecttype" style="height: 40px;">
+                        <div class="infoleft">
+                            <img src="../../../assets/images/order/tx2.png" alt="">
+                            <span>开票总额</span>
+                        </div>
+                        <div class="inforight">
+                           <span class="pricesty">58888元</span>
+                        </div>
+                    </div>
+                    <div class="selecttype" style="height: 40px;">
+                        <div class="infoleft">
+                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <span>申请账号</span>
+                        </div>
+                        <div class="inforight">
+                           <span class="pricesty">133562356223</span>
+                        </div>
+                    </div>
+                    <div class="selecttype" style="height: 40px;">
+                        <div class="infoleft">
+                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <span>电子邮箱</span>
+                        </div>
+                        <div class="inforight">
+                           <span class="pricesty">616548723@qq.com</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="banknamebg">
+                    <span class="t1">发票链接<i style="color: red;">*</i></span>
+                    <el-upload
+                        class="avatar-uploader"
+                        action="https://jsonplaceholder.typicode.com/posts/"
+                        :show-file-list="false"
+                        :on-success="handleAvatarSuccess"
+                        :before-upload="beforeAvatarUpload">
+                        <img v-if="imageUrl" :src="imageUrl" class="avatar">
+                        <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                        
+                    <span class="t2">发票将以邮件 形式发送给用户 请仔细核对</span>
+                </div>
+                <div class="btn">
+                    <el-button type="primary" size="small" @click="towithdrawsq">提现</el-button>
+                    <el-button size="small"  @click="dialogTableVisible = false">取消</el-button>
+                </div>
+            </div>
+</el-dialog>
     </div>
 </template>
 
 <script>
 
-import invoicetem from '../components/invoicetem'
+import {invoicestatics,invoicelist} from "@/api/order/index"
+import invoiceitem from '../components/invoiceitem'
+import { time } from "echarts";
 export default {
     name: 'realorder',
     dicts: ['v_invoice_type'],
     components: {
-        invoicetem,
+        invoiceitem,
         // itemllist
     },
     data() {
         return {
             show3: false,
             dateRange: '',
+            dialogTableVisible:false,
             input: '',
+            waiteddata:{},
+            total:0,
+            imageUrl: '',
+            loading:true,
+            tabledata:[],
+            statuslist:[{value:0,label:'待开票'},{value:1,label:'已开票'},{value:2,label:'拒绝开票'},{value:3,label:'申请退票'},{value:4,label:'已退票'},{value:5,label:'取消开票'}],
             queryParams: {
-                status: '1'
+                startTime: '',
+                endTime: '',
+                status: '',
+                user: '',
+                time: '',
+                pageNum: 1,
+                pageSize: 10
             }
         }
     },
@@ -165,8 +246,68 @@ export default {
 
     },
     mounted() {
+        this.getstatics()
+        this.getinvoicelist()
     },
     methods: {
+        reshlist(){
+            this.queryParams= {
+                startTime: '',
+                endTime: '',
+                status: '',
+                user: '',
+                time: '',
+                pageNum: 1,
+                pageSize: 10
+            }
+            this.getinvoicelist()
+        },
+        getstatics(){
+            let that = this
+            invoicestatics(this.queryParams).then(response => {
+                console.log(response)
+                this.waiteddata = response.data
+            })
+        },
+        getinvoicelist(){
+            let that = this
+            invoicelist(this.queryParams).then(response => {
+                that.tabledata=[]
+                that.loading = false
+                that.total = response.total
+                that.tabledata = response.rows
+            })
+        },
+        handleSizeChange(val) {
+            this.querylistParams.pageSize = val
+            this.getplalist()
+        },
+        handleCurrentChange(val) {
+            this.querylistParams.pageNum = val
+            this.getplalist()
+        },
+        listtimefun(val){
+            console.log(val)
+            if(val){
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
+            }else{
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
+            }
+        },
+        handleAvatarSuccess(res, file) {
+        this.imageUrl = URL.createObjectURL(file.raw);
+      },
+      beforeAvatarUpload(file) {
+       
+        const isLt2M = file.size / 1024 / 1024 < 2;
+
+        if (!isLt2M) {
+          this.$message.error('上传头像图片大小不能超过 2MB!');
+        }
+        return isLt2M;
+      }
     }
 }
 </script>
@@ -175,7 +316,40 @@ export default {
 .content {
 
     width: 100%;
+} .btn{
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 17px;
+    }
+.avatar-uploader{
+    
+    // border: 1px dashed #333333;
+    border-radius: 6px;
+    margin: 0px 10px;
+    background-color: #F1F1F1;
 }
+.avatar-uploader .el-upload {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    background-color: #F1F1F1;
+  }
+  .avatar-uploader .el-upload:hover {
+    border-color: #409EFF;
+  }
+  .avatar-uploader-icon {
+    font-size: 28px;
+    color: #8c939d;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+    text-align: center;
+  }
+  .avatar {
+    width: 100px;
+    height: 100px;
+    display: block;
+  }
 .topmenu .el-col-5{
 	width: 20%;
 }
@@ -335,13 +509,14 @@ export default {
 .pagination {
     width: 100%;
     position: fixed;
-    right: 20px;
+    right: 50px;
     bottom: 36px;
     background-color: #ffffff;
     height: 40px;
     align-items: center;
     display: flex;
     justify-content: flex-end;
+    z-index: 10;
 }
 
 .listboxstawm {
@@ -423,4 +598,88 @@ export default {
         margin-left: 12px;
     }
 }
+
+.diatitle{
+    width: 100%;
+    height: 60px;
+    display: flex;
+    background: #F5F5F5;
+border: 1px solid #F1F1F1;
+align-items: center;
+padding:0px 16px;
+box-sizing: border-box;
+    .t1{
+        font-weight: 600;
+font-size: 16px;
+color: #333333;
+    }
+    img{
+        margin-left: auto;
+        width: 12px;
+        cursor: pointer;
+    }
+}
+.infolist{
+    // width: 477px;
+    background: #FFFFFF;
+    border-radius: 4px;
+    padding: 10px 17px;
+    margin-left: 16px;
+    margin-top: 13px;
+    width: calc(100% - 32px);
+    box-sizing: border-box;
+    border: 1px solid #F1F1F1;
+        .selecttype{
+            width: 100%;
+            display: flex;
+            // height: 40px;
+            align-items: center;
+            .infoleft{
+                width: 94px;
+                display: flex;
+                align-items: center;
+                img{
+                    width: 14px;
+                    height: 14px;
+                }
+                span{
+                    font-weight: 500;
+                    font-size: 14px;
+                    margin-left: 5px;
+                    color: #7E7E7E;
+                }
+            }
+            .inforight{
+                flex: 1;
+                .infotx{
+                    font-weight: 500;
+                    font-size: 12px;
+                    color: #7E7E7E;
+                    line-height: 26px;
+                }
+                .pricesty{
+                    font-weight: 500;
+                    font-size: 14px;
+                    color: #333333;
+                    line-height: 26px;
+                }
+            }
+        }
+    }
+    .banknamebg{
+        display: flex;
+        padding: 16px;
+        box-sizing: border-box;
+        .t1{
+            font-weight: 500;
+font-size: 14px;
+color: #000000;
+        }
+        .t2{
+            font-weight: 500;
+font-size: 12px;
+color: #7E7E7E;
+flex: 1;
+        }
+    }
 </style>
