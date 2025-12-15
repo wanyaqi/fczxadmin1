@@ -187,8 +187,8 @@ export default {
         },100)
     },
     methods: {
-        topage(){
-            this.$router.push({ path: "/order/order-data/detail/100", query: {id: "1", name: "若依"} });
+        topage(data){
+            this.$router.push({ path: "/order/order-data/detail/"+data.chargeOrderId });
         },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};

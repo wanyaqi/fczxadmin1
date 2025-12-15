@@ -3,15 +3,23 @@
     <div class="content">
         <div class="ordertop">
             <div class="orderstatus">
-                <div class="ordericon">
+                <div class="ordericon" v-if="orderdetail.chargeStatus == '已完成'">
                     <img src="../../../assets/images/order/ordertype1.png" alt="">
                     <div class="info">
                         <div class="t1">01准备充电-----------02开始充电-----------03结束充电-----------04订单结算</div>
-                        <span class="t2">交易完成</span>
+                        <span class="t2">{{orderdetail.chargeStatus}}</span>
                         <span class="t3">订单交易完成</span>
                     </div>
                 </div>
-                <div class="orderno">充电单号：2411041103589601</div>
+                <div class="ordericon" v-else>
+                    <img src="../../../assets/images/order/ordertype2.png" alt="">
+                    <div class="info">
+                        <div class="t1"></div>
+                        <span class="t2">{{orderdetail.chargeStatus}}</span>
+                        <span class="t3">当前订单正在进行中</span>
+                    </div>
+                </div>
+                <div class="orderno">充电单号：{{orderdetail.orderNo}}</div>
                 <div>
                     <div class="icontitle">
                         <img src="../../../assets/images/order/ordermap1.png" alt="">
@@ -21,25 +29,25 @@
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>电站名称：</strong>
-                                <span>乐聪即刻行充电站(星瑞众创)</span>
+                                <span>{{orderdetail.stationName}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>运营商：</strong>
-                                <span>乐聪（山西）智能科技有限公司</span>
+                                <span>{{orderdetail.merchantName}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>终端名称：</strong>
-                                <span>XRZC006-B</span>
+                                <span>{{orderdetail.gunName}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>设备类型：</strong>
-                                <span>直流</span>
+                                <span>{{orderdetail.gunMethodName}}</span>
                              </div>
                         </el-col>
                     </el-row>
@@ -57,50 +65,50 @@
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>企业名称：</strong>
-                                <span>乐聪即刻行充电站(星瑞众创)</span>
+                                <span>{{orderdetail.companyName}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>用户昵称：</strong>
-                                <span>蜂潮智行_bR7Ho</span>
+                                <span>{{orderdetail.nickname}}</span>
                                 <i style="color: #F56D1C;">VIP 1  机构</i>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>启动方式：</strong>
-                                <span>蜂潮智行APP</span>
+                                <span>{{orderdetail.qiDongType}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>车牌号：</strong>
-                                <span>晋ADU1230</span>
+                                <span>{{orderdetail.licenseNumber}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>VIN码：</strong>
-                                <span>-</span>
+                                <span>{{orderdetail.vin}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>车型：</strong>
-                                <span>极氪H5L</span>
+                                <span>{{orderdetail.cardType}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>登录账号：</strong>
-                                <span>176****3504</span>
+                                <span>{{orderdetail.user}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>用户头像：</strong>
-                                <img src="../../../assets/images/order/goleft.png" alt="">
+                                <img :src="orderdetail.image" alt="">
                              </div>
                         </el-col>
                     </el-row>
@@ -114,61 +122,61 @@
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>充电开始时间：</strong>
-                                <span>2025-11-28 11:53:39</span>
+                                <span>{{orderdetail.startTime?parseTime(orderdetail.startTime):'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>实际充电开始时间：</strong>
-                                <span>2025-11-28 11:53:39</span>
+                                <span>{{orderdetail.actualStartTime?parseTime(orderdetail.actualStartTime):'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>初始SOC：</strong>
-                                <span>20%</span>
+                                <span>{{orderdetail.startSoc}}%</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>充电时长：</strong>
-                                <span>64分钟</span>
+                                <span>{{orderdetail.chargingDuration}}分钟</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>充电结束时间：</strong>
-                                <span>2025-11-27 10:53:28</span>
+                                <span>{{orderdetail.endTime?parseTime(orderdetail.endTime):'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>实际充电结束时间：</strong>
-                                <span>2025-11-27 10:53:25</span>
+                                <span>{{orderdetail.actualEndTime?parseTime(orderdetail.actualEndTime):'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>结束SOC：</strong>
-                                <span>90%</span>
+                                <span>{{orderdetail.endSoc}}%</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>充后占用：</strong>
-                                <span>0分钟</span>
+                                <span>{{orderdetail.occupyDuration}}分钟</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>充电状态：</strong>
-                                <span>充电完成</span>
+                                <span>{{orderdetail.chargeStatus}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>停止原因：</strong>
-                                <span style="color: #F56D1C;">手动停止充电</span>
+                                <span style="color: #F56D1C;">{{orderdetail.stopReason}}</span>
                              </div>
                         </el-col>
                     </el-row>
@@ -183,87 +191,87 @@
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>支付时间：</strong>
-                                <span>2025-11-28 11:53:39</span>
+                                <span>{{orderdetail.payTime?parseTime(orderdetail.payTime):'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>支付方式：</strong>
-                                <span>微信支付</span>
+                                <span>{{orderdetail.payType}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>订单电量：</strong>
-                                <span>40.98度</span>
+                                <span>{{orderdetail.degree}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>订单电费：</strong>
-                                <span>33.27元</span>
+                                <span>{{orderdetail.electricPrice}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>订单服务费：</strong>
-                                <span>18.44元</span>
+                                <span>{{orderdetail.servicePrice}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>优惠前总价：</strong>
-                                <span>51.00元</span>
+                                <span>{{orderdetail.totalPrice}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>订单折扣：</strong>
-                                <span>9折</span>
+                                <span>{{orderdetail.discountRate}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>折扣金额：</strong>
-                                <span>5.00元</span>
+                                <span>{{orderdetail.discountPrice}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>券抵扣金额：</strong>
-                                <span>0.00元</span>
+                                <span>{{orderdetail.couponPrice}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>米豆抵扣：</strong>
-                                <span>0.00</span>
+                                <span>{{orderdetail.integralPrice}}</span>
                                 <i style="color: #7E7E7E;">米豆可全额抵扣服务费和电费（1个米豆抵扣0.1元）</i>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>实付金额：</strong>
-                                <span>50.00元</span>
+                                <span>{{orderdetail.actualPrice}}元</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>支付手续费：</strong>
-                                <span>-0.50元</span>
+                                <span>{{orderdetail.commissionPrice}}元</span>
                                 <i>微信支付收取0.6%手续费</i>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>平台分润：</strong>
-                                <span>-2.00元</span>
+                                <span>{{orderdetail.platformSharingPrice}}元</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>预估到账金额：</strong>
-                                <span style="color: #F56D1C;">45.00元</span>
+                                <span style="color: #F56D1C;">{{orderdetail.receivePrice}}元</span>
                              </div>
                         </el-col>
                     </el-row>
@@ -274,53 +282,56 @@
                         <img src="../../../assets/images/order/ordermap5.png" alt="">
                         <span>付款明细</span>
                     </div>
-                    <el-row :gutter="10">
+                    <el-row :gutter="10" v-for="(item,index) in orderdetail.chargeDetails" :key="index">
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>时间类型：</strong>
-                                <span>峰时</span>
+                                <span v-if="item.type == 1">峰时</span>
+                                <span v-else-if="item.type == 2">平时</span>
+                                <span v-else-if="item.type == 3">谷时</span>
+                                <span v-else>未知</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>时间段：</strong>
-                                <span>09:49-10:53</span>
+                                <span>{{item.startTime1?parseTime(item.startTime1).substring(11, 19):'-'}}-{{item.endTime1?parseTime(item.endTime1).substring(11, 19):'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>服务费：</strong>
-                                <span>0.45元</span>
+                                <span>{{item.serviceCharge}}元</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>总金额：</strong>
-                                <span>1.26元/度</span>
+                                <span>{{item.chargePrice}}元</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>订单电量：</strong>
-                                <span>40.98度</span>
+                                <span>{{item.degree}}度</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>订单电费：</strong>
-                                <span>33.00元</span>
+                                <span>{{item.costElectricity}}元</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>订单服务费：</strong>
-                                <span>18.44元</span>
+                                <span>{{item.costService}}元</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>订单金额：</strong>
-                                <span>51.71元</span>
+                                <span>{{item.costTotal}}元</span>
                              </div>
                         </el-col>
                     </el-row>
@@ -337,10 +348,16 @@
             </div>
             <el-row :gutter="10">
                 <el-col :span="12" style="padding-top: 20px;">
-                    <echart1></echart1>
+                    <echart1 :datatime="datatime" :data1="data1" :data2="data2"></echart1>
                 </el-col>
                 <el-col :span="12" style="padding-top: 20px;">
-                    <echart2></echart2>
+                    <echart2 :datatime="datatime" :data1="data3" :data2="data4"></echart2>
+                </el-col>
+                <el-col :span="12" style="padding-top: 20px;">
+                    <echart3 :datatime="datatime" :data1="data5"></echart3>
+                </el-col>
+                <el-col :span="12" style="padding-top: 20px;">
+                    <echart4 :datatime="datatime" :data1="data6"></echart4>
                 </el-col>
             </el-row>
         </div>
@@ -348,23 +365,58 @@
   </template>
   
   <script>
+import { chargeOrderDetail } from "@/api/order/index"
     import echart1 from "../components/echart1";
     import echart2 from "../components/echart2";
+    import echart3 from "../components/echart3";
+    import echart4 from "../components/echart4";
+    
   export default {
     name: "realorder",
     dicts: ["charge_mode"],
     components: {
         echart1,
-        echart2
+        echart2,
+        echart3,
+        echart4
     },
     data() {
       return {
+        datatime:[],
+        data1:[],
+        data2:[],
+        data3:[],
+        data4:[],
+        data5:[],
+        data6:[],
+        orderdetail: {
+            chargeDetails:[]
+        }
       };
     },
     computed: {},
     mounted() {
+        let id = this.$route.params&&this.$route.params.id
+        console.log(id)
+        this.getoderdetail(id)
+        // chargeOrderDetail
     },
-    methods: {},
+    methods: {
+        getoderdetail(e){
+            let that = this
+            chargeOrderDetail({chargeOrderId:e}).then(response => {
+                console.log(response)
+                this.orderdetail = response.data
+                this.datatime = response.data.time
+                this.data1 = response.data.xuQiuVoltage
+                this.data2 = response.data.shiJiVoltage
+                this.data3 = response.data.xuQiuCurrent
+                this.data4 = response.data.shiJiCurrent
+                this.data5 = response.data.temperature
+                this.data6 = response.data.soc
+            })
+        },
+    },
   };
   </script>
   
@@ -402,6 +454,7 @@ color: #333333;
                         font-weight: 500;
 font-size: 12px;
 color: #333333;
+margin-top: 5px;
                     }
                     span{
                         display: block;

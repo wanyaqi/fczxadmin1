@@ -123,3 +123,43 @@ export function invoicelist(data) {
     params: data
   })
 }
+//订单详情
+export function chargeOrderDetail(data) {
+  return request({
+    url: '/order/chargeOrderDetail',
+    method: 'post',
+    data: data
+  })
+}
+//经营总览header
+export function busheader(data) {
+  return request({
+    url: '/business/overview/header',
+    method: 'get',
+    params: data
+  })
+}
+//经营总览top
+export function bustop(data) {
+  return request({
+    url: '/business/overview/top',
+    method: 'get',
+    params: data
+  })
+}
+//周期报表
+export function buslist(data) {
+  return request({
+    url: '/business/overview/list',
+    method: 'get',
+    params: data
+  })
+}
+//时期统计
+export function statistics_periodStatistics(data) {
+  return request({
+    url: '/statistics/periodStatistics',
+    method: 'get',
+    params: data
+  })
+}
