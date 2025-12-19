@@ -13,29 +13,48 @@
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div class="msgcontent">
             <div class="leftbox">
-                <div>
-                    <span>系统消息</span>
-                    <strong>1</strong>
+                <div :class="queryParams.type == 8 ? 'active' : ''" @click="getmsg(8)">
+                    <span>平台公告</span>
+                    <!-- <strong>1</strong> -->
                 </div>
-                <div>
-                    <span>系统消息</span>
-                    <strong>1</strong>
+                <div :class="queryParams.type == 1 ? 'active' : ''" @click="getmsg(1)">
+                    <span>系统通知</span>
+                    <!-- <strong>1</strong> -->
+                </div>
+                <div :class="queryParams.type == 9 ? 'active' : ''" @click="getmsg(9)">
+                    <span>商家资讯</span>
+                    <!-- <strong>1</strong> -->
                 </div>
             </div>
             <div class="rightbox">
                 <div class="top">
                     <span class="t1">全部消息</span>
-                    <el-checkbox v-model="checked">只看未读</el-checkbox>
+                    <el-checkbox v-model="checked" @change="getchange">只看未读</el-checkbox>
                 </div>
                 <div class="maglistdata">
-                    <div class="maglistdatach">
+                    <div class="maglistdatach" v-for="(item,index) in tableData" :key="index">
                         <div>
-                            <strong></strong>
-                            <span>蜂潮智行平台充电站运营商户基本操作规范 拷贝</span>
+                            <strong v-if="item.isRead ==0"></strong>
+                            <span>{{item.title}}</span>
                         </div>
-                        <span>充电站运营商户基本操作规范 拷贝</span>
-                        <span>2025-09-29 17:56:01 拷贝 2</span>
+                        <span>{{item.tag}}</span>
+                        <span>{{ item.addtime?parseTime(item.addtime):'-' }}</span>
                     </div>
+                </div>
+                <div class="pagination">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
+                    </el-pagination>
                 </div>
             </div>
         </div>
@@ -43,6 +62,8 @@
 </template>
 
 <script>
+    
+import { notice_list } from "@/api/order/index"
 export default {
     name: 'astrict',
     components: {
@@ -53,6 +74,15 @@ export default {
                 desc: '',
                 
             },
+            total:0,
+            queryParams: {
+                pageNum: 1,
+                pageSize: 20,
+                type: 1,
+                isRead: null
+            },
+            type:1,
+            tableData:[],
             checked:false
         }
     },
@@ -60,8 +90,42 @@ export default {
 
     },
     mounted() {
+        this.getnotice_list()
     },
     methods: {
+        getnotice_list(){
+            let that = this
+            notice_list(this.queryParams).then(response => {
+                console.log(response)
+                this.tableData = response.rows
+                this.total = response.total
+            })
+        },
+        getmsg(type){
+            this.queryParams.type = type
+            this.queryParams.pageNum = 1
+            this.getnotice_list()
+        },
+        getchange(val){
+            console.log(val)
+            if(val){
+                this.queryParams.isRead = 0
+                this.queryParams.pageNum = 1
+                this.getnotice_list()
+            }else{
+                this.queryParams.isRead == null
+                this.queryParams.pageNum = 1
+                this.getnotice_list()
+            }
+        },
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getnotice_list()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getnotice_list()
+        },
     }
 }
 </script>
@@ -70,6 +134,18 @@ export default {
 .content {
     width: 100%;
     height: calc(100% - 90px);
+}
+.pagination {
+    width: 100%;
+    // position: fixed;
+    // right: 20px;
+    // bottom: 36px;
+    background-color: #ffffff;
+    height: 40px;
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 10;
 }
 .msgcontent{
     width: calc(100% - 40px);
@@ -114,6 +190,7 @@ export default {
             }
         }
         .active{
+            background: #F9F8F8;
             span{
                 color: #F56D1C; 
             }
@@ -136,11 +213,14 @@ margin-right: 15px;
             }
         }
         .maglistdata{
-            padding: 15px 0px;
-            border-bottom: 1px solid #F1F1F1;
+            height: calc(100% - 82px);
+            overflow-y: scroll;
         }
         .maglistdatach{
+            padding: 15px 0px;
             width: 100%;
+            border-bottom: 1px solid #F1F1F1;
+            border-bottom: 1px solid #F1F1F1;
             div{
                 display: flex;
                 align-items: center;

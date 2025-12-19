@@ -163,3 +163,107 @@ export function statistics_periodStatistics(data) {
     params: data
   })
 }
+//小时统计
+export function statistics_hourStatistics(data) {
+  return request({
+    url: '/statistics/hourStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//电站统计
+export function statistics_stationStatistics(data) {
+  return request({
+    url: '/statistics/stationStatistics',
+    method: 'get',
+    params: data
+  })
+} 
+//终端统计
+export function statistics_gunStatistics(data) {
+  return request({
+    url: '/statistics/gunStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//峰谷日表
+export function statistics_peakDayStatistics(data) {
+  return request({
+    url: '/statistics/peakDayStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//峰谷月表
+export function statistics_peakMonthStatistics(data) {
+  return request({
+    url: '/statistics/peakMonthStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//站点维度统计
+export function statistics_stationCompareStatistics(data) {
+  return request({
+    url: '/statistics/stationCompareStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//统计时间
+export function statistics_compareStatisticsDate(data) {
+  return request({
+    url: '/statistics/compareStatisticsDate',
+    method: 'get',
+    params: data
+  })
+}
+//终端维度统计
+export function statistics_gunCompareStatistics(data) {
+  return request({
+    url: '/statistics/gunCompareStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//账号管理
+export function account_index(data) {
+  return request({
+    url: '/account/index',
+    method: 'post',
+    data: data
+  })
+}
+//员工管理
+export function account_userlist(data) {
+  return request({
+    url: '/account/user/list',
+    method: 'post',
+    data: data
+  })
+}
+//消息列表
+export function notice_list(data) {
+  return request({
+    url: '/notice/list',
+    method: 'post',
+    data: data
+  })
+}
+//电站列表
+export function station_list(data) {
+  return request({
+    url: '/station/list',
+    method: 'post',
+    data: data
+  })
+}
+//编辑电站信息
+export function station_edit(data) {
+  return request({
+    url: '/station/edit',
+    method: 'post',
+    data: data
+  })
+}

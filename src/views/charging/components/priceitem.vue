@@ -110,10 +110,6 @@ export default {
 
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
             let rowBackground = {};
-            console.log(row)
-            console.log(column)
-            console.log(rowIndex)
-            console.log(columnIndex)
             if (rowIndex == 0) {
                 if (columnIndex % 2 == 0) {
                     rowBackground.background = "#EFF6FE";

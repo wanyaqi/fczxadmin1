@@ -15,8 +15,8 @@
                     <div class="searchboxlist searchboxlist3">
                         <span>订单结算时间</span>
                         <el-date-picker v-model="dateRange" style="width: 100%;" value-format="yyyy-MM-dd"
-                            type="datetimerange" range-separator="-" start-placeholder="开始日期" placeholder="请选择"
-                            end-placeholder="结束日期"></el-date-picker>
+                            type="daterange" range-separator="-" start-placeholder="开始日期" placeholder="请选择"
+                            end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
                     </div>
 
                 </el-col>
@@ -32,16 +32,16 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>终端名称</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
-                                :value="item.stationId" />
+                        <el-select v-model="queryParams.gunId" placeholder="请选择" clearable>
+                            <el-option v-for="dict in gunlist" :key="dict.gunId" :label="dict.name"
+                                        :value="dict.name" />
                         </el-select>
                     </div>
                 </el-col>
                 <el-col :span="8">
-                    <div class="filtratebox">
-                        <el-button type="primary" size="small">查询</el-button>
-                        <el-button size="small">重置</el-button>
+                    <div class="filtratebox" style="margin-top: 16px;">
+                        <el-button type="primary" size="small" @click="sendtime">查询</el-button>
+                <el-button size="small" @click="reshdata">重置</el-button>
                         <el-button size="small">导出订单</el-button>
                     </div>
                 </el-col>
@@ -54,17 +54,25 @@
         </div>
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
-                <span class="t1">终端维度统计表</span>
-                <el-tooltip class="item" effect="dark" content="Top Left 提示文字" placement="top">
-                    <img src="../../../assets/images/order/ywicon.png" alt="">
-                </el-tooltip>
-                <span class="t2">共50条信息 运营商应收合计 1564575.23 元</span>
+                <span class="t1">订单结算记录</span>
+                <span class="t2">共{{total}}条信息 运营商应收合计 1564575.23 元</span>
             </div>
             <div>
-                <terminalitem></terminalitem>
+                <terminalitem :loadingtype="loading" :tabledata="tabledata"></terminalitem>
                 <div style="width: 100%; height: 10px"></div>
                 <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
                     </el-pagination>
                 </div>
             </div>
@@ -74,7 +82,7 @@
 </template>
 
 <script>
-import { stationList } from "@/api/order/index"
+import { stationList,statistics_gunStatistics,gunList } from "@/api/order/index"
 import terminalitem from '../components/terminalitem'
 export default {
     name: 'period',
@@ -84,42 +92,103 @@ export default {
     },
     data() {
         return {
-            show3: false,
             stationlist: [],
-            selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
-            queryParams: {
-                stationId: null
-            },
-            seldayId: 'daterange',
+            gunlist: [],
             inputaccount: '',
             radio: 1,
             dialogTableVisible: false,
+            tabledata:[],
             dateRange: '',
             dateRange1: '',
             input: '',
+            loading:false,
             queryParams: {
-                status: '1'
-            }
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                gunId:null,
+                pageNum:1,
+                pageSize:20
+            },
+            total:0,
         }
     },
     computed: {
 
     },
+    
     mounted() {
         this.getstationList()
+        this.getstatistics()
+        this.getgunList()
     },
     methods: {
-        timetype() {
-            this.dateRange = null
-            this.dateRange1 = null
+        
+        reshdata(){
+            this.queryParams = {
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                gunId:null,
+                pageNum:1,
+                pageSize:20
+            }
+            this.getstatistics()
+        },
+        sendtime(){
+            this.getstatistics()
+        },
+        //获取数据
+        
+        getstatistics(){
+            this.loading = true
+            let that = this
+            statistics_gunStatistics(this.queryParams).then(response => {
+                console.log(response)
+                that.tabledata=[]
+                console.log(response)
+                that.loading = false
+                that.total = response.total
+                that.tabledata = response.rows
+            })
         },
         //获取电站列表
-        getstationList() {
+        getstationList(){
             let that = this
             stationList().then(response => {
                 console.log(response)
                 that.stationlist = response.data
             })
+        },
+        
+        //获取电枪列表
+        getgunList(){
+            let that = this
+            gunList().then(response => {
+                console.log(response)
+                that.gunlist = response.data
+            })
+        },
+        paytimefun(val){
+            console.log(val)
+            if(val){
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
+            }else{
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
+            }
+        },
+        
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getstatistics()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getstatistics()
         },
     }
 }
@@ -185,7 +254,7 @@ export default {
     display: flex;
     height: 34px;
     position: relative;
-    margin-bottom: 16px;
+
     span {
         display: inline-block;
         line-height: 34px;
@@ -252,23 +321,18 @@ export default {
     width: 100%;
     height: 64px;
     line-height: 64px;
-    display: flex;
-    align-items: center;
+
     .t1 {
         font-weight: 500;
         font-size: 16px;
         color: #000000;
     }
-    img{
-        width: 14px;
-        height: 14px;
-        margin-left: 5px;
-    }
+
     .t2 {
         font-weight: 500;
         font-size: 14px;
         color: #7E7E7E;
-        margin-left: 7px;
+        margin-left: 12px;
     }
 }
 

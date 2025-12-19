@@ -1,26 +1,30 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
             <el-table
-    :data="tableData"
+    :data="tabledata"
+    v-loading="loadingtype" 
     :max-height="tableAotoHeight" border  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
     <el-table-column
       prop="date"
       label="日期"
       min-width="150">
+      <template  slot-scope="scope">
+        <span style="color: #F56D1C;">{{ scope.row.date }}</span>
+      </template>
     </el-table-column>
     <el-table-column label="基础信息">
       <el-table-column
-        prop="name"
+        prop="chargeOrderCount"
         label="充电订单数"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="chargeOrderDuration"
         label="充电时长（小时)"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="degree"
         label="充电电量（度)"
         min-width="120">
       </el-table-column>
@@ -28,86 +32,86 @@
     
     <el-table-column label="订单原始费用">
       <el-table-column
-        prop="name"
+        prop="originalElectricityPrice"
         label="电费原价（元）"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="originalServicePrice"
         label="服务费原价（元）"
         min-width="140">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="totalPrice"
         label="订单总金额（元）"
         min-width="140">
       </el-table-column>
     </el-table-column>
     <el-table-column label="运营商电站活动优惠(运营商开展的分时/统一折扣活动)">
       <el-table-column
-        prop="name"
-        label="电费原价（元）"
-        min-width="120">
+        prop="merchantActivityDeductionElectricityPrice"
+        label="运营商活动抵扣电费（元）"
+        min-width="180">
       </el-table-column>
       <el-table-column
-        prop="name"
-        label="服务费原价（元）"
-        min-width="140">
+        prop="merchantActivityDeductionServicePrice"
+        label="运营商活动抵扣服务费（元）"
+        min-width="200">
       </el-table-column>
       <el-table-column
-        prop="name"
-        label="订单总金额（元）"
-        min-width="140">
+        prop="merchantActivityDeductionTotalPrice"
+        label="运营商活动抵扣合计（元）"
+        min-width="180">
       </el-table-column>
     </el-table-column>
     <el-table-column label="平台电站活动优惠(平台开展的分时/统一折扣活动)">
       <el-table-column
-        prop="name"
-        label="电费原价（元）"
-        min-width="120">
+        prop="platformDiscountElectricityPrice"
+        label="平台优惠电费（元）"
+        min-width="160">
       </el-table-column>
       <el-table-column
-        prop="name"
-        label="服务费原价（元）"
-        min-width="140">
+        prop="platformDiscountServicePrice"
+        label="平台优惠服务费（元）"
+        min-width="160">
       </el-table-column>
       <el-table-column
-        prop="name"
-        label="订单总金额（元）"
+        prop="platformDiscountTotalPrice"
+        label="平台优惠合计（元）"
         min-width="140">
       </el-table-column>
     </el-table-column>
     <el-table-column label="流量方案优惠(向流量方平台所进行的折扣优惠)">
       <el-table-column
-        prop="name"
-        label="电费原价（元）"
-        min-width="120">
+        prop="planDiscountElectricityPrice"
+        label="方案优惠电费（元）"
+        min-width="160">
       </el-table-column>
       <el-table-column
-        prop="name"
-        label="服务费原价（元）"
-        min-width="140">
+        prop="planDiscountServicePrice"
+        label="方案优惠服务费（元）"
+        min-width="160">
       </el-table-column>
       <el-table-column
-        prop="name"
-        label="订单总金额（元）"
+        prop="planDiscountTotalPrice"
+        label="方案优惠合计（元）"
         min-width="140">
       </el-table-column>
     </el-table-column>
     <el-table-column label="订单应收金额(尚未扣除清分手续费、引流抽成等费用，如需査看实收数据)">
       <el-table-column
-        prop="name"
-        label="电费原价（元）"
+        prop="settlementElectricityPrice"
+        label="运营商应收电费（元）"
         min-width="155">
       </el-table-column>
       <el-table-column
-        prop="name"
-        label="服务费原价（元）"
-        min-width="155">
+        prop="settlementServicePrice"
+        label="运营商应收服务费（元）"
+        min-width="175">
       </el-table-column>
       <el-table-column
-        prop="name"
-        label="订单总金额（元）"
+        prop="settlementTotalPrice"
+        label="运营商应收合计（元）"
         min-width="155">
       </el-table-column>
     </el-table-column>
@@ -144,60 +148,23 @@ export default {
             tableAotoHeight:0,
             openshow:false,
             toopstyle: { color: 'red' },
-            tableData: [{
-          date: '2016-05-03',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-02',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-04',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-01',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-08',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-06',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-07',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }]  
         }
     },
     computed: {
-
+      
+    },
+    props: {
+        loadingtype: {
+            type: Boolean,
+            default: false
+        },
+        type: {
+            type: String,
+            default: '2'
+        },
+        tabledata: {
+            default: []
+        }
     },
     mounted() {
         
@@ -211,11 +178,7 @@ export default {
     methods: {
         
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
-        let rowBackground = {};
-        console.log(row)
-        console.log(column)
-        console.log(rowIndex)
-        console.log(columnIndex)    
+        let rowBackground = {};  
         if(rowIndex == 0 ){
             rowBackground.textAlign= 'center'
             if(columnIndex % 2 == 0){

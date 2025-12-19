@@ -1,22 +1,25 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
             <el-table
-    :data="tableData"
+            :data="tabledata" v-loading="loadingtype" 
     :max-height="tableAotoHeight" border  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
     <el-table-column
-      prop="name"
+      prop="stationName"
       label="所属电站"
       width="150">
     </el-table-column>
     <el-table-column
-      prop="name1"
+      prop="gunName"
       label="终端名称/时间"
       width="150">
     </el-table-column>
-      <el-table-column
+    <el-table-column
         prop="name"
-        :label="'2025-11-'+index"
-        min-width="120" v-for="(item, index) in 24" :key="item">
+        :label="item"
+        min-width="120" v-for="(item, index) in tabledatalist" :key="item">
+        <template slot-scope="scope">
+                    <span>{{scope.row.objectList[index]}}</span>
+                </template>
       </el-table-column>
   </el-table>
        
@@ -31,25 +34,25 @@ export default {
         return {
             tableAotoHeight:0,
             openshow:false,
-            toopstyle: { color: 'red' },
-            tableData: [{
-          date: '2016-05-03',
-          name: '乐聪即刻行充电站(掌合天下)',
-          name1: 'NJKX001-A',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-02',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }]  
+            toopstyle: { color: 'red' }, 
         }
     },
+    props: {
+      loadingtype: {
+          type: Boolean,
+          default: false
+      },
+      type: {
+          type: String,
+          default: '2'
+      },
+      tabledata: {
+          default: []
+      },
+      tabledatalist: {
+          default: []
+      }
+  },
     computed: {
 
     },
@@ -65,11 +68,7 @@ export default {
     methods: {
         
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
-        let rowBackground = {};
-        console.log(row)
-        console.log(column)
-        console.log(rowIndex)
-        console.log(columnIndex)    
+        let rowBackground = {};  
         if(rowIndex == 0 ){
             if(columnIndex % 2 == 0){
                 rowBackground.background = "#EFF6FE";

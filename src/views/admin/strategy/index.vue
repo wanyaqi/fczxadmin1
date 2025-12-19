@@ -36,6 +36,8 @@
 </template>
 
 <script>
+    
+import { notice_list } from "@/api/order/index"
 export default {
     name: 'astrict',
     components: {
@@ -46,6 +48,13 @@ export default {
                 desc: '',
                 
             },
+            queryParams: {
+                pageNum: 1,
+                pageSize: 100,
+                type: 10,
+                isRead: null
+            },
+            tableData:[],
             checked:false
         }
     },
@@ -53,11 +62,19 @@ export default {
 
     },
     mounted() {
+        this.getnotice_list()
     },
     methods: {
         topage(){
             this.$router.push({ path: "/admin/strategy-data/detail/100", query: {id: "1", name: "若依"} });
-        }
+        },
+        getnotice_list(){
+            let that = this
+            notice_list(this.queryParams).then(response => {
+                console.log(response)
+                this.tableData = response.rows
+            })
+        },
     }
 }
 </script>

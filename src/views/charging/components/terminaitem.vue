@@ -51,7 +51,7 @@
                 </template>
             </el-table-column>
 
-            <el-table-column fixed="right" label="操作" width="180">
+            <el-table-column fixed="right" label="操作" width="250">
                 <template slot-scope="scope">
                     <router-link :to="'/charging/station-data/detail/' + scope.row.id" class="link-type">
                         <el-button type="text" style="margin-right: 10px;" size="small">
@@ -59,7 +59,8 @@
                         </el-button>
                     </router-link>
 
-                    <el-switch v-model="value" active-color="#FF8916" inactive-color="#f5f5f5">
+                    <el-switch style="font-size: 12px;" v-model="value" active-color="#FF8916" inactive-color="#f5f5f5" active-text="启用中"
+                    inactive-text="停用中">
                     </el-switch>
                 </template>
             </el-table-column>
@@ -113,10 +114,6 @@ export default {
 
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
             let rowBackground = {};
-            console.log(row)
-            console.log(column)
-            console.log(rowIndex)
-            console.log(columnIndex)
             if (rowIndex == 0) {
                 if (columnIndex % 2 == 0) {
                     rowBackground.background = "#EFF6FE";

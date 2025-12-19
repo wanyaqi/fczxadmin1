@@ -1,4 +1,3 @@
-
 <template>
     <div class="content">
         <div class="topflextitle">
@@ -16,63 +15,73 @@
                     <div class="searchboxlist searchboxlist3">
                         <span>订单结算时间</span>
                         <el-date-picker v-model="dateRange" style="width: 100%;" value-format="yyyy-MM-dd"
-                            type="monthrange" range-separator="-" start-placeholder="开始日期" placeholder="请选择"
-                            end-placeholder="结束日期"></el-date-picker>
+                            type="daterange" range-separator="-" start-placeholder="开始日期" placeholder="请选择"
+                            end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
                     </div>
 
                 </el-col>
                 <el-col :span="8">
-                    <div class="searchboxlist">
-                        <span>电站名称</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
-                                :value="item.stationId" />
-                        </el-select>
-                    </div>
-                </el-col>
+                            <div class="searchboxlist">
+                                <span>电站名称</span>
+                                <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                                    <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
+                                        :value="item.stationId" />
+                                </el-select>
+                            </div>
+                        </el-col>
+                        <el-col :span="8">
+                            <div class="searchboxlist">
+                                <span>统计内容</span>
+                                <el-select v-model="queryParams.type" placeholder="请选择" clearable>
+                                    <el-option v-for="(item, index) in selday" :key="index" :label="item.label"
+                                        :value="item.value" />
+                                </el-select>
+                            </div>
+                        </el-col>
                 <el-col :span="8">
-                    <div class="searchboxlist">
-                        <span>统计内容</span>
-                        <el-select v-model="queryParams.type" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in selday" :key="index" :label="item.label"
-                                :value="item.value" />
-                        </el-select>
-                    </div>
-                </el-col>
-                <el-col :span="8">
-                    <div class="filtratebox">
-                        <el-button type="primary" size="small">查询</el-button>
-                        <el-button size="small">重置</el-button>
-                        <el-button size="small">导出订单</el-button>
-                    </div>
+                    <div class="filtratebox" style="margin-top: 16px;">
+                <el-button type="primary" size="small" @click="sendtime">查询</el-button>
+                <el-button size="small" @click="reshdata">重置</el-button>
+                <el-button size="small">导出订单</el-button>
+            </div>
                 </el-col>
             </el-row>
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding: 20px;box-sizing: border-box;padding-bottom: 0px;">
-            <div style="width: 100%;"><img style="width: 100%;" src="../../../assets/images/order/orderback5.png"
-                    alt=""></div>
+            <div style="width: 100%;"><img style="width: 100%;" src="../../../assets/images/order/orderback6.png" alt=""></div>
         </div>
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">电站维度统计表</span>
-                <span class="t2">共21天 合计 4564642.62 元</span>
+                <span class="t2">共计{{tabledatalist.length}}天 合计 1564575.23 元</span>
             </div>
             <div>
-                <sitecomparisonitem></sitecomparisonitem>
-                <div style="width: 100%; height: 10px"></div>
-                <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
+                <sitecomparisonitem :loadingtype="loading" :tabledata="tabledata" :tabledatalist="tabledatalist"></sitecomparisonitem>
+        <div style="width: 100%; height: 10px"></div>
+        <div class="pagination">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="false"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
                     </el-pagination>
                 </div>
-            </div>
-
+      </div>
+            
         </div>
     </div>
 </template>
 
 <script>
-import { stationList } from "@/api/order/index"
+import { stationList,statistics_stationCompareStatistics,statistics_compareStatisticsDate} from "@/api/order/index"
 import sitecomparisonitem from '../components/sitecomparisonitem'
 export default {
     name: 'period',
@@ -82,23 +91,23 @@ export default {
     },
     data() {
         return {
-            show3: false,
-            stationlist: [],
-            //服务费/充电时长/充电次数/平台补贴/平台扣费
+            stationlist:[],
             selday: [{ value: 1, label: '电量' }, { value: 2, label: '电费' }, { value: 3, label: '服务费' },{ value: 4, label: '充电时长' },{ value: 5, label: '充电次数' },{ value: 6, label: '平台补贴' },{ value: 7, label: '平台扣费' }],
-            queryParams: {
-                stationId: null
-            },
-            seldayId: 'daterange',
-            inputaccount: '',
-            radio: 1,
-            dialogTableVisible: false,
+            seldayId:'daterange',
             dateRange: '',
             dateRange1: '',
-            input: '',
+            tabledata:[],
+            tabledatalist:[],
+            loading:false,
+            total:0,
             queryParams: {
-                status: '1',
-                type:1
+                stationId:null,
+                endTime:null,
+                type:null,
+                startTime:null,
+                time:null,
+                pageNum:2,
+                pageSize:10
             }
         }
     },
@@ -107,19 +116,74 @@ export default {
     },
     mounted() {
         this.getstationList()
+        this.getstatistics()
     },
     methods: {
-        timetype() {
+        timetype(){
             this.dateRange = null
             this.dateRange1 = null
         },
+        reshdata(){
+            this.queryParams = {
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                type:null,
+                pageNum:1,
+                pageSize:10
+            }
+            this.getstatistics()
+        },
+        sendtime(){
+            this.getstatistics()
+        },
+        //获取数据
+        
+        getstatistics(){
+            this.loading = true
+            let that = this
+            
+            statistics_compareStatisticsDate(this.queryParams).then(response => {
+                that.tabledatalist=[]
+                that.tabledatalist = response.data
+               
+            })
+            statistics_stationCompareStatistics(this.queryParams).then(response => {
+                console.log(response)
+                that.tabledata=[]
+                console.log(response)
+                that.loading = false
+                that.total = response.total
+                that.tabledata = response.rows
+            })
+        },
         //获取电站列表
-        getstationList() {
+        getstationList(){
             let that = this
             stationList().then(response => {
                 console.log(response)
                 that.stationlist = response.data
             })
+        },
+        paytimefun(val){
+            console.log(val)
+            if(val){
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
+            }else{
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
+            }
+        },
+        
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getstatistics()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getstatistics()
         },
     }
 }
@@ -129,7 +193,6 @@ export default {
 .content {
     width: 100%;
 }
-
 .topflextitle {
     height: 50px;
     background: #FFFFFF;
@@ -139,7 +202,6 @@ export default {
     display: flex;
     align-items: center;
     width: 100%;
-
     .toplable {
         font-weight: 500;
         font-size: 12px;
@@ -185,7 +247,7 @@ export default {
     display: flex;
     height: 34px;
     position: relative;
-    margin-bottom: 16px;
+
     span {
         display: inline-block;
         line-height: 34px;
@@ -197,8 +259,7 @@ export default {
         font-size: 14px;
         color: #8D8F92;
     }
-
-    .searchbox {
+    .searchbox{
         position: absolute;
         top: 0px;
         left: 80px;
@@ -228,7 +289,6 @@ export default {
     }
 
 }
-
 .filtratebox {
     display: flex;
     align-content: center;
@@ -247,41 +307,35 @@ export default {
         }
     }
 }
-
 .ordernum {
     width: 100%;
     height: 64px;
     line-height: 64px;
-    display: flex;
-    align-items: center;
+
     .t1 {
         font-weight: 500;
         font-size: 16px;
         color: #000000;
     }
-    img{
-        width: 14px;
-        height: 14px;
-        margin-left: 5px;
-    }
+
     .t2 {
         font-weight: 500;
         font-size: 14px;
         color: #7E7E7E;
-        margin-left: 7px;
+        margin-left: 12px;
     }
 }
 
 .pagination {
-    width: 100%;
-    position: fixed;
-    right: 20px;
-    bottom: 36px;
-    background-color: #ffffff;
-    height: 40px;
-    align-items: center;
-    display: flex;
-    justify-content: flex-end;
-    z-index: 10;
+  width: 100%;
+  position: fixed;
+  right: 20px;
+  bottom: 36px;
+  background-color: #ffffff;
+  height: 40px;
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  z-index: 10;
 }
 </style>

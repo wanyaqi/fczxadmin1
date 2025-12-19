@@ -1,6 +1,6 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
-        <el-table :data="tableData" border :max-height="tableAotoHeight"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+        <el-table  v-loading="loadingtype"  :data="tabledata" border :max-height="tableAotoHeight"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <el-table-column
                 type="index" label="排名" 
                 width="50">
@@ -16,43 +16,43 @@
             </el-table-column>
             <el-table-column label="充电量(度）" min-width="140">
                 <template slot-scope="scope">
-                    <span>总电量：{{scope.row.duration}}</span>
-                    <span>峰时：123</span>
-                    <span>尖时：523</span>
-                    <span>谷时：498</span>
-                    <span>平时：21856</span>
+                    <span>总电量：{{scope.row.totalDegreeNumber}}</span>
+                    <span>峰时：{{scope.row.fengDegreeNumber}}</span>
+                    <span>尖时：{{scope.row.jianDegreeNumber}}</span>
+                    <span>谷时：{{scope.row.guDegreeNumber}}</span>
+                    <span>平时：{{scope.row.pingDegreeNumber}}</span>
                 </template>
             </el-table-column>
             <el-table-column label="充电时长(分)" min-width="200">
                 <template slot-scope="scope">
-                    <span>总电量：45641</span>
-                    <span>直流：123</span>
-                    <span>交流：523</span>
+                    <span>总时长：{{scope.row.duration}}</span>
+                    <span>直流：{{scope.row.zhiLiuDuration}}</span>
+                    <span>交流：{{scope.row.jiaoLiuDuration}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                 </template>
             </el-table-column>
             <el-table-column label="充电次数" min-width="180">
                 <template slot-scope="scope">
-                    <span>总笔数：45641</span>
-                    <span>直流：123</span>
-                    <span>交流：523</span>
+                    <span>总笔数：{{scope.row.totalNumber}}</span>
+                    <span>直流：{{scope.row.zhiLiuNumber}}</span>
+                    <span>交流：{{scope.row.jiaoLiuNumber}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                 </template>
             </el-table-column>
             <el-table-column label="充电总金额（元）" min-width="200">
                 <template slot-scope="scope">
-                    <span>总电费：200.57</span>
-                    <span>基础电费：123</span>
-                    <span>服务费：523</span>
+                    <span>总电费：{{scope.row.totalPrice}}</span>
+                    <span>基础电费：{{scope.row.electricPrice}}</span>
+                    <span>服务费：{{scope.row.servicePrice}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                 </template>
             </el-table-column>
             <el-table-column label="日均电量（度）" min-width="200">
                 <template slot-scope="scope">
-                    <span>电站日均：52.57</span>
+                    <span>电站日均：{{scope.row.dayAverageNumber}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
@@ -61,9 +61,9 @@
             </el-table-column>
             <el-table-column label="单枪日均电量（度）" min-width="200">
                 <template slot-scope="scope">
-                    <span>单枪日均：52.57</span>
-                    <span>直流：56.57</span>
-                    <span>交流：52.57</span>
+                    <span>单枪日均：{{scope.row.singleSpearDayAverageNumber}}</span>
+                    <span>直流：{{scope.row.jiaoLiuSingleSpearDayAverage}}</span>
+                    <span>交流：{{scope.row.zhiLiuSingleSpearDayAverage}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                 </template>

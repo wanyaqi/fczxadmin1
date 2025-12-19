@@ -14,17 +14,17 @@
         <div>
             <img style="width: 100%;" src="../../../assets/images/accback.png" alt="">
             <div class="companbox">
-                <span class="companname">山西即刻行新能源科技有限公司</span>
+                <span class="companname">{{viewdata.operatorName}}</span>
                 <el-row :gutter="10">
                     <el-col :xs="12" :sm="12" :md="8" :lg="8">
                         <div class="chaillist">
                             <div>
                                 <strong>企业类型：</strong>
-                                <span>企业</span>
+                                <span>{{viewdata.enterpriseNature == 1 ? '企业' : '个人'}}</span>
                             </div>
                             <div style="margin-top: 30px;">
                                 <strong>企业地址：</strong>
-                                <span>山西省长治市太行西街中央商务大厦1002</span>
+                                <span>{{viewdata.address}}</span>
                             </div>
                         </div>
                     </el-col>
@@ -32,11 +32,11 @@
                         <div class="chaillist">
                             <div>
                                 <strong>法人（负责人）： </strong>
-                                <span>张三</span>
+                                <span>{{viewdata.legalName}}</span>
                             </div>
                             <div style="margin-top: 30px;">
                                 <strong>身份证/统一社会信用代码：</strong>
-                                <span>91140100MA0KAJGL5J</span>
+                                <span>{{viewdata.creditCode}}</span>
                             </div>
                         </div>
                     </el-col>
@@ -44,19 +44,23 @@
                         <div class="chaillist">
                             <div>
                                 <strong>管理员姓名：</strong>
-                                <span>闫天帅</span>
+                                <span>{{viewdata.nickName}}</span>
                                 <img src="../../../assets/images/order/tran2.png" alt="">
                             </div>
                             <div style="margin-top: 30px;">
                                 <strong>管理员账号：</strong>
-                                <span>15513145204</span>
+                                <span>{{viewdata.userName}}</span>
                                 <img src="../../../assets/images/order/tran2.png" alt="">
                             </div>
                         </div>
                     </el-col>
                     <el-col :xs="12" :sm="12" :md="8" :lg="4">
                         <div class="chaillistimg">
-                            <img src="../../../assets/images/order/ranking1.png" alt="">
+                            <el-image 
+    style="height: 90px;width: 280px;"
+    :src="viewdata.businessLicense" 
+    :preview-src-list="[viewdata.businessLicense]">
+  </el-image>
                             <span>尺寸：1600*1200px 格式：JPG/PNG图片 大小：不超过5M</span>
                         </div>
                     </el-col>
@@ -71,28 +75,28 @@
                     <el-col :xs="12" :sm="12" :md="8" :lg="8">
                         <div class="useraccbox">
                             <div class="useraccedit">
-                                <img src="../../../assets/images/order/accdel.png" alt="">
-                                <img src="../../../assets/images/order/accedit.png" alt="">
+                                <img src="../../../assets/images/order/accdel.png" alt="" @click="delfun()">
+                                <img src="../../../assets/images/order/accedit.png" alt="" @click="editfun()">
                             </div>
                             <div class="useraccinfo">
                                 <div>
                                     <strong class="t1">开户行名称：</strong>
-                                    <span class="t2">长治潞州农村商业银行股份有限公司融泰支行</span>
+                                    <span class="t2">{{viewdata.bankName}}</span>
                                     <span class="t3">默认</span>
                                 </div>
                                 <div>
                                     <strong class="t1">收款卡号：</strong>
-                                    <span class="t2">457261010300000061910</span>
+                                    <span class="t2">{{viewdata.bankCode}}</span>
                                 </div>
                                 <div>
                                     <strong class="t1">预留手机：</strong>
-                                    <span class="t2">15513145204</span>
+                                    <span class="t2">{{viewdata.legalMobile}}</span>
                                 </div>
                             </div>
                         </div>
                     </el-col>
                     <el-col :xs="12" :sm="12" :md="8" :lg="8">
-                        <div class="useraccbox">
+                        <div class="useraccbox" @click="dialogTableVisible = true">
                             <div class="useraccedit" style="height: 16px;">
                             </div>
                             <div class="useraccicon">
@@ -116,14 +120,14 @@
       :data="tableData"
       style="width: 100%"  :header-cell-style="tableRowClassName">
       <el-table-column
-        prop="date"
+        prop="userName"
         label="员工账号"
-        width="180">
+        width="140">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="nickName"
         label="员工姓名"
-        width="180">
+        width="100">
       </el-table-column>
       <el-table-column
         prop="address"
@@ -178,67 +182,61 @@
         <el-dialog :visible.sync="dialogTableVisible"  top="calc(50vh - 230px) !important" custom-class="dialogclass" width="510px" :show-close="false">
             <div slot="title" style="padding-bottom: 20px;">
                 <div  class="diatitle">
-                    <span class="t1">余额提现</span>
-                    <span class="t2">可提现金额：{{viewdata.balance}}元</span>
+                    <span class="t1">账户信息</span>
+                    <!-- <span class="t2">可提现金额：{{viewdata.balance}}元</span> -->
                     <img @click="dialogTableVisible = false" src="../../../assets/images/order/disclose.png" alt="">
                 </div>
                 <div class="infolist">
-                    <div class="selecttype" style="height: 40px;">
-                        <div class="infoleft">
-                            <img src="../../../assets/images/order/tx1.png" alt="">
-                            <span>提现金额</span>
-                        </div>
-                        <div class="inforight">
-                            <el-radio-group v-model="tcquery.withdrawalType">
-                                <el-radio :label="1">全部</el-radio>
-                                <el-radio :label="2">自定义</el-radio>
-                            </el-radio-group>
-                        </div>
-                    </div>
                     <div class="selecttype">
                         <div class="infoleft">
-                            
+                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <span>开户行名称</span>
                         </div>
                         <div class="inforight">
-                            <el-input v-model="tcquery.withdrawalAmount" type="number" @blur="moneyblur" placeholder="请输入提现金额" v-if="tcquery.withdrawalType==2">
-                                <template slot="prefix">
-                                    <span style="font-weight: 500;color: #000;line-height: 36px;">￥</span>
-                                </template>
+                            <el-input v-model="qudata.bankName" type="text" placeholder="请输入开户行名称">
+                               
                             </el-input>
-                            <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span>
+                            <!-- <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span> -->
                         </div>
                     </div>
                     <div class="selecttype" style="height: 40px;">
                         <div class="infoleft">
                             <img src="../../../assets/images/order/tx2.png" alt="">
-                            <span>到卡金额</span>
+                            <span>收款卡号</span>
                         </div>
                         <div class="inforight">
-                           <span class="pricesty">￥{{tcquery.banlance}}</span>
+                            <el-input v-model="qudata.bankCode" type="text" placeholder="请输入收款卡号">
+                                
+                            </el-input>
+                            <!-- <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span> -->
                         </div>
                     </div>
                     <div class="selecttype" style="height: 40px;">
                         <div class="infoleft">
                             <img src="../../../assets/images/order/tx1.png" alt="">
-                            <span style="padding-left: 16px;">手续费</span>
+                            <span>预留手机号</span>
                         </div>
+                        
                         <div class="inforight">
-                           <span class="pricesty">￥{{tcquery.commissionAmount}}</span>
+                            <el-input v-model="qudata.legalMobile" type="text" placeholder="请输入预留手机号">
+                               
+                            </el-input>
+                            <!-- <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span> -->
                         </div>
                     </div>
                 </div>
-                <div class="infobankname">
-                    <span>开户行名称：{{viewdata.merchantInfo.bankName}}</span>
-                    <span>收款卡号：{{viewdata.merchantInfo.bankCode}}</span>
-                </div>
+                <!-- <div class="infobankname">
+                    <span>开户行名称：11</span>
+                    <span>收款卡号：222</span>
+                </div> -->
                 
-                <div class="banknamebg">
+                <!-- <div class="banknamebg">
                         <span>请确保银行卡的户名与卡号正确，如需修改，请前往</span>
                         <span class="t1" @click="tokaihu">开户信息变更</span>
                         <span>设置</span>
-                    </div>
+                    </div> -->
                 <div class="btn">
-                    <el-button type="primary" size="small" @click="towithdrawsq">提现</el-button>
+                    <el-button type="primary" size="small" @click="towithdrawsq">确定</el-button>
                     <el-button size="small"  @click="dialogTableVisible = false">取消</el-button>
                 </div>
             </div>
@@ -247,42 +245,52 @@
 </template>
 
 <script>
+    
+import { account_index,account_userlist } from "@/api/order/index"
 export default {
     name: 'astrict',
     components: {
     },
     data() {
         return {
-            dialogTableVisible:true,
+            dialogTableVisible:false,
             form: {
                 desc: '',
                 
             },
-            tableData: [{
-            date: '2016-05-02',
-            name: '王小虎',
-            address: '上海市普陀区金沙江路 1518 弄'
-          }, {
-            date: '2016-05-04',
-            name: '王小虎',
-            address: '上海市普陀区金沙江路 1517 弄'
-          }, {
-            date: '2016-05-01',
-            name: '王小虎',
-            address: '上海市普陀区金沙江路 1519 弄'
-          }, {
-            date: '2016-05-03',
-            name: '王小虎',
-            address: '上海市普陀区金沙江路 1516 弄'
-          }]
+            qudata:{
+                bankName:'',
+                bankCode:'',
+                legalMobile:'',
+            },
+            tcquery:{},
+            viewdata:{
+            },
+            tableData: []
         }
     },
     computed: {
 
     },
     mounted() {
+        this.getaccount_index()
+        this.getaccount_userlist()
     },
     methods: {
+        getaccount_index(){
+            let that = this
+            account_index().then(response => {
+                console.log(response)
+                this.viewdata = response.data
+            })
+        },
+        getaccount_userlist(){
+            let that = this
+            account_userlist().then(response => {
+                console.log(response)
+                this.tableData = response.rows
+            })
+        },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};
         rowBackground.background = "#f5f5f5";
@@ -291,6 +299,33 @@ export default {
         }
         return rowBackground;
         },
+        towithdrawsq(){
+
+        },
+        editfun(){
+            this.dialogTableVisible = true
+            this.qudata.bankName = this.viewdata.bankName
+            this.qudata.bankCode = this.viewdata.bankCode
+            this.qudata.legalMobile = this.viewdata.legalMobile
+        },
+        delfun(){
+            this.$confirm('此操作将永久删除该数据, 是否继续?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          this.$message({
+            type: 'success',
+            message: '删除成功!'
+          });
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消删除'
+          });          
+        }); 
+        },
+        tokaihu(){}
     }
 }
 </script>
@@ -573,10 +608,11 @@ color: #F56D1C;
         .selecttype{
             width: 100%;
             display: flex;
+            margin-bottom: 10px;
             // height: 40px;
             align-items: center;
             .infoleft{
-                width: 94px;
+                width: 114px;
                 display: flex;
                 align-items: center;
                 img{

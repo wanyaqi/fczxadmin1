@@ -1,3 +1,4 @@
+
 <template>
     <div class="content">
         <div class="topflextitle">
@@ -12,57 +13,78 @@
         <div style="padding:18px 20px;background-color: #ffffff;box-sizing: border-box;">
             <el-row :gutter="10">
                 <el-col :span="8">
-                    <div class="searchboxlist searchboxlist3">
-                        <span>订单结算时间</span>
-                        <el-date-picker v-model="dateRange" style="width: 100%;" value-format="yyyy-MM-dd"
-                            type="datetimerange" range-separator="-" start-placeholder="开始日期" placeholder="请选择"
-                            end-placeholder="结束日期"></el-date-picker>
+                    <div class="searchboxlist searchboxlist2">
+                        <span>日期查询</span>
+                        <div class="searchbox">
+                            <el-select v-model="seldayId" placeholder="请选择" width="60">
+                                    <el-option v-for="(item,index) in selday" :key="index" :label="item.label"
+                                        :value="item.value" @change="timetype" />
+                                </el-select>
+                        </div>
+                        <template v-if="seldayId != 'year'">
+                            <el-date-picker v-model="dateRange" style="width: 100%;" value-format="yyyy-MM-dd"
+                            :type="seldayId" range-separator="-" start-placeholder="开始日期" placeholder="请选择"
+                            end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
+                        </template>
+                        <template v-if="seldayId == 'year'">
+                            <el-date-picker v-model="dateRange1" style="width: 100%;" value-format="yyyy-MM-dd"
+                            :type="seldayId"  placeholder="请选择查询年份"></el-date-picker>
+                        </template>
                     </div>
-
                 </el-col>
                 <el-col :span="8">
-                    <div class="searchboxlist">
-                        <span>电站名称</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
-                                :value="item.stationId" />
-                        </el-select>
-                    </div>
-                </el-col>
+                            <div class="searchboxlist">
+                                <span>电站名称</span>
+                                <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                                    <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
+                                        :value="item.stationId" />
+                                </el-select>
+                            </div>
+                        </el-col>
                 <el-col :span="8">
                     <div class="filtratebox">
-                        <el-button type="primary" size="small">查询</el-button>
-                        <el-button size="small">重置</el-button>
-                        <el-button size="small">导出订单</el-button>
-                    </div>
+                <el-button type="primary" size="small" @click="sendtime">查询</el-button>
+                <el-button size="small" @click="reshdata">重置</el-button>
+                <el-button size="small">导出订单</el-button>
+            </div>
                 </el-col>
             </el-row>
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding: 20px;box-sizing: border-box;padding-bottom: 0px;">
-            <div style="width: 100%;"><img style="width: 100%;" src="../../../assets/images/order/orderback2.png"
-                    alt=""></div>
+            <div style="width: 100%;"><img style="width: 100%;" src="../../../assets/images/order/orderback2.png" alt=""></div>
         </div>
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">订单结算记录</span>
-                <span class="t2">共50条信息 运营商应收合计 1564575.23 元</span>
+                <span class="t2">共{{total}}条信息 运营商应收合计 1564575.23 元</span>
             </div>
             <div>
-                <powerstationitem></powerstationitem>
-                <div style="width: 100%; height: 10px"></div>
-                <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
+                <powerstationitem :loadingtype="loading" :tabledata="tabledata"></powerstationitem>
+        <div style="width: 100%; height: 10px"></div>
+        <div class="pagination">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
                     </el-pagination>
                 </div>
-            </div>
-
+      </div>
+            
         </div>
     </div>
 </template>
 
 <script>
-import { stationList } from "@/api/order/index"
+import { stationList,statistics_stationStatistics} from "@/api/order/index"
 import powerstationitem from '../components/powerstationitem'
 export default {
     name: 'period',
@@ -72,21 +94,21 @@ export default {
     },
     data() {
         return {
-            show3: false,
-            stationlist: [],
-            selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
-            queryParams: {
-                stationId: null
-            },
-            seldayId: 'daterange',
-            inputaccount: '',
-            radio: 1,
-            dialogTableVisible: false,
+            stationlist:[],
+            selday:[{value:'daterange',label:'日'},{value:'monthrange',label:'月'},{value:'year',label:'年'},],
+            seldayId:'daterange',
             dateRange: '',
             dateRange1: '',
-            input: '',
+            tabledata:[],
+            loading:false,
+            total:0,
             queryParams: {
-                status: '1'
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                pageNum:1,
+                pageSize:10
             }
         }
     },
@@ -95,19 +117,67 @@ export default {
     },
     mounted() {
         this.getstationList()
+        this.getstatistics()
     },
     methods: {
-        timetype() {
+        timetype(){
             this.dateRange = null
             this.dateRange1 = null
         },
+        reshdata(){
+            this.queryParams = {
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                pageNum:1,
+                pageSize:10
+            }
+            this.getstatistics()
+        },
+        sendtime(){
+            this.getstatistics()
+        },
+        //获取数据
+        
+        getstatistics(){
+            this.loading = true
+            let that = this
+            statistics_stationStatistics(this.queryParams).then(response => {
+                console.log(response)
+                that.tabledata=[]
+                console.log(response)
+                that.loading = false
+                that.total = response.total
+                that.tabledata = response.rows
+            })
+        },
         //获取电站列表
-        getstationList() {
+        getstationList(){
             let that = this
             stationList().then(response => {
                 console.log(response)
                 that.stationlist = response.data
             })
+        },
+        paytimefun(val){
+            console.log(val)
+            if(val){
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
+            }else{
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
+            }
+        },
+        
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getstatistics()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getstatistics()
         },
     }
 }
@@ -117,7 +187,6 @@ export default {
 .content {
     width: 100%;
 }
-
 .topflextitle {
     height: 50px;
     background: #FFFFFF;
@@ -127,7 +196,6 @@ export default {
     display: flex;
     align-items: center;
     width: 100%;
-
     .toplable {
         font-weight: 500;
         font-size: 12px;
@@ -185,8 +253,7 @@ export default {
         font-size: 14px;
         color: #8D8F92;
     }
-
-    .searchbox {
+    .searchbox{
         position: absolute;
         top: 0px;
         left: 80px;
@@ -216,7 +283,6 @@ export default {
     }
 
 }
-
 .filtratebox {
     display: flex;
     align-content: center;
@@ -235,7 +301,6 @@ export default {
         }
     }
 }
-
 .ordernum {
     width: 100%;
     height: 64px;
@@ -256,15 +321,15 @@ export default {
 }
 
 .pagination {
-    width: 100%;
-    position: fixed;
-    right: 20px;
-    bottom: 36px;
-    background-color: #ffffff;
-    height: 40px;
-    align-items: center;
-    display: flex;
-    justify-content: flex-end;
-    z-index: 10;
+  width: 100%;
+  position: fixed;
+  right: 20px;
+  bottom: 36px;
+  background-color: #ffffff;
+  height: 40px;
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  z-index: 10;
 }
 </style>

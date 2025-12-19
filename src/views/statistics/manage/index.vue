@@ -32,7 +32,7 @@
                 <el-col :span="8">
                     <div class="filtratebox">
                 <el-button type="primary" size="small" @click="sendfun">查询</el-button>
-                <el-button size="small">重置</el-button>
+                <el-button size="small" @click="reshdata">重置</el-button>
             </div>
                 </el-col>
             </el-row>
@@ -161,7 +161,9 @@ export default {
                 stationId:null,
                 endTime:null,
                 startTime:null,
-                time:null
+                time:null,
+                pageNum:1,
+                pageSize:20
             },
             loading: false,
             total:0,
@@ -191,6 +193,19 @@ export default {
             this.getbusheader()
         this.getbustop()
         this.getbuslist()
+        },
+        reshdata(){
+            this.queryParams={
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                pageNum:1,
+                pageSize:20
+            }
+            this.getbusheader()
+            this.getbustop()
+            this.getbuslist()
         },
         //获取经营头部数据        
         getbusheader(){

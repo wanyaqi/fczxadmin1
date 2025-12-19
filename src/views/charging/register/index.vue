@@ -13,25 +13,26 @@
         <div style="padding:18px 20px;background-color: #ffffff;box-sizing: border-box;">
             <div class="ordernum">
                 <span class="t1">终端列表</span>
-                <span class="t2">共50条消息</span>
+                <span class="t2">共{{data.length}}条消息</span>
             </div>
             <el-row :gutter="20">
-                <el-col  :xs="24" :sm="24" :md="24" :lg="12" v-for="item in 3" :key="item">
+                <el-col  :xs="24" :sm="24" :md="24" :lg="12" v-for="(item,index) in data" :key="index">
                     <div class="listbox">
-                        <div class="toptitle">
+                        <div class="toptitle" :class="index%2==0?'toptitle1':''">
                             <img src="../../../assets/images/order/iconmenu.png" alt="">
-                            <span>即刻行充电站（星瑞众创空间）</span>
+                            <span>{{item.name}}</span>
                         </div>
                         <div class="itembox">
-                            <div><strong>电站ID：</strong><span>0001</span></div>
-                            <div><strong>运营商名称：</strong><span>山西即刻行新能源科技有限公司</span></div>
-                            <div><strong>建站时间：</strong><span>2023-03-08</span></div>
-                            <div><strong>正式投运时间：</strong><span>2023-03-08</span></div>
+                            <div><strong>电站ID：</strong><span>{{ item.stationId }}</span></div>
+                            <div><strong>运营商名称：</strong><span>{{ item.serviceProvider }}</span></div>
+                            <div><strong>建站时间：</strong><span>{{ item.createTime?parseTime(item.createTime):'-' }}</span></div>
+                            <div><strong>正式投运时间：</strong><span>{{ item.operationTime?parseTime(item.operationTime):'-' }}</span></div>
                             <div><strong>充电站备案号：</strong><span>-</span></div>
-                            <div><strong>申报公司名称：</strong><span>山西即刻行新能源科技有限公司</span></div>
-                            <div><strong>统一社会信用代码：</strong><span>456s4ad56sa</span></div>
+                            <div><strong>申报公司名称：</strong><span>{{ item.serviceProvider }}</span></div>
+                            <div><strong>统一社会信用代码：</strong><span>-</span></div>
                             <div><strong>站点类型：</strong><span>企业</span></div>
-                            <div><strong>建设场所：</strong><span>学校</span></div>
+                            <div><strong>建设场所：</strong><span><dict-tag :options="dict.type.constructionsite" :value="item.constructionSite"/></span></div>
+                            
                             <div><strong>站点额定总功率：</strong><span>120kw</span></div>
                         </div>
                         <img src="../../../assets/images/order/listback.png" alt="" class="backimg">
@@ -46,19 +47,29 @@
 import { stationList } from "@/api/order/index"
 export default {
     name: 'register',
-    dicts: ['charge_mode'],
+    dicts: ['constructionsite'],
     components: {
     },
     data() {
         return {
+            data:[]
         }
     },
     computed: {
 
     },
     mounted() {
+        this.getstation_list()
     },
     methods: {
+         //获取电站列表
+         getstation_list(){
+            let that = this
+            stationList().then(response => {
+                console.log(response)
+                this.data = response.data
+            })
+        },
     }
 }
 </script>
@@ -137,7 +148,7 @@ margin-bottom: 20px;
         z-index: 2;
         align-items: center;
         justify-content: center;
-        background: #EFF6FE;
+        background: #FFF9F7;
         height: 38px;
         border-bottom: 1px solid #D4D9D7;
         margin-top: 0px;
@@ -151,11 +162,14 @@ margin-bottom: 20px;
             margin-left: 6px;
         }
     }
+    .toptitle1{
+        background: #EFF6FE;
+    }
     .itembox{
         padding-bottom: 20px;
         position: relative;
         z-index: 2;
-        div{
+        >div{
             margin-top: 15px;
             display: flex;
             strong{
