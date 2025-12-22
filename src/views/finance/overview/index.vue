@@ -207,7 +207,7 @@
                             <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span>
                         </div>
                     </div>
-                    <div class="selecttype" style="height: 40px;">
+                    <div class="selecttype" style="height: 40px;" v-if="tcquery.withdrawalType == 2">
                         <div class="infoleft">
                             <img src="../../../assets/images/order/tx2.png" alt="">
                             <span>到卡金额</span>
@@ -216,7 +216,7 @@
                            <span class="pricesty">￥{{tcquery.banlance}}</span>
                         </div>
                     </div>
-                    <div class="selecttype" style="height: 40px;">
+                    <div class="selecttype" style="height: 40px;" v-if="tcquery.withdrawalType == 2">
                         <div class="infoleft">
                             <img src="../../../assets/images/order/tx1.png" alt="">
                             <span style="padding-left: 16px;">手续费</span>
@@ -270,10 +270,10 @@ export default {
                 startTime: null,
             },
             tcquery:{
-                // commissionAmount:10,
-                // merchantId:null,
-                // banlance:'-',
-                // remark:'提现',
+                commissionAmount:10,
+                merchantId:null,
+                banlance:'-',
+                remark:'提现',
                 withdrawalAmount:null,
                 withdrawalType:1,
             }
@@ -313,6 +313,7 @@ export default {
             })
         },
         moneyblur(){
+            console.log(this.tcquery.withdrawalType)
             if(this.tcquery.withdrawalType == 1){
                 return
             }

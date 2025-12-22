@@ -246,6 +246,7 @@ export default {
             total:0,
             stationlist:[],
             staticsData:{},
+            tabledata:[],
             input: '',
             itemlist:[
                 {name:'分润',remark:'分润提示消息',price:0,id:1},

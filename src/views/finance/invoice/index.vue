@@ -296,6 +296,9 @@ export default {
                 this.queryParams.endTime = null
             }
         },
+        towithdrawsq(){
+
+        },
         handleAvatarSuccess(res, file) {
         this.imageUrl = URL.createObjectURL(file.raw);
       },

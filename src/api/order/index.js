@@ -267,3 +267,19 @@ export function station_edit(data) {
     data: data
   })
 }
+//终端管理-终端列表
+export function terminal_list(data) {
+  return request({
+    url: '/gun/terminal/list',
+    method: 'get',
+    params: data
+  })
+}
+//电站监控-终端列表
+export function monitor_list(data) {
+  return request({
+    url: '/gun/monitor/list',
+    method: 'get',
+    params: data
+  })
+}

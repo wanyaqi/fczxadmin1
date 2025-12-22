@@ -1,50 +1,54 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
-        <el-table :data="tableData" :max-height="tableAotoHeight" border style="width: 100%" highlight-current-row
+        <el-table :data="tabledata"  v-loading="loadingtype" :max-height="tableAotoHeight" border style="width: 100%" highlight-current-row
             :header-cell-style="tableRowClassName">
             <el-table-column prop="name1" label="终端名称" width="220">
                 <template slot-scope="scope">
-                    <div class="editname" v-if="!openshow">
-                        <span>XRZC002-B</span>
-                        <img @click="openshow = !openshow" src="../../../assets/images/order/tran2.png" alt="">
+                    <div class="editname" v-if="!scope.row.nameinput">
+                        <span>{{scope.row.gunName}}</span>
+                        <img @click="scope.row.nameinput = !scope.row.nameinput" src="../../../assets/images/order/tran2.png" alt="">
                     </div>
                     <div class="editname" v-else>
-                        <el-input v-model="input" placeholder="请输入内容"></el-input>
-                        <img @click="openshow = !openshow" src="../../../assets/images/order/tran1.png" alt="">
-                        <img @click="openshow = !openshow" src="../../../assets/images/order/tran3.png" alt="">
+                        <el-input v-model="scope.row.gunName" placeholder="请输入内容"></el-input>
+                        <img @click="scope.row.nameinput = !scope.row.nameinput" src="../../../assets/images/order/tran1.png" alt="">
+                        <img @click="scope.row.nameinput = !scope.row.nameinput" src="../../../assets/images/order/tran3.png" alt="">
                     </div>
                 </template>
             </el-table-column>
-            <el-table-column prop="name" label="归属电站" width="250">
+            <el-table-column prop="stationName" label="归属电站" width="250">
             </el-table-column>
-            <el-table-column prop="city" label="设备类型" min-width="120">
+            <el-table-column prop="type" label="设备类型" min-width="120">
             </el-table-column>
-            <el-table-column prop="city" label="终端编码" min-width="120">
+            <el-table-column prop="pileCode" label="终端编码" min-width="200">
             </el-table-column>
-            <el-table-column prop="city" label="电桩编码" min-width="120">
+            <el-table-column prop="gunCode" label="电桩编码" min-width="200">
             </el-table-column>
-            <el-table-column prop="city" label="终端功率" min-width="120">
+            <el-table-column prop="power" label="终端功率" min-width="120">
 
                 <template slot-scope="scope">
-                    <div class="editname" v-if="!openshow">
-                        <span>XRZC002-B</span>
-                        <img @click="openshow = !openshow" src="../../../assets/images/order/tran2.png" alt="">
+                    <div class="editname" v-if="!scope.row.kwinput">
+                        <span>{{scope.row.power}}KW</span>
+                        <img @click="scope.row.kwinput = !scope.row.kwinput" src="../../../assets/images/order/tran2.png" alt="">
                     </div>
                     <div class="editname" v-else>
-                        <el-input v-model="input" placeholder="请输入内容"></el-input>
-                        <img @click="openshow = !openshow" src="../../../assets/images/order/tran1.png" alt="">
-                        <img @click="openshow = !openshow" src="../../../assets/images/order/tran3.png" alt="">
+                        <el-input v-model="scope.row.power" placeholder="请输入内容"></el-input>
+                        <img @click="scope.row.kwinput = !scope.row.kwinput" src="../../../assets/images/order/tran1.png" alt="">
+                        <img @click="scope.row.kwinput = !scope.row.kwinput" src="../../../assets/images/order/tran3.png" alt="">
                     </div>
                 </template>
             </el-table-column>
             <el-table-column prop="city" label="当前状态" min-width="150">
                 <template slot-scope="scope">
                     <div class="typebox">
-                        <span class="t2">充电中</span>
-                        <div class="t3">
-                            <span>60%</span>
+                        <span class="t2" v-if="scope.row.operateState == '0'" style="color: #76747C;">离线</span>
+                        <span class="t2" v-else-if="scope.row.operateState == '1'" style="color: #E55240;">故障</span>
+                        <span class="t2" v-else-if="scope.row.operateState == '2'" style="color: #67C23A;">空闲</span>
+                        <span class="t2" v-else-if="scope.row.operateState == '3'">充电</span>
+                        <span class="t2" v-else-if="scope.row.operateState == '4'" style="color: #F415DC;">占用</span>
+                        <div class="t3" v-if="scope.row.soc">
+                            <span>{{scope.row.soc}}%</span>
                             <div class="jindu">
-                                <span></span>
+                                <span :style="{width:scope.row.soc+`%`}"></span>
                             </div>
                         </div>
                     </div>
@@ -59,7 +63,7 @@
                         </el-button>
                     </router-link>
 
-                    <el-switch style="font-size: 12px;" v-model="value" active-color="#FF8916" inactive-color="#f5f5f5" active-text="启用中"
+                    <el-switch style="font-size: 12px;" v-model="scope.row.status" active-value="1" inactive-value="0" active-color="#FF8916" inactive-color="#f5f5f5" active-text="启用中"
                     inactive-text="停用中">
                     </el-switch>
                 </template>
@@ -80,26 +84,24 @@ export default {
             openshow: false,
             input: null,
             toopstyle: { color: 'red' },
-            tableData: [{
-                date: '2016-05-03',
-                name: '乐聪即刻行充电站(掌合天下)',
-                name1: 'NJKX001-A',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-02',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }]
+           
         }
     },
     computed: {
 
+    },
+    props: {
+        loadingtype: {
+            type: Boolean,
+            default: false
+        },
+        type: {
+            type: String,
+            default: '2'
+        },
+        tabledata: {
+            default: []
+        }
     },
     mounted() {
 
@@ -263,7 +265,7 @@ color: #F56D1C;
                     left: 0px;
                     top: 0px;
                     height: 3px;
-                    width: 60%;
+                    width: 0%;
                     background: #F56D1C;
                 }
             }
