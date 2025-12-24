@@ -16,7 +16,7 @@
                 <span class="t2">即用户来场站充电走当前电价计费，如通过APP或小程序个人支付的订单</span>
             </div>
             <div>
-                <priceitem></priceitem>
+                <priceitem :tabledata="pricelist"></priceitem>
             </div>
 
         </div>
@@ -24,7 +24,7 @@
 </template>
 
 <script>
-import { stationList } from "@/api/order/index"
+import { stationList,charge_price } from "@/api/order/index"
 import priceitem from '../components/priceitem'
 export default {
     name: 'period',
@@ -35,12 +35,13 @@ export default {
     data() {
         return {
             show3: false,
-            stationlist: [],
+            pricelist: [],
             //服务费/充电时长/充电次数/平台补贴/平台扣费
             selday: [{ value: 1, label: '电量' }, { value: 2, label: '电费' }, { value: 3, label: '服务费' },{ value: 4, label: '充电时长' },{ value: 5, label: '充电次数' },{ value: 6, label: '平台补贴' },{ value: 7, label: '平台扣费' }],
             queryParams: {
                 stationId: null
             },
+            stationId:null,
             seldayId: 'daterange',
             inputaccount: '',
             radio: 1,
@@ -58,7 +59,10 @@ export default {
 
     },
     mounted() {
-        this.getstationList()
+        console.log(45645645)
+        console.log()
+        this.stationId = this.$route.params.id
+        this.getcharge_price()
     },
     methods: {
         timetype() {
@@ -66,11 +70,11 @@ export default {
             this.dateRange1 = null
         },
         //获取电站列表
-        getstationList() {
+        getcharge_price() {
             let that = this
-            stationList().then(response => {
+            charge_price({stationId:this.stationId,pageNum: 1,pageSize: 30}).then(response => {
                 console.log(response)
-                that.stationlist = response.data
+                that.pricelist = response.rows
             })
         },
     }

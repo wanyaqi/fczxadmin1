@@ -1,21 +1,33 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
-        <el-table :data="tableData" :max-height="tableAotoHeight" border style="width: 100%" highlight-current-row
+        <el-table :data="tabledata" :max-height="tableAotoHeight" border style="width: 100%" highlight-current-row
             :header-cell-style="tableRowClassName" :span-method="objectSpanMethod">
             <el-table-column prop="name2" label="电价名称" width="220">
-                
+                <template>
+                    <span>尖峰平谷模式</span>
+                </template>
             </el-table-column>
             <el-table-column prop="name3" label="生效时间" width="250">
+                <template>
+                    <span>默认长期</span>
+                </template>
             </el-table-column>
             <el-table-column prop="name" label="电价类型" min-width="120">
+                <template  slot-scope="scope">
+                    <span v-if="scope.row.type == 0">尖</span>                    
+                    <span v-else-if="scope.row.type == 1">峰</span>
+                    <span v-else-if="scope.row.type == 2">平</span>
+                    <span v-else-if="scope.row.type == 3">谷</span>
+                    <span v-else>未设置</span>
+                </template>
             </el-table-column>
-            <el-table-column prop="name1" label="电价时段" min-width="120">
+            <el-table-column prop="periodTime" label="电价时段" min-width="120">
             </el-table-column>
-            <el-table-column prop="name4" label="基础电价" min-width="120">
+            <el-table-column prop="costElectricity" label="基础电价" min-width="120">
             </el-table-column>
-            <el-table-column prop="name5" label="服务费" min-width="120">
+            <el-table-column prop="costService" label="服务费" min-width="120">
             </el-table-column>
-            <el-table-column prop="name6" label="用户充电单价" min-width="120">
+            <el-table-column prop="chargePrice" label="用户充电单价" min-width="120">
             </el-table-column>
             <el-table-column prop="sta" label="状态" min-width="150">
                 <template slot-scope="scope">
@@ -27,7 +39,7 @@
 
             <el-table-column fixed="right" label="操作" width="150">
                 <template slot-scope="scope">
-                    <router-link :to="'/charging/editprice/detail/' + scope.row.id" class="link-type">
+                    <router-link :to="'/charging/editprice/detail/' + stationId" class="link-type">
                         <el-button type="text" style="margin-right: 10px;" size="small">
                         编辑
                     </el-button>
@@ -50,61 +62,67 @@ export default {
             value: true,
             openshow: false,
             input: null,
+            stationId:null,
             toopstyle: { color: 'red' },
-            tableData: [{
-                name2: '尖峰平谷模式',
-                name3: '默认长期',
-                name:'尖',
-                name1:'00.00-07.00',
-                name4:'0.6523',
-                name5:'0.4500',
-                name6:'1.2563',
-                sta:'使用中',
-                id:1
-            }, {
-                name2: '尖峰平谷模式',
-                name3: '默认长期',
-                name:'谷',
-                name1:'00.00-07.00',
-                name4:'0.6523',
-                name5:'0.4500',
-                name6:'1.2563',
-                sta:'使用中',
-                id:1
-            },{
-                name2: '尖峰平谷模式',
-                name3: '默认长期',
-                name:'峰',
-                name1:'00.00-07.00',
-                name4:'0.6523',
-                name5:'0.4500',
-                name6:'1.2563',
-                sta:'使用中',
-                id:1
-            },{
-                name2: '尖峰平谷模式',
-                name3: '默认长期',
-                name:'平',
-                name1:'00.00-07.00',
-                name4:'0.6523',
-                name5:'0.4500',
-                name6:'1.2563',
-                sta:'使用中',
-                id:1
-            }]
+            // tableData: [{
+            //     name2: '尖峰平谷模式',
+            //     name3: '默认长期',
+            //     name:'尖',
+            //     name1:'00.00-07.00',
+            //     name4:'0.6523',
+            //     name5:'0.4500',
+            //     name6:'1.2563',
+            //     sta:'使用中',
+            //     id:1
+            // }, {
+            //     name2: '尖峰平谷模式',
+            //     name3: '默认长期',
+            //     name:'谷',
+            //     name1:'00.00-07.00',
+            //     name4:'0.6523',
+            //     name5:'0.4500',
+            //     name6:'1.2563',
+            //     sta:'使用中',
+            //     id:1
+            // },{
+            //     name2: '尖峰平谷模式',
+            //     name3: '默认长期',
+            //     name:'峰',
+            //     name1:'00.00-07.00',
+            //     name4:'0.6523',
+            //     name5:'0.4500',
+            //     name6:'1.2563',
+            //     sta:'使用中',
+            //     id:1
+            // },{
+            //     name2: '尖峰平谷模式',
+            //     name3: '默认长期',
+            //     name:'平',
+            //     name1:'00.00-07.00',
+            //     name4:'0.6523',
+            //     name5:'0.4500',
+            //     name6:'1.2563',
+            //     sta:'使用中',
+            //     id:1
+            // }]
         }
     },
     computed: {
 
     },
     mounted() {
-
+        this.stationId = this.$route.params.id
         this.$nextTick(() => {
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
             console.log(windowHeight)
             this.tableAotoHeight = windowHeight - 206
         })
 
+    },
+    props: {
+        tabledata: {
+            default: []
+        }
     },
     methods: {
 
@@ -120,7 +138,7 @@ export default {
             return rowBackground;
         },
         objectSpanMethod({ row, column, rowIndex, columnIndex }) {
-            let a = 4
+            let a = this.tabledata.length
         if (columnIndex === 0||columnIndex === 1||columnIndex === 7||columnIndex === 8) {
           if (rowIndex % a === 0) {
             return {

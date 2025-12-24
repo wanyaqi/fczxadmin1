@@ -283,3 +283,19 @@ export function monitor_list(data) {
     params: data
   })
 }
+//首页数据
+export function home_index(data) {
+  return request({
+    url: '/home/index',
+    method: 'post',
+    data: data
+  })
+}
+//充电价格展示
+export function charge_price(data) {
+  return request({
+    url: '/charge/price/list/'+data.stationId,
+    method: 'get',
+    params: data
+  })
+}

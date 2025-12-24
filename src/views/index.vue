@@ -3,21 +3,25 @@
     <el-row>
       <el-col :sp="24">
           <div class="chargelist">
-            <el-checkbox-group v-model="checkList">
+            <!-- <el-checkbox-group v-model="checkList">
               <el-checkbox label="全部电站"></el-checkbox>
-              <el-checkbox label="乐聪沁县一号站"></el-checkbox>
-              <el-checkbox label="乐聪星瑞众创"></el-checkbox>
-              <el-checkbox label="乐聪掌合天下"></el-checkbox>
-            </el-checkbox-group>
+              <el-checkbox v-for="(item,index) in stationlist" :key="index" :label="item.name"></el-checkbox>
+            </el-checkbox-group> -->
+    <el-checkbox :indeterminate="isIndeterminate" v-model="checkAll" @change="handleCheckAllChange">全选</el-checkbox>
+    <div style="width: 30px;display: block;"></div>
+  <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
+    
+    <el-checkbox v-for="city in cities" :label="city.name" :key="city.stationId">{{city.name}}</el-checkbox>
+  </el-checkbox-group>
           </div>
       </el-col>
     </el-row>
     <el-row :gutter="10">
       <el-col :xs="24" :sm="24" :md="24" :lg="16">
-        <chargedata></chargedata>
+        <chargedata :homeData="homeindex" @getdateFun="getdateFun"></chargedata>
       </el-col>
       <el-col :xs="24" :sm="24" :md="24" :lg="8">
-        <chargeechart></chargeechart>
+        <chargeechart :homeData="homeindex"></chargeechart>
       </el-col>
     </el-row>
     <el-row :gutter="10">
@@ -40,7 +44,7 @@
               <el-col :span="4">
                 <div class="datalistnum">
                   <span class="t1">已插枪</span>
-                  <span class="t2">36</span>
+                  <span class="t2">{{homeindex.zhiLiuList.chaGunNumber}}</span>
                 </div>
               </el-col>
             </el-row>
@@ -58,7 +62,7 @@
               <el-col :span="4">
                 <div class="datalistnum">
                   <span class="t1">已插枪</span>
-                  <span class="t2">36</span>
+                  <span class="t2">{{homeindex.jiaoLiuList.chaGunNumber}}</span>
                 </div>
               </el-col>
             </el-row>
@@ -75,7 +79,7 @@
           <div class="accountbox">
             <div class="accountban">
               <p class="t1">可结算信息（元）</p>
-              <p class="t2">5465210.00</p>
+              <p class="t2">{{ homeindex.pendingSettlementPrice }}</p>
             </div>
             <div class="accountfl">
               <div class="t1">
@@ -83,8 +87,8 @@
                 <span>提现手续费（元）</span>
               </div>
               <div class="t2">
-                <span>456465421.15</span>
-                <span>2000.00</span>
+                <span>{{ homeindex.accumulatedWithdrawalPrice }}</span>
+                <span>{{ homeindex.withdrawalCommission }}</span>
               </div>
             </div>
           </div>
@@ -115,13 +119,13 @@
        </div>
       </template>
       </el-table-column>
-        <el-table-column prop="name" label="电站名称"></el-table-column>
-        <el-table-column  prop="chaz"  label="总电量（度）"> </el-table-column>
-        <el-table-column  prop="rchaz"  label="日均电量（度）"> </el-table-column>
-        <el-table-column  prop="dchaz"  label="单枪日均电量（度）"> </el-table-column>
-        <el-table-column  prop="zchaz"  label="终端数量（个）"> </el-table-column>
-        <el-table-column  prop="cchaz"  label="充电利用率（%）"> </el-table-column>
-        <el-table-column  prop="gchaz"  label="功率（kw）"> </el-table-column>
+        <el-table-column prop="stationName" label="电站名称"></el-table-column>
+        <el-table-column  prop="totalDegree"  label="总电量（度）"> </el-table-column>
+        <el-table-column  prop="averageDegree"  label="日均电量（度）"> </el-table-column>
+        <el-table-column  prop="singleAverageDegree"  label="单枪日均电量（度）"> </el-table-column>
+        <el-table-column  prop="gunNumber"  label="终端数量（个）"> </el-table-column>
+        <el-table-column  prop="utilizationRate"  label="充电利用率（%）"> </el-table-column>
+        <el-table-column  prop="power"  label="功率（kw）"> </el-table-column>
       </el-table>
     </div>
           </div>
@@ -133,9 +137,9 @@
 
 <script>
 
+import { home_index,stationList } from "@/api/order/index"
 import chargedata from './components/chargedata'
 import chargeechart from './components/chargeechart'
-
 export default {
   name: "Index",
   components: {
@@ -145,47 +149,80 @@ export default {
   data() {
     return {
       checkList:['全部电站'],
-      chargedata1: [{name:'充电中',number:10,},{name:'空闲中',number:48,},{name:'离线中',number:2,},{name:'故障中',number:3,}],
-      chargedata2: [{name:'充电中',number:23,},{name:'空闲中',number:36,},{name:'离线中',number:3,},{name:'故障中',number:1,}],
+      isIndeterminate:true,
+      homeindex:{},
+      checkAll: false,
+      stationlist:[],
+        checkedCities: [],
+        cities: [],
+        isIndeterminate: true,
+
+      chargedata1: [{name:'充电中',number:0,},{name:'空闲中',number:0,},{name:'离线中',number:0,},{name:'故障中',number:0,}],
+      chargedata2: [{name:'充电中',number:0,},{name:'空闲中',number:0,},{name:'离线中',number:0,},{name:'故障中',number:0,}],
       // 版本号
       version: "3.9.0",
-      tableData: [{
-            date: '2016-05-02',
-            name: '掌合天下站',
-            chaz:1952.22,
-            rchaz:855.62,
-            dchaz:263.25,
-            zchaz:42,
-            cchaz:4.41,
-            gchaz:240,
-            address: '上海市普陀区金沙江路 1518 弄'
-          }, {
-            date: '2016-05-02',
-            name: '掌合天下站',
-            chaz:1952.22,
-            rchaz:855.62,
-            dchaz:263.25,
-            zchaz:42,
-            cchaz:4.41,
-            gchaz:240,
-            address: '上海市普陀区金沙江路 1518 弄'
-          }, {
-            date: '2016-05-02',
-            name: '掌合天下站',
-            chaz:1952.22,
-            rchaz:855.62,
-            dchaz:263.25,
-            zchaz:42,
-            cchaz:4.41,
-            gchaz:240,
-            address: '上海市普陀区金沙江路 1518 弄'
-          }]
+      tableData: [],
+      queryParams: {
+        timeType:1,
+      }
     }
+  },
+  mounted() {
+    this.getstationList()
+    this.gethome_index()
   },
   methods: {
     goTarget(href) {
       window.open(href, "_blank")
     },
+    //不同时间段
+    getdateFun(e){
+      console.log(e)
+      if(e){
+        this.queryParams.timeType = e
+      }
+      this.gethome_index()
+    },
+    gethome_index(){
+            let that = this
+            home_index(this.queryParams).then(response => {
+              console.log('1111111111111')
+                console.log(response)
+                this.homeindex = response.data
+                console.log(this.homeindex)
+                this.tableData = response.data.stationRankingList
+                this.chargedata1[0].number = this.homeindex.zhiLiuList.chargingGunNumber
+                this.chargedata1[1].number = this.homeindex.zhiLiuList.idleGunNumber
+                this.chargedata1[2].number = this.homeindex.zhiLiuList.offlineGunNumber
+                this.chargedata1[3].number = this.homeindex.zhiLiuList.faultGunNumber
+                this.chargedata2[0].number = this.homeindex.jiaoLiuList.chargingGunNumber
+                this.chargedata2[1].number = this.homeindex.jiaoLiuList.idleGunNumber
+                this.chargedata2[2].number = this.homeindex.jiaoLiuList.offlineGunNumber
+                this.chargedata2[3].number = this.homeindex.jiaoLiuList.faultGunNumber
+            })
+        },
+        //获取电站列表
+        getstationList(){
+            let that = this
+            stationList().then(response => {
+                console.log(response)
+                that.cities = response.data
+                this.handleCheckAllChange(true)
+            })
+        },
+        handleCheckAllChange(val) {
+          console.log(val)
+          let list = this.cities.map(item => {
+            return item.name
+          })
+        this.checkedCities = val ? list : [];
+        this.isIndeterminate = false;
+      },
+      handleCheckedCitiesChange(value) {
+        let checkedCount = value.length;
+        this.checkAll = checkedCount === this.cities.length;
+        this.isIndeterminate = checkedCount > 0 && checkedCount < this.cities.length;
+      },
     tableRowClassName({ row, column, rowIndex, columnIndex }) {
       let rowBackground = {};
       rowBackground.background = "#f5f5f5";
@@ -269,11 +306,11 @@ export default {
 }
 .chargelist{
   width: 100%;
-  height: 50px;
+  //height: 50px;
   background: #ffffff;
   display: flex;
   align-items: center;
-  padding: 0px 20px;
+  padding: 18px 20px;
   box-sizing: border-box;
   border-radius: 4px;
 }
@@ -366,6 +403,7 @@ font-size: 14px;
 color: #333333;
 margin-left: auto;
 display: inline-block;
+text-align: right;
 span{
   display: block;
   font-size: 14px;
