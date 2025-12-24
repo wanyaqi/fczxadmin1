@@ -14,7 +14,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>电站名称</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable  @change="getgunList()">
                             <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
                                 :value="item.stationId" />
                         </el-select>
@@ -23,16 +23,16 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>终端编号</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
-                                :value="item.stationId" />
+                        <el-select v-model="queryParams.gunId" placeholder="请选择" clearable>
+                            <el-option v-for="(item, index) in gunlist" :key="index" :label="item.name"
+                                :value="item.gunId" />
                         </el-select>
                     </div>
                 </el-col>
                 <el-col :span="8">
                     <div class="filtratebox">
-                        <el-button type="primary" size="small">查询</el-button>
-                        <el-button size="small">重置</el-button>
+                        <el-button type="primary" size="small" @click="getmonitor_list">查询</el-button>
+                        <el-button size="small" @click="rushfun">重置</el-button>
                         <el-button size="small">导出订单</el-button>
                     </div>
                 </el-col>
@@ -85,89 +85,151 @@
             </div>
             <div class="indexlist">
                 <el-row :gutter="10">
-                    <el-col  :xs="12" :sm="8" :md="6" :lg="4" :xl="4" v-for="(index) in 20" :key="index">
+                    <el-col  :xs="12" :sm="8" :md="6" :lg="4" :xl="4" v-for="(item,index) in monitorlist" :key="index">
                         <div class="charlist">
-                            <span class="title">终端编号:LCSX001-A</span>
-                            <div class="typebox" v-if="index == 10">
-                                <span class="t1">01</span>
-                                <span class="t2">充电中</span>
-                                <div class="t3">
-                                    <span>60%</span>
-                                    <div class="jindu">
-                                        <span></span>
+                            <span class="title">终端编号:{{item.code}}</span>
+                            <template   v-if="item.soc != 0">
+                                <div class="typebox">
+                                    <span class="t1">{{index<9?"0"+(index+1):index+1}}</span>
+                                    <span class="t2">{{item.state}}</span>
+                                    <div class="t3">
+                                        <span>{{item.soc}}%</span>
+                                        <div class="jindu">
+                                            <span :style="{width:item.soc+`%`}"></span>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="typebox"  v-else-if="index == 1">
-                                <span class="t1" style="background: #67C23A;">01</span>
-                                <span class="t2" style="color: #67C23A;">空闲中</span>
-                               
-                            </div>
-                            <div class="typebox"  v-else-if="index == 2">
-                                <span class="t1" style="background: #76747C;">01</span>
-                                <span class="t2" style="color: #76747C;">离线中</span>
-                               
-                            </div>
-                            <div class="typebox"  v-else-if="index == 3">
-                                <span class="t1" style="background: #E55240;">01</span>
-                                <span class="t2" style="color: #E55240;">故障中</span>
-                               
-                            </div>
-                            <div class="typebox"  v-else-if="index == 4">
-                                <span class="t1" style="background: #0090FF;">01</span>
-                                <span class="t2" style="color: #0090FF;">停用中</span>
-                               
-                            </div>
-                            <div class="typebox"  v-else>
-                                <span class="t1">01</span>
-                                <span class="t2">插枪未充</span>
-                                <div class="t4">
-                                   <span class="t5">04</span>
-                                   <span>:</span>
-                                   <span class="t5">30</span>
-                                   <span>:</span>
-                                   <span class="t5">02</span>
+                                <div class="boxinfo">
+                                    <span class="caname">{{item.institution||'-'}}</span>
+                                    <div>
+                                        <span>登录账号：</span>                                         
+                                        <strong>{{item.account}}</strong>
+                                    </div>
+                                    <div>
+                                        <span>用户昵称：</span>
+                                        <strong>{{item.nickName}}</strong>
+                                    </div>
+                                    <div>
+                                        <span>需求功率：</span>
+                                        <strong>{{item.demandCurrent}}kw</strong>
+                                    </div>
+                                    <div>
+                                        <span>实时功率：</span>
+                                        <strong>{{item.actualCurrent}}kw</strong>
+                                    </div>
+                                    <div>
+                                        <span>充电电量：</span>
+                                        <strong>{{item.electricityNumber}}度</strong>
+                                    </div>
+                                    <div>
+                                        <span>充电方式：</span>
+                                        <strong>{{item.chargingMethod}}</strong>
+                                    </div>
+                                </div>
+                            </template>
+                            
+                            <template  v-else-if="item.state == '空闲'||item.state == '离线'||item.state == '停用'">
+                                <div class="typebox"  v-if="item.state == '空闲'">
+                                    <span class="t1" style="background: #67C23A;">{{index<9?"0"+(index+1):index+1}}</span>
+                                    <span class="t2" style="color: #67C23A;">空闲中</span>
+                                
+                                </div>
+                                <div class="typebox"  v-else-if="item.state == '离线'">
+                                    <span class="t1" style="background: #76747C;">{{index<9?"0"+(index+1):index+1}}</span>
+                                    <span class="t2" style="color: #76747C;">离线中</span>
+                                    
+                                </div>
+                                
+                                <div class="typebox"  v-else-if="item.state == '停用'">
+                                    <span class="t1" style="background: #0090FF;">{{index<9?"0"+(index+1):index+1}}</span>
+                                    <span class="t2" style="color: #0090FF;">停用中</span>
+                                
+                                </div>
+                                <div class="boxinfo">
+                                    <span class="caname">{{item.institution||'-'}}</span>                                
+                                    <div>
+                                        <span>上次充电：</span>
+                                        <strong>{{ item.addtime?parseTime(item.addtime):'-' }}</strong>
+                                    </div>
+                                    <div>
+                                        <span>停止原因：</span>
+                                        <strong>-</strong>
+                                    </div>
+                                    <div>
+                                        <span>持续时长：</span>
+                                        <strong>500天</strong>
                                 </div>
                             </div>
-                            <div class="boxinfo">
-                                <span class="caname">乐聪即刻行充电站(沁县一号)</span>
-                                <div>
-                                    <span>登录账号：</span>                                         
-                                    <strong>176****3504</strong>
+                            </template>
+                            <template  v-else-if="item.state == '故障'">
+                                <div class="typebox">
+                                    <span class="t1" style="background: #E55240;">{{index<9?"0"+(index+1):index+1}}</span>
+                                    <span class="t2" style="color: #E55240;">故障中</span>
                                 </div>
-                                <div>
-                                    <span>用户昵称：</span>
-                                    <strong>蜂潮智行_sMkp</strong>
+                                
+                                <div class="boxinfo">
+                                    <span class="caname">{{item.institution||'-'}}</span>                                
+                                    <div>
+                                        <span>故障等级：</span>
+                                        <strong>中风险</strong>
+                                    </div>
+                                    <div>
+                                        <span>故障名称：</span>
+                                        <strong>温度过高</strong>
+                                    </div>
+                                    <div>
+                                        <span>持续时长：</span>
+                                        <strong>500天</strong>
+                                    </div>
+                                    <div>
+                                        <span>故障状态：</span>
+                                        <strong style="color: #03BF8F;">维修中</strong>
+                                    </div>
                                 </div>
-                                <div>
-                                    <span>需求功率：</span>
-                                    <strong>26.7kw</strong>
+                            </template>
+                            
+                            <template  v-else-if="item.state == '已插枪'">
+                                <div class="typebox">
+                                    <span class="t1">{{index<9?"0"+(index+1):index+1}}</span>
+                                    <span class="t2">插枪未充</span>
+                                    <!-- <div class="t4">
+                                    <span class="t5">04</span>
+                                    <span>:</span>
+                                    <span class="t5">30</span>
+                                    <span>:</span>
+                                    <span class="t5">02</span>
+                                    </div> -->
                                 </div>
-                                <div>
-                                    <span>实时功率：</span>
-                                    <strong>26.63kw</strong>
+                                
+                                <div class="boxinfo">
+                                    <span class="caname">{{item.institution||'-'}}</span>                                
+                                    <div>
+                                        <span>登录账号：</span>                                         
+                                        <strong>{{item.account}}</strong>
+                                    </div>
+                                    <div>
+                                        <span>用户昵称：</span>
+                                        <strong>{{item.nickName}}</strong>
+                                    </div>
+                                    <div>
+                                        <span>充电时长：</span>
+                                        <strong>100分钟</strong>
+                                    </div>
+                                    <div>
+                                        <span>充电电量：</span>
+                                        <strong>{{item.electricityNumber}}度</strong>
+                                    </div>
+                                    <div>
+                                        <span>充电单号</span>
+                                        <strong>-</strong>
+                                    </div>
+                                    <div>
+                                        <span>占位时长</span>
+                                        <strong>10小时</strong>
+                                    </div>
                                 </div>
-                                <div>
-                                    <span>充电电量：</span>
-                                    <strong>3.992度</strong>
-                                </div>
-                                <div>
-                                    <span>充电方式：</span>
-                                    <strong>蜂潮智行-APP</strong>
-                                </div>
-                                <div>
-                                    <span>上次充电：</span>
-                                    <strong>2025-12-2 08:54:17</strong>
-                                </div>
-                                <div>
-                                    <span>停止原因：</span>
-                                    <strong>-</strong>
-                                </div>
-                                <div>
-                                    <span>持续时长：</span>
-                                    <strong>500天</strong>
-                                </div>
-                            </div>
+                            </template>                          
+                            
                             <div class="bottombtn">查看详情</div>
                         </div>
                     </el-col>
@@ -186,7 +248,7 @@
 </template>
 
 <script>
-import { stationList } from "@/api/order/index"
+import { stationList,monitor_list,gunList } from "@/api/order/index"
 export default {
     name: 'period',
     dicts: ['charge_mode'],
@@ -196,10 +258,9 @@ export default {
         return {
             show3: false,
             stationlist: [],
+            monitorlist:[],
             selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
-            queryParams: {
-                stationId: null
-            },
+            gunlist: [],
             seldayId: 'daterange',
             inputaccount: '',
             radio: 1,
@@ -208,7 +269,10 @@ export default {
             dateRange1: '',
             input: '',
             queryParams: {
-                status: '1'
+                stationId:null,
+                gunId:null,
+                pageNum:1,
+                pageSize:20
             }
         }
     },
@@ -217,11 +281,30 @@ export default {
     },
     mounted() {
         this.getstationList()
+        this.getmonitor_list()
+        this.getgunList()
     },
     methods: {
         timetype() {
             this.dateRange = null
             this.dateRange1 = null
+        },
+        rushfun() {
+            this.queryParams={
+                stationId:null,
+                gunId:null,
+                pageNum:1,
+                pageSize:20
+            }
+            this.getmonitor_list()
+        },
+        //获取电枪列表
+        getgunList(){
+            let that = this
+            gunList({stationId:this.queryParams.stationId}).then(response => {
+                console.log(response)
+                that.gunlist = response.data
+            })
         },
         //获取电站列表
         getstationList() {
@@ -231,6 +314,15 @@ export default {
                 that.stationlist = response.data
             })
         },
+        //获取电站列表
+        getmonitor_list() {
+            let that = this
+            monitor_list().then(response => {
+                console.log(response)
+                that.monitorlist = response.data
+            })
+        },
+        
     }
 }
 </script>
@@ -256,6 +348,9 @@ font-size: 14px;
 color: #333333;
 padding-left: 13px;
 box-sizing: border-box;
+overflow: hidden; //超出的文本隐藏
+text-overflow: ellipsis; //溢出用省略号显示
+white-space: nowrap;  // 默认不换行；
     }
     .typebox{
         height: 44px;
@@ -264,13 +359,14 @@ box-sizing: border-box;
         display: flex;
         align-items: center;
         .t1{
-            width: 20px;
+            // width: 20px;
 height: 20px;
 background: #F56D1C;
 border-radius: 4px;
 font-size: 14px;
 color: #FFFEFE;
 line-height: 20px;
+padding: 0px 3px;
 text-align: center;
         }
         .t2{
@@ -338,11 +434,16 @@ color: #F56D1C;
     .boxinfo{
         padding: 0px 13px;
         box-sizing: border-box;
+        height: 190px;
         .caname{
             font-weight: 600;
             font-size: 14px;
             color: #333333;
             line-height: 32px;
+            
+            overflow: hidden; //超出的文本隐藏
+text-overflow: ellipsis; //溢出用省略号显示
+white-space: nowrap;  // 默认不换行；
         }
         >div{
             margin-top: 6px;
@@ -375,6 +476,7 @@ white-space: nowrap;  // 默认不换行；
         border-top: 1px solid #D4D9D7;
         color: #F56D1C;
         text-align: center;
+        cursor: pointer;
     }
 }
 .topflextitle {

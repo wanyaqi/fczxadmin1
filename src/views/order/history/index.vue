@@ -24,7 +24,7 @@
                         <span>结束时间</span>
                         <el-date-picker v-model="queryParams.endTime" style="width: 100%" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期"></el-date-picker>
+                            end-placeholder="结束日期" @change="statimefun"></el-date-picker>
                     </div>
                 </el-col>
                 <el-col :span="8">
@@ -64,7 +64,7 @@
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>电站名称</span>
-                                <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                                <el-select v-model="queryParams.stationId" placeholder="请选择" clearable @change="getgunList()">
                                     <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
                                         :value="item.stationId" />
                                 </el-select>
@@ -302,8 +302,9 @@ export default {
         },
         //获取电枪列表
         getgunList(){
+            console.log(1111)
             let that = this
-            gunList().then(response => {
+            gunList({stationId:this.queryParams.stationId}).then(response => {
                 console.log(response)
                 that.gunlist = response.data
             })

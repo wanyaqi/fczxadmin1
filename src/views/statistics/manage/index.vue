@@ -15,9 +15,9 @@
                 <el-col :span="8">
                     <div class="searchboxlist1">
                         <!-- <span>支付时间</span> -->
-                        <el-date-picker v-model="dateRange" style="width: 100%;height: 32px;" value-format="yyyy-MM-dd"
+                        <el-date-picker v-model="queryParams.tiem" style="width: 100%;height: 32px;" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期"></el-date-picker>
+                            end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
                     </div>
                 </el-col>
                 <el-col :span="8">
@@ -31,8 +31,8 @@
                         </el-col>
                 <el-col :span="8">
                     <div class="filtratebox">
-                <el-button type="primary" size="small">查询</el-button>
-                <el-button size="small">重置</el-button>
+                <el-button type="primary" size="small" @click="sendfun">查询</el-button>
+                <el-button size="small" @click="reshdata">重置</el-button>
             </div>
                 </el-col>
             </el-row>
@@ -45,17 +45,17 @@
                     <div class="titletop"><span>电桩数量（个）</span></div>
                     <div class="contentnum">
                         <img src="../../../assets/images/order/men01.png" alt="">
-                        <span>25</span>
+                        <span>{{topview.pileNumber}}</span>
                     </div>
                 </div>
             </el-col>
             <el-col  :xs="12" :sm="8" :md="8" :lg="8">
                 <div class="stanamebox">
-                    <div class="titletop"><span>电枪数量（个）</span><span>直流：48</span><span>交流：02</span></div>
+                    <div class="titletop"><span>电枪数量（个）</span><span>直流：{{topview.zhiLiuPileNumber}}</span><span style="margin-left: 8px;">交流：{{topview.jiaoLiuPileNumber}}</span></div>
                     <div class="contentnum">
                         <img src="../../../assets/images/order/men02.png" alt="">
-                        <span>50</span>
-                    </div>
+                        <span>{{topview.gunNumber}}</span>
+                    </div>  
                 </div>
             </el-col>
             <el-col  :xs="12" :sm="8" :md="8" :lg="8">
@@ -63,7 +63,7 @@
                     <div class="titletop"><span>总充电金额（元 ）</span></div>
                     <div class="contentnum">
                         <img src="../../../assets/images/order/men03.png" alt="">
-                        <span>1143.54</span>
+                        <span>{{topview.price}}</span>
                     </div>
                 </div>
             </el-col>
@@ -71,7 +71,7 @@
         </div>
         <div style="padding: 20px;box-sizing: border-box;padding-top: 6px;">
             <el-row :gutter="14">
-                <el-col :xs="12" :sm="8" :md="8" :lg="5"  v-for="(item,index) in list" :key="index">
+                <el-col :xs="12" :sm="8" :md="8" :lg="5"  v-for="(item,index) in list" :key="index" >
                     <div class="topbpx" v-if="item.name"> 
                         <div class="topboxtitle" v-if="item.name">
                             <span>{{item.name}}</span>
@@ -83,10 +83,26 @@
                                 <img v-else-if="index1 == 1" src="../../../assets/images/order/ranking2.png" alt="">
                                 <img v-else src="../../../assets/images/order/ranking3.png" alt="">
                                 <div class="rankingname" :class="'rankingname'+(index1+1)">
-                                    <span>{{item1.name}}</span>
-                                    <div class="rankingnum">
-                                        <span>电量：{{item1.num}} 度</span>
-                                        <span>占比：{{item1.percent}}</span>
+                                    <span>{{item1.type}}</span>
+                                    <div class="rankingnum" v-if="item.id == 'channel'">
+                                        <span>电量：{{item1.object}} 度</span>
+                                        <span>占比：{{item1.number}}</span>
+                                    </div>
+                                    <div class="rankingnum" v-else-if="item.id == 'degreeCount'">
+                                        <span>电量：{{item1.object}} 度</span>
+                                        <span>占比：{{item1.number}}</span>
+                                    </div>
+                                    <div class="rankingnum" v-else-if="item.id == 'degreeRank'">
+                                        <span>次数：{{item1.object}} 度</span>
+                                        <span>占比：{{item1.number}}</span>
+                                    </div>
+                                    <div class="rankingnum" v-else-if="item.id == 'gunCount'">
+                                        <span>终端：{{item1.object}} 度</span>
+                                        <span>次数：{{item1.number}}</span>
+                                    </div>
+                                    <div class="rankingnum" v-else-if="item.id == 'water'">
+                                        <span>总流水：{{item1.object}} 度</span>
+                                        <span>占比：{{item1.number}}</span>
                                     </div>
                                 </div>
                            </div>
@@ -95,99 +111,72 @@
                 </el-col>
             </el-row>
         </div>
+        <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
+        <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-top: 0px;">
+            <div class="ordernum">
+                <span class="t1">周期保养</span>
+                <span class="t2">共{{total}}条信息</span>
+            </div>
+            <div>
+                <div class="listboxstawm">
+                    <!-- <div v-for="i in 10" :key="i" class="listboxsta"> -->
+                        <manageitem :loadingtype="loading" :tabledata="tabledata" type="1"></manageitem>
+                    <!-- </div> -->
+                </div>
+                <div style="width: 100%;height: 10px;"></div>
+                <div class="pagination">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
+                    </el-pagination>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 
 <script>
-import { stationList} from "@/api/order/index"
+import { stationList,busheader,bustop,buslist } from "@/api/order/index"
+import manageitem from '../components/manageitem'
 export default {
     name: 'manage',
     dicts: ['charge_mode'],
     components: {
+        manageitem
     },
     data() {
         return {
             show3: false,
             stationlist:[],
             queryParams:{
-                stationId:null
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                pageNum:1,
+                pageSize:20
             },
+            loading: false,
+            total:0,
+            topview:{},
+            tabledata:[],
             list:[
-                {'name':'渠道电量','listchil':[{
-                    'name':'蜂潮智行-微信小程序',
-                    'num':'544.89',
-                    'percent':'60%'
-                },{
-                    'name':'蜂潮智行-APP',
-                    'num':'544.89',
-                    'percent':'20%'
-                },{
-                    'name':'其他渠道',
-                    'num':'544.89',
-                    'percent':'20%'
-                }
-                ]}, {'name':'电量排名','listchil':[{
-                    'name':'乐聪即刻行充电站(掌合天下)',
-                    'num':'544.89',
-                    'percent':'60%'
-                },{
-                    'name':'乐聪即刻行充电站(星瑞众创)',
-                    'num':'544.89',
-                    'percent':'20%'
-                },{
-                    'name':'乐聪即刻行充电站(沁县一号)',
-                    'num':'544.89',
-                    'percent':'20%'
-                }
-                ]}, {'name':'充电次数','listchil':[{
-                    'name':'乐聪即刻行充电站(掌合天下)',
-                    'num':'544.89',
-                    'percent':'60%'
-                },{
-                    'name':'乐聪即刻行充电站(星瑞众创)',
-                    'num':'544.89',
-                    'percent':'20%'
-                },{
-                    'name':'乐聪即刻行充电站(沁县一号)',
-                    'num':'544.89',
-                    'percent':'20%'
-                }
-                ]}, {'name':'终端排行','listchil':[{
-                    'name':'乐聪即刻行充电站(掌合天下)',
-                    'num':'544.89',
-                    'percent':'60%'
-                },{
-                    'name':'乐聪即刻行充电站(星瑞众创)',
-                    'num':'544.89',
-                    'percent':'20%'
-                },{
-                    'name':'乐聪即刻行充电站(沁县一号)',
-                    'num':'544.89',
-                    'percent':'20%'
-                }
-                ]}, {'name':'总流水排名','listchil':[{
-                    'name':'乐聪即刻行充电站(掌合天下)',
-                    'num':'544.89',
-                    'percent':'60%'
-                },{
-                    'name':'乐聪即刻行充电站(星瑞众创)',
-                    'num':'544.89',
-                    'percent':'20%'
-                },{
-                    'name':'乐聪即刻行充电站(沁县一号)',
-                    'num':'544.89',
-                    'percent':'20%'
-                }
-                ]},
+                {'name':'渠道电量','listchil':[],id:'channel'}, {'name':'电量排名','listchil':[],id:'degreeCount'}, {'name':'充电次数','listchil':[],id:'degreeRank'}, {'name':'终端排行','listchil':[],id:'gunCount'}, {'name':'总流水排名','listchil':[],id:'water'},
             ],
             inputaccount:'',
             radio:1,
             dialogTableVisible:false,
             dateRange: '',
             input: '',
-            queryParams: {
-                status: '1'
-            }
         }
     },
     computed: {
@@ -195,9 +184,60 @@ export default {
     },
     mounted() {
         this.getstationList()
+        this.getbusheader()
+        this.getbustop()
+        this.getbuslist()
     },
     methods: {
-        
+        sendfun(){
+            this.getbusheader()
+        this.getbustop()
+        this.getbuslist()
+        },
+        reshdata(){
+            this.queryParams={
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                pageNum:1,
+                pageSize:20
+            }
+            this.getbusheader()
+            this.getbustop()
+            this.getbuslist()
+        },
+        //获取经营头部数据        
+        getbusheader(){
+            let that = this
+            busheader(this.queryParams).then(response => {
+                console.log(response)
+                this.topview = response.data
+            })
+        },     
+        getbustop(){
+            let that = this
+            bustop(this.queryParams).then(response => {
+                console.log(response)
+                this.list[0].listchil = response.data.channel
+                this.list[1].listchil = response.data.degreeCount
+                this.list[2].listchil = response.data.degreeRank
+                this.list[3].listchil = response.data.gunCount
+                this.list[4].listchil = response.data.water
+            })
+        },     
+        getbuslist(){
+            this.loading = true
+            let that = this
+            buslist(this.queryParams).then(response => {
+                console.log(response)
+                that.tabledata=[]
+                console.log(response)
+                that.loading = false
+                that.total = response.total
+                that.tabledata = response.rows
+            })
+        },
         //获取电站列表
         getstationList(){
             let that = this
@@ -205,6 +245,26 @@ export default {
                 console.log(response)
                 that.stationlist = response.data
             })
+        },
+        
+        paytimefun(val){
+            console.log(val)
+            if(val){
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
+            }else{
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
+            }
+        },
+        
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getbuslist()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getbuslist()
         },
     }
 }
@@ -452,5 +512,37 @@ export default {
     .el-col-lg-5 {
         width: 20%;
     }
+}
+.ordernum {
+    width: 100%;
+    height: 48px;
+    margin-top: 10px;
+    line-height: 48px;
+
+    .t1 {
+        font-weight: 500;
+        font-size: 16px;
+        color: #000000;
+    }
+
+    .t2 {
+        font-weight: 500;
+        font-size: 14px;
+        color: #7E7E7E;
+        margin-left: 12px;
+    }
+}
+
+.pagination {
+    width: 100%;
+    position: fixed;
+    right: 50px;
+    bottom: 36px;
+    background-color: #ffffff;
+    height: 40px;
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 10;
 }
 </style>

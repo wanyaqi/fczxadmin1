@@ -81,7 +81,7 @@
             
 
             <div class="filtratebox">
-                <el-button type="primary" size="small">查询</el-button>
+                <el-button type="primary" size="small" @click="getlist">查询</el-button>
                 <el-button size="small" @click="reshdata">重置</el-button>
                 <el-button size="small">导出订单</el-button>
             </div>
@@ -178,6 +178,7 @@ export default {
                 withdrawType:null,
                 startTime: null,
             }
+            this.getlist()
         },
         //获取列表
         

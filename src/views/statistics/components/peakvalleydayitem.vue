@@ -1,7 +1,7 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
             <el-table
-    :data="tableData"
+    :data="tabledata"
     :max-height="tableAotoHeight" border  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
     <el-table-column
       prop="date"
@@ -9,53 +9,53 @@
       width="150">
     </el-table-column>
       <el-table-column
-        prop="name"
+        prop="jianDegree"
         label="尖电量（度）"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="jianPrice"
         label="尖费用（元）"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="fengDegree"
         label="峰电量（度）"
         min-width="120">
       </el-table-column>
     
       <el-table-column
-        prop="name"
+        prop="fengPrice"
         label="峰费用（元）"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="pingDegree"
         label="平电量（度）"
         min-width="140">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="pingPrice"
         label="平费用（元）"
         min-width="140">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="guDegree"
         label="谷电量（度）"
         min-width="140">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="guPrice"
         label="谷费用（元）"
         min-width="180">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="totalDegree"
         label="小计电量（度）"
         min-width="180">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="totalPrice"
         label="小计费用（元）"
         min-width="180">
       </el-table-column>
@@ -73,60 +73,24 @@ export default {
             tableAotoHeight:0,
             openshow:false,
             toopstyle: { color: 'red' },
-            tableData: [{
-          date: '2016-05-03',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-02',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-04',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-01',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-08',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-06',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-07',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }]  
+            
         }
     },
     computed: {
 
+    },
+    props: {
+        loadingtype: {
+            type: Boolean,
+            default: false
+        },
+        type: {
+            type: String,
+            default: '2'
+        },
+        tabledata: {
+            default: []
+        }
     },
     mounted() {
         
@@ -140,11 +104,7 @@ export default {
     methods: {
         
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
-        let rowBackground = {};
-        console.log(row)
-        console.log(column)
-        console.log(rowIndex)
-        console.log(columnIndex)    
+        let rowBackground = {}; 
         if(rowIndex == 0 ){
             if(columnIndex % 2 == 0){
                 rowBackground.background = "#EFF6FE";

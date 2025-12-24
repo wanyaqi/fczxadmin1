@@ -1,71 +1,76 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
             <el-table
-    :data="tableData"
+    v-loading="loadingtype"  :data="tabledata"
     :max-height="tableAotoHeight" border  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
     <el-table-column
-      prop="date"
+      prop="gunName"
       label="终端名称"
       min-width="150">
     </el-table-column>
       <el-table-column
-        prop="name"
+        prop="stationName"
         label="归属电站"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="stationId"
         label="电站ID"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="degree"
         label="电量（度)"
         min-width="120">
       </el-table-column>
     
       <el-table-column
-        prop="name"
+        prop="chargeOrderDuration"
         label="充电时长（小时)"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="chargeOrderCount"
         label="充电次数（次)"
         min-width="140">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="originalElectricityPrice"
         label="电费原价（元）"
         min-width="140">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="originalServicePrice"
         label="服务费原价（元）"
         min-width="140">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="totalPrice"
         label="订单总金额（元）"
         min-width="180">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="merchantActivityDeductionServicePrice"
         label="运营商优惠券抵扣（元）"
         min-width="180">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="merchantActivityDeductionElectricityPrice"
         label="运营商电站活动抵扣（元）"
         min-width="180">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="settlementElectricityPrice"
+        label="运营商应收电费（元）"
+        min-width="180">
+      </el-table-column>
+      <el-table-column
+        prop="settlementServicePrice"
         label="运营商应收服务费（元）"
         min-width="180">
       </el-table-column>
       <el-table-column
-        prop="name"
+        prop="settlementTotalPrice"
         label="运营商应收合计（元）"
         min-width="180">
       </el-table-column>
@@ -82,61 +87,24 @@ export default {
         return {
             tableAotoHeight:0,
             openshow:false,
-            toopstyle: { color: 'red' },
-            tableData: [{
-          date: '2016-05-03',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-02',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-04',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-01',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-08',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-06',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }, {
-          date: '2016-05-07',
-          name: '王小虎',
-          province: '上海',
-          city: '普陀区',
-          address: '上海市普陀区金沙江路 1518 弄',
-          zip: 200333
-        }]  
+            toopstyle: { color: 'red' }, 
         }
     },
     computed: {
 
+    },
+    props: {
+        loadingtype: {
+            type: Boolean,
+            default: false
+        },
+        type: {
+            type: String,
+            default: '2'
+        },
+        tabledata: {
+            default: []
+        }
     },
     mounted() {
         
@@ -150,11 +118,7 @@ export default {
     methods: {
         
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
-        let rowBackground = {};
-        console.log(row)
-        console.log(column)
-        console.log(rowIndex)
-        console.log(columnIndex)    
+        let rowBackground = {};   
         if(rowIndex == 0 ){
             if(columnIndex % 2 == 0){
                 rowBackground.background = "#EFF6FE";

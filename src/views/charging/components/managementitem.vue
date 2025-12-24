@@ -1,13 +1,13 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
-        <el-table :data="tableData" border :max-height="tableAotoHeight"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+        <el-table :data="tabledata" border v-loading="loadingtype"  :max-height="tableAotoHeight"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             
             <el-table-column label="电站信息" min-width="420">
                 <template slot-scope="scope">
-                    <span>电站名称：乐聪即刻行充电站(星瑞众创)</span>
-                    <span>电站ID：23</span>
-                    <span>电站地址：山西省长治市潞州区体育路与捉马西大街交叉口西南180米</span>
-                    <span>运营商：山西即刻行新能源科技有限公司</span>
+                    <span>电站名称：{{scope.row.name}}</span>
+                    <span>电站ID：{{scope.row.stationId}}</span>
+                    <span>电站地址：{{scope.row.address}}</span>
+                    <span>运营商：{{scope.row.serviceProvider}}</span>
                 </template>
             </el-table-column>
                
@@ -23,17 +23,23 @@
                 <template slot-scope="scope">
                     <div>电站启用：
                         <el-switch
-                        v-model="value"
+                        v-model="scope.row.operateState"
+                        :active-value="1"
+                        :inactive-value="0"
                         active-color="#FF8916"
-                        inactive-color="#f5f5f5">
+                        inactive-color="#f5f5f5"
+                        @change="getstation_edit(scope.row.stationId,scope.row.operateState)">
                         </el-switch>
                     </div>
                     <span style="font-size: 12px;color: #7E7E7E;margin: 5px 0px;">关闭后电桩奖无法启动充电</span>                    
                     <div>APP可见：
                         <el-switch
-                        v-model="value"
+                        :active-value="1"
+                        :inactive-value="0"
+                        v-model="scope.row.appIsShow"
                         active-color="#FF8916"
-                        inactive-color="#f5f5f5">
+                        inactive-color="#f5f5f5"
+                        @change="getstation_edit1(scope.row.stationId,scope.row.appIsShow)">
                         </el-switch>
                     </div>
                 </template>
@@ -47,20 +53,20 @@
             </el-table-column>
             <el-table-column fixed="right" label="操作" width="100">
                 <template slot-scope="scope">
-                    <router-link :to="'/charging/station-data/detail/' + scope.row.id" class="link-type">
+                    <router-link :to="'/charging/station-data/detail/' + scope.row.stationId" class="link-type">
                         <el-button
                             type="text"
                             size="small">
                             基本信息
                             </el-button>
                     </router-link>
-                   
-                    <el-button
-          @click.native.prevent="deleteRow(scope.$index, tableData)"
-          type="text"
-          size="small">
-          电价管理
-        </el-button>
+                    <router-link :to="'/charging/price/detail/' + scope.row.stationId" class="link-type">
+                        <el-button
+                            type="text"
+                            size="small">
+                            电价管理
+                            </el-button>
+                    </router-link>
                 </template>
             </el-table-column>
         </el-table>
@@ -70,6 +76,7 @@
 
 <script>
 
+import { station_edit} from "@/api/order/index"
 export default {
     name: 'realorder',
     data() {
@@ -78,28 +85,26 @@ export default {
             value:true,
             tableAotoHeight:0,
             toopstyle: { color: 'red' },
-            tableData: [{
-                date: '2016-05-02',
-                name: '王小虎',
-                province: '上海',
-                id:100,
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                id:200,
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }]
+            
         }
     },
     computed: {
 
     },
+    
+  props: {
+      loadingtype: {
+          type: Boolean,
+          default: false
+      },
+      type: {
+          type: String,
+          default: '2'
+      },
+      tabledata: {
+          default: []
+      }
+  },
     mounted() {
         this.$nextTick(() => {
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
@@ -116,6 +121,20 @@ export default {
             rowBackground.borderRight = "1px solid #EBEEF5";
         }
         return rowBackground;
+        },
+        getstation_edit(e,f) {
+            console.log(e)
+            let that = this
+            station_edit({stationId:e,operateState: f}).then(response => {
+                console.log(response)
+            })
+        },
+        getstation_edit1(e,f) {
+            console.log(e,f)
+            let that = this
+            station_edit({stationId:e,appIsShow: f}).then(response => {
+                console.log(response)
+            })
         },
     }
 }

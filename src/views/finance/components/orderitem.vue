@@ -210,5 +210,3 @@ img{
 }
 }
 </style>
-
-</style>

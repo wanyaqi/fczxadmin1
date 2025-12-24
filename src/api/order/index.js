@@ -83,3 +83,219 @@ export function withdrawlist(data) {
     params: data
   })
 }
+//提现申请
+export function withdrawsq(data) {
+  return request({
+    url: '/withdraw/withdraw',
+    method: 'post',
+    data: data
+  })
+}
+//结算统计
+export function plastatics(data) {
+  return request({
+    url: '/platformSettlement/statics',
+    method: 'get',
+    params: data
+  })
+}
+//结算统计列表
+export function plalist(data) {
+  return request({
+    url: '/platformSettlement/list',
+    method: 'get',
+    params: data
+  })
+}
+//开票统计
+export function invoicestatics(data) {
+  return request({
+    url: '/invoice/statics',
+    method: 'get',
+    params: data
+  })
+}
+//开票列表
+export function invoicelist(data) {
+  return request({
+    url: '/invoice/list',
+    method: 'get',
+    params: data
+  })
+}
+//订单详情
+export function chargeOrderDetail(data) {
+  return request({
+    url: '/order/chargeOrderDetail',
+    method: 'post',
+    data: data
+  })
+}
+//经营总览header
+export function busheader(data) {
+  return request({
+    url: '/business/overview/header',
+    method: 'get',
+    params: data
+  })
+}
+//经营总览top
+export function bustop(data) {
+  return request({
+    url: '/business/overview/top',
+    method: 'get',
+    params: data
+  })
+}
+//周期报表
+export function buslist(data) {
+  return request({
+    url: '/business/overview/list',
+    method: 'get',
+    params: data
+  })
+}
+//时期统计
+export function statistics_periodStatistics(data) {
+  return request({
+    url: '/statistics/periodStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//小时统计
+export function statistics_hourStatistics(data) {
+  return request({
+    url: '/statistics/hourStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//电站统计
+export function statistics_stationStatistics(data) {
+  return request({
+    url: '/statistics/stationStatistics',
+    method: 'get',
+    params: data
+  })
+} 
+//终端统计
+export function statistics_gunStatistics(data) {
+  return request({
+    url: '/statistics/gunStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//峰谷日表
+export function statistics_peakDayStatistics(data) {
+  return request({
+    url: '/statistics/peakDayStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//峰谷月表
+export function statistics_peakMonthStatistics(data) {
+  return request({
+    url: '/statistics/peakMonthStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//站点维度统计
+export function statistics_stationCompareStatistics(data) {
+  return request({
+    url: '/statistics/stationCompareStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//统计时间
+export function statistics_compareStatisticsDate(data) {
+  return request({
+    url: '/statistics/compareStatisticsDate',
+    method: 'get',
+    params: data
+  })
+}
+//终端维度统计
+export function statistics_gunCompareStatistics(data) {
+  return request({
+    url: '/statistics/gunCompareStatistics',
+    method: 'get',
+    params: data
+  })
+}
+//账号管理
+export function account_index(data) {
+  return request({
+    url: '/account/index',
+    method: 'post',
+    data: data
+  })
+}
+//员工管理
+export function account_userlist(data) {
+  return request({
+    url: '/account/user/list',
+    method: 'post',
+    data: data
+  })
+}
+//消息列表
+export function notice_list(data) {
+  return request({
+    url: '/notice/list',
+    method: 'post',
+    data: data
+  })
+}
+//电站列表
+export function station_list(data) {
+  return request({
+    url: '/station/list',
+    method: 'post',
+    data: data
+  })
+}
+//编辑电站信息
+export function station_edit(data) {
+  return request({
+    url: '/station/edit',
+    method: 'post',
+    data: data
+  })
+}
+//终端管理-终端列表
+export function terminal_list(data) {
+  return request({
+    url: '/gun/terminal/list',
+    method: 'get',
+    params: data
+  })
+}
+//电站监控-终端列表
+export function monitor_list(data) {
+  return request({
+    url: '/gun/monitor/list',
+    method: 'get',
+    params: data
+  })
+}
+//首页数据
+export function home_index(data) {
+  return request({
+    url: '/home/index',
+    method: 'post',
+    data: data
+  })
+}
+//充电价格展示
+export function charge_price(data) {
+  return request({
+    url: '/charge/price/list/'+data.stationId,
+    method: 'get',
+    params: data
+  })
+}

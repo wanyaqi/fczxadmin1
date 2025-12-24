@@ -36,7 +36,7 @@
         <div class="avatar-wrapper">
           <!-- <img :src="avatar" class="user-avatar"> -->
           <!-- <span class="user-nickname"> {{ nickName }} </span> -->
-          <span class="user-nickname">山西即刻行新能源科技有限公司 </span>
+          <span class="user-nickname">{{ nickName }} </span>
         </div>
         <el-dropdown-menu slot="dropdown">
           <router-link to="/user/profile">
@@ -51,7 +51,7 @@
           </router-link>
           <div class="frbox">
             <span>官方账号</span>
-            <span>183****5061</span>
+            <span>{{phonenumber}}</span>
             <span class="t1">主账号</span>
           </div>
           <div class="companyinfo">
@@ -106,7 +106,8 @@ export default {
       'avatar',
       'device',
       'nickName',
-      'id'
+      'id',
+      'phonenumber'
     ]),
     setting: {
       get() {

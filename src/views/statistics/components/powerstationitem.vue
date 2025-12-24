@@ -1,14 +1,14 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
-        <el-table :data="tableData" border :max-height="tableAotoHeight"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+        <el-table  v-loading="loadingtype"  :data="tabledata" border :max-height="tableAotoHeight"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <el-table-column
-                type="index"
+                type="index" label="排名" 
                 width="50">
             </el-table-column>
             <el-table-column label="电站信息" min-width="320">
                 <template slot-scope="scope">
-                    <span>电站名称：乐聪即刻行充电站(星瑞众创)</span>
-                    <span>电站ID：23</span>
+                    <span>电站名称：{{scope.row.stationName}}</span>
+                    <span>电站ID：{{scope.row.stationId}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
@@ -16,43 +16,43 @@
             </el-table-column>
             <el-table-column label="充电量(度）" min-width="140">
                 <template slot-scope="scope">
-                    <span>总电量：45641</span>
-                    <span>峰时：123</span>
-                    <span>尖时：523</span>
-                    <span>谷时：498</span>
-                    <span>平时：21856</span>
+                    <span>总电量：{{scope.row.totalDegreeNumber}}</span>
+                    <span>峰时：{{scope.row.fengDegreeNumber}}</span>
+                    <span>尖时：{{scope.row.jianDegreeNumber}}</span>
+                    <span>谷时：{{scope.row.guDegreeNumber}}</span>
+                    <span>平时：{{scope.row.pingDegreeNumber}}</span>
                 </template>
             </el-table-column>
             <el-table-column label="充电时长(分)" min-width="200">
                 <template slot-scope="scope">
-                    <span>总电量：45641</span>
-                    <span>直流：123</span>
-                    <span>交流：523</span>
+                    <span>总时长：{{scope.row.duration}}</span>
+                    <span>直流：{{scope.row.zhiLiuDuration}}</span>
+                    <span>交流：{{scope.row.jiaoLiuDuration}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                 </template>
             </el-table-column>
             <el-table-column label="充电次数" min-width="180">
                 <template slot-scope="scope">
-                    <span>总笔数：45641</span>
-                    <span>直流：123</span>
-                    <span>交流：523</span>
+                    <span>总笔数：{{scope.row.totalNumber}}</span>
+                    <span>直流：{{scope.row.zhiLiuNumber}}</span>
+                    <span>交流：{{scope.row.jiaoLiuNumber}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                 </template>
             </el-table-column>
             <el-table-column label="充电总金额（元）" min-width="200">
                 <template slot-scope="scope">
-                    <span>总电费：200.57</span>
-                    <span>基础电费：123</span>
-                    <span>服务费：523</span>
+                    <span>总电费：{{scope.row.totalPrice}}</span>
+                    <span>基础电费：{{scope.row.electricPrice}}</span>
+                    <span>服务费：{{scope.row.servicePrice}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                 </template>
             </el-table-column>
             <el-table-column label="日均电量（度）" min-width="200">
                 <template slot-scope="scope">
-                    <span>电站日均：52.57</span>
+                    <span>电站日均：{{scope.row.dayAverageNumber}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
@@ -61,23 +61,26 @@
             </el-table-column>
             <el-table-column label="单枪日均电量（度）" min-width="200">
                 <template slot-scope="scope">
-                    <span>单枪日均：52.57</span>
-                    <span>直流：56.57</span>
-                    <span>交流：52.57</span>
+                    <span>单枪日均：{{scope.row.singleSpearDayAverageNumber}}</span>
+                    <span>直流：{{scope.row.jiaoLiuSingleSpearDayAverage}}</span>
+                    <span>交流：{{scope.row.zhiLiuSingleSpearDayAverage}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                 </template>
             </el-table-column>
-            <el-table-column fixed="right" label="操作" width="100">
-                <template slot-scope="scope">
-                    <el-button
+            <el-table-column
+      fixed="right"
+      label="操作"
+      width="100">
+      <template slot-scope="scope">
+        <el-button
           @click.native.prevent="deleteRow(scope.$index, tableData)"
           type="text"
           size="small">
           查看订单
-        </el-button>
-                </template>
-            </el-table-column>
+        </el-button>       
+      </template>
+    </el-table-column>
         </el-table>
         
     </div>
@@ -92,21 +95,20 @@ export default {
             openshow:false,
             tableAotoHeight:0,
             toopstyle: { color: 'red' },
-            tableData: [{
-                date: '2016-05-02',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }]
+        }
+    },
+    
+    props: {
+        loadingtype: {
+            type: Boolean,
+            default: false
+        },
+        type: {
+            type: String,
+            default: '2'
+        },
+        tabledata: {
+            default: []
         }
     },
     computed: {

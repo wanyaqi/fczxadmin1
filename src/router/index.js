@@ -149,6 +149,63 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/order/order-data',
+    component: Layout,
+    hidden: true,
+    permissions: ['order:history:list'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/order/orderData/index'),
+        name: 'Data',
+        meta: { title: '订单详情', activeMenu: '/order/history' }
+      }
+    ]
+  },
+  {
+    path: '/charging/price',
+    component: Layout,
+    hidden: true,
+    permissions: ['charging:monitoring:list'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/charging/management/price'),
+        name: 'Data',
+        meta: { title: '电站价格', activeMenu: '/charging/management' }
+      }
+    ]
+  },
+  {
+    path: '/charging/editprice',
+    component: Layout,
+    hidden: true,
+    permissions: ['charging:monitoring:list'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/charging/management/editprice'),
+        name: 'Data',
+        meta: { title: '价格编辑', activeMenu: '/charging/management' }
+      }
+    ]
+  },
+  
+  {
+    path: '/admin/strategy-data',
+    component: Layout,
+    hidden: true,
+    permissions: ['admin:strategy:list'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/admin/strategy/data'),
+        name: 'Data',
+        meta: { title: '平台攻略', activeMenu: '/admin/strategy' }
+      }
+    ]
+  },
+  {
     path: '/monitor/job-log',
     component: Layout,
     hidden: true,

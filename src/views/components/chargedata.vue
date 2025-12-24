@@ -1,20 +1,21 @@
 <template>
     <div class="content">
         <div class="topbox">
+            <!-- {{ homeData }} -->
             <span class="title">经营数据</span>
-            <span class="lable">7日电站排行 </span>
-            <span class="sort">3名</span>
-            <span class="time">2025-11-10 14:49:26</span>
-            <img class="resh" src="../../assets/images/refresh.png" alt="">
+            <!-- <span class="lable">7日电站排行 </span>
+            <span class="sort">3名</span> -->
+            <span class="time">{{homeData.currentTime}}</span>
+            <img class="resh" src="../../assets/images/refresh.png" alt="" @click="reshTime()">
             <div class="timeselect">
                 <span v-for="(item, index) in timelist" :key="index" :class="{ active: activeindex == index }"
-                    @click="activeindex = index">{{ item }}</span>
+                    @click="reshTime(index + 1)">{{ item }}</span>
 
             </div>
         </div>
         <div class="chargeName">
             <span class="t1">充电电量</span>
-            <span class="t2">1157.17度</span>
+            <span class="t2">{{homeData.degree}}度</span>
         </div>
         <div style="padding-left: 20px;">
             <el-row :gutter="20">
@@ -22,8 +23,8 @@
                     <div class="listbox">
                         <span class="title">用户支付金额</span>
                         <div class="pricebox" @mouseenter="show1 = true" @mouseleave="show1 = false">
-                            <span class="t1">100.00</span>
-                            <img  src="../../assets/images/gjicon.png" alt="">
+                            <span class="t1">{{homeData.payPrice}}</span>
+                            <img src="../../assets/images/gjicon.png" alt="">
                             <span class="t2">构成</span>
                             <div class="echbox" v-show="show1">
                                 <span class="title">成交订单数构成</span>
@@ -42,7 +43,7 @@
                     <div class="listbox">
                         <span class="title">成交订单数</span>
                         <div class="pricebox" @mouseenter="show2 = true" @mouseleave="show2 = false">
-                            <span class="t1">630</span>
+                            <span class="t1">{{homeData.chargeOrderCount}}</span>
                             <img src="../../assets/images/gjicon.png" alt="">
                             <span class="t2">构成</span>
                             <div class="echbox" v-show="show2">
@@ -58,26 +59,74 @@
                         </div>
                     </div>
                 </el-col>
-                <el-col :span="6" v-for="(item, index) in prilist" :key="index">
+                <el-col :span="6">
                     <div class="listbox">
-                        <span class="title">{{ item.name }}</span>
+                        <span class="title">平均客单价</span>
                         <div class="pricebox">
-                            <span class="t1">{{ item.price }}</span>
-                            <img src="../../assets/images/gjicon.png" alt="">
-                            <span class="t2">构成</span>
+                            <span class="t1">{{ homeData.averagePrice }}</span>
                         </div>
-                        <div class="trendbox" v-if="item.trendnum">
+                        <div class="trendbox">
                             <span class="t1">较昨日</span>
-                            <!-- <span class="t2">持平</span> -->
-                            <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
-                            <span class="t4" v-else>+ {{ item.trendnum }}%</span>
+                            <span class="t2">持平</span>
+                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
+                            <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
                         </div>
-                        <div class="lablebox" v-if="item.base">{{ item.base }}</div>
+                        <div class="lablebox">同行基准值2.3</div>
                     </div>
                 </el-col>
-                <!-- <el-col :span="6"><div class="grid-content bg-purple">2</div></el-col>
-            <el-col :span="6"><div class="grid-content bg-purple">3</div></el-col>
-            <el-col :span="6"><div class="grid-content bg-purple">4</div></el-col> -->
+                
+                
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">分润比例</span>
+                        <div class="pricebox">
+                            <span class="t1">{{ homeData.profitSharingRate *100 }}%</span>
+                        </div>
+                        <div class="trendbox">
+                            <span class="t1">分润方式</span>
+                            <span class="t2" style="color: #F56D1C;margin-left: 10px;">服务费分润</span>
+                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
+                            <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
+                        </div>
+                    </div>
+                </el-col>
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">订单电费</span>
+                        <div class="pricebox">
+                            <span class="t1">{{ homeData.electricityPrice }}</span>
+                        </div>
+                        <div class="trendbox">
+                            <span class="t1">较昨日</span>
+                            <span class="t2">持平</span>
+                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
+                            <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
+                        </div>
+                    </div>
+                </el-col>
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">订单服务费</span>
+                        <div class="pricebox">
+                            <span class="t1">{{ homeData.servicePrice }}</span>
+                        </div>
+                        <div class="trendbox">
+                            <span class="t1">较昨日</span>
+                            <span class="t2">持平</span>
+                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
+                            <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
+                        </div>
+                    </div>
+                </el-col>
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">分润金额</span>
+                        <div class="pricebox">
+                            <span class="t1">{{ homeData.sharingPrice }}</span>
+                        </div>
+                        
+                    </div>
+                </el-col>
             </el-row>
         </div>
     </div>
@@ -90,173 +139,159 @@ export default {
     name: 'ScrollPane',
     data() {
         return {
-            mychart3:{},
-            mychart4:{},
-            show1:false,
-            show2:false,
+            mychart3: {},
+            mychart4: {},
+            homeindex:{},
+            show1: false,
+            show2: false,
             myChartStyle: { float: "left", width: "275px", height: "275px" }, //图表样式
             activeindex: 0,
             timelist: ['实时', '昨日', '近7天', '近30天', '近一年'],
-            prilist: [{
-                name: '平均客单价',
-                price: '17.28',
-                trend: '持平',
-                trendnum: 20,
-                base: '同行基准值 2.3'
-            }, {
-                name: '分润比例',
-                price: '20%',
-                trend: '持平',
-                type: 1,
-                trendnum: '服务费分润',
-                base: '同行基准值 2.3'
-            }, {
-                name: '订单电费',
-                price: '100.00',
-                trend: '持平',
-                trendnum: -62.50
-            }, {
-                name: '订单服务费',
-                price: '89',
-                trend: '持平',
-                trendnum: -62.50
-            }, {
-                name: '分润金额',
-                price: '72.55'
-            }
-            ],
         }
     },
     computed: {
 
     },
+    props:{
+        homeData:{
+            default:{}
+        }
+    },
     mounted() {
         this.initEcharts()
         this.initEcharts1()
     },
-    methods: {        
-        initEcharts() {
-        // 饼图
-        const  option = {
-  tooltip: {
-    trigger: 'item'
-  },
- 
-  legend: {
-    orient: 'horizontal',
-    left: 'center',
-    itemHeight:2,
-    itemWidth:16
-  },
-  
-  series: [
-    {
-      name: '订单数量',
-      type: 'pie',
-      radius: '38%',      
-    //   color: ['#7E8E7E', '#D4D9D7'],
-      tooltip: {
-        // formatter: '{a} <br/>{b}: {c} 占比({d}%)'
-        formatter: '{b}: ￥{c} <br/>({d}%)'
-      },      
-      color: ['#E4893A', '#F3BB66', '#323232', '#A9ADB2'],
-      label: {
-        alignTo: 'edge',
-        formatter: '{d}%\n{b}\n￥{c}',
-        minMargin: 5,
-        edgeDistance: 10,
-        lineHeight: 15,
-        rich: {
-          time: {
-            fontSize: 10,
-            color: '#999'
-          }
-        }
-    },
-      data: [
-        { value: 1048, name: '米豆' },
-        { value: 735, name: '微信' },
-        { value: 735, name: '支付宝' },
-        { value: 735, name: '余额' },
-      ],
-      emphasis: {
-        itemStyle: {
-          shadowBlur: 10,
-          shadowOffsetX: 0,
-          shadowColor: 'rgba(0, 0, 0, 0.5)'
-        }
-      }
-    }
-  ]
-};
-        console.log(this.seriesData);
-        this.mychart3 = echarts.init(document.getElementById("mychart3"));
-        this.mychart3.setOption(option);
-        //随着屏幕大小调节图表
-        // window.addEventListener("resize", () => {
-            this.mychart3.resize();
-        // });
+    methods: {
+        reshTime(e){
+            if(e){
+                this.activeindex = e - 1
+            }
+            this.$emit('getdateFun', e)
         },
-        
+        initEcharts() {
+            // 饼图
+                let that  = this
+            const option = {
+                tooltip: {
+                    trigger: 'item'
+                },
+
+                legend: {
+                    orient: 'horizontal',
+                    left: 'center',
+                    itemHeight: 2,
+                    itemWidth: 16
+                },
+
+                series: [
+                    {
+                        name: '订单数量',
+                        type: 'pie',
+                        radius: '38%',
+                        //   color: ['#7E8E7E', '#D4D9D7'],
+                        tooltip: {
+                            // formatter: '{a} <br/>{b}: {c} 占比({d}%)'
+                            formatter: '{b}: ￥{c} <br/>({d}%)'
+                        },
+                        color: ['#E4893A', '#F3BB66', '#323232', '#A9ADB2'],
+                        label: {
+                            alignTo: 'edge',
+                            formatter: '{d}%\n{b}\n￥{c}',
+                            minMargin: 5,
+                            edgeDistance: 10,
+                            lineHeight: 15,
+                            rich: {
+                                time: {
+                                    fontSize: 10,
+                                    color: '#999'
+                                }
+                            }
+                        },
+                        data: [
+                            { value: that.homeData.integerPayPrice, name: '米豆' },
+                            { value: that.homeData.wechatPayPrice, name: '微信' },
+                            { value: that.homeData.alipayPayPrice, name: '支付宝' },
+                            { value: that.homeData.balancePayPrice, name: '余额' },
+                        ],
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 10,
+                                shadowOffsetX: 0,
+                                shadowColor: 'rgba(0, 0, 0, 0.5)'
+                            }
+                        }
+                    }
+                ]
+            };
+            console.log(this.seriesData);
+            this.mychart3 = echarts.init(document.getElementById("mychart3"));
+            this.mychart3.setOption(option);
+            //随着屏幕大小调节图表
+            // window.addEventListener("resize", () => {
+            this.mychart3.resize();
+            // });
+        },
+
         initEcharts1() {
-        // 饼图
-        const  option = {
-  tooltip: {
-    trigger: 'item'
-  },
-  legend: {
-    orient: 'horizontal',
-    left: 'center',
-    itemHeight:2,
-    itemWidth:16
-  },
-  
-  series: [
-    {
-      name: '订单数量',
-      type: 'pie',
-      radius: '38%',      
-    //   color: ['#7E8E7E', '#D4D9D7'],
-      tooltip: {
-        // formatter: '{a} <br/>{b}: {c} 占比({d}%)'
-        formatter: '{b}: ￥{c} <br/>({d}%)'
-      },      
-      color: ['#F5BB4F', '#98A682', '#334553'],
-      label: {
-        alignTo: 'edge',
-        formatter: '{d}%\n{b}\n￥{c}',
-        minMargin: 5,
-        edgeDistance: 10,
-        lineHeight: 15,
-        rich: {
-          time: {
-            fontSize: 10,
-            color: '#999'
-          }
-        }
-    },
-      data: [
-        { value: 1048, name: 'APP' },
-        { value: 735, name: '小程序' },
-        { value: 735, name: '三方平台' },
-      ],
-      emphasis: {
-        itemStyle: {
-          shadowBlur: 10,
-          shadowOffsetX: 0,
-          shadowColor: 'rgba(0, 0, 0, 0.5)'
-        }
-      }
-    }
-  ]
-};
-        console.log(this.seriesData);
-        this.mychart4 = echarts.init(document.getElementById("mychart4"));
-        this.mychart4.setOption(option);
-        //随着屏幕大小调节图表
-        // window.addEventListener("resize", () => {
+            let that  = this
+            // 饼图
+            const option = {
+                tooltip: {
+                    trigger: 'item'
+                },
+                legend: {
+                    orient: 'horizontal',
+                    left: 'center',
+                    itemHeight: 2,
+                    itemWidth: 16
+                },
+
+                series: [
+                    {
+                        name: '订单数量',
+                        type: 'pie',
+                        radius: '38%',
+                        //   color: ['#7E8E7E', '#D4D9D7'],
+                        tooltip: {
+                            // formatter: '{a} <br/>{b}: {c} 占比({d}%)'
+                            formatter: '{b}: ￥{c} <br/>({d}%)'
+                        },
+                        color: ['#F5BB4F', '#98A682', '#334553'],
+                        label: {
+                            alignTo: 'edge',
+                            formatter: '{d}%\n{b}\n￥{c}',
+                            minMargin: 5,
+                            edgeDistance: 10,
+                            lineHeight: 15,
+                            rich: {
+                                time: {
+                                    fontSize: 10,
+                                    color: '#999'
+                                }
+                            }
+                        },
+                        data: [
+                            { value: that.homeData.appChargeOrderCount || 0, name: 'APP' },
+                            { value: that.homeData.minChargeOrderCount|| 0, name: '小程序' },
+                            { value: that.homeData.thirdChargeOrderCount|| 0, name: '三方平台' },
+                        ],
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 10,
+                                shadowOffsetX: 0,
+                                shadowColor: 'rgba(0, 0, 0, 0.5)'
+                            }
+                        }
+                    }
+                ]
+            };
+            console.log(this.seriesData);
+            this.mychart4 = echarts.init(document.getElementById("mychart4"));
+            this.mychart4.setOption(option);
+            //随着屏幕大小调节图表
+            // window.addEventListener("resize", () => {
             this.mychart4.resize();
-        // });
+            // });
         }
     }
 }
@@ -282,6 +317,8 @@ export default {
         font-weight: 500;
         font-size: 18px;
         color: #000000;
+        margin: 0px;
+        text-align: left;
     }
 
     .lable {

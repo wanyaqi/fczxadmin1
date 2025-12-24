@@ -53,10 +53,19 @@
                 <span class="t2">共50条消息</span>
             </div>
             <div>
-                <terminaitem></terminaitem>
+                <terminaitem :loadingtype="loading" :tabledata="tabledata"></terminaitem>
                 <div style="width: 100%; height: 10px"></div>
                 <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
                     </el-pagination>
                 </div>
             </div>
@@ -66,7 +75,7 @@
 </template>
 
 <script>
-import { stationList } from "@/api/order/index"
+import { stationList,terminal_list } from "@/api/order/index"
 import terminaitem from '../components/terminaitem'
 export default {
     name: 'period',
@@ -80,19 +89,22 @@ export default {
             stationlist: [],
             //服务费/充电时长/充电次数/平台补贴/平台扣费
             selday: [{ value: 1, label: '电量' }, { value: 2, label: '电费' }, { value: 3, label: '服务费' },{ value: 4, label: '充电时长' },{ value: 5, label: '充电次数' },{ value: 6, label: '平台补贴' },{ value: 7, label: '平台扣费' }],
-            queryParams: {
-                stationId: null
-            },
+            
             seldayId: 'daterange',
             inputaccount: '',
             radio: 1,
+            loading:false,
             dialogTableVisible: false,
             dateRange: '',
             dateRange1: '',
+            total:0,
+            tabledata:[],
             input: '',
             queryParams: {
-                status: '1',
-                type:1
+                stationId:null,
+                gunId:null,
+                pageNum:1,
+                pageSize:20
             }
         }
     },
@@ -101,6 +113,7 @@ export default {
     },
     mounted() {
         this.getstationList()
+        this.getterminal_list()
     },
     methods: {
         timetype() {
@@ -115,6 +128,35 @@ export default {
                 that.stationlist = response.data
             })
         },
+        //获取电站列表
+        getterminal_list() {
+            let that = this
+            this.loading = true
+            terminal_list(this.queryParams).then(response => {
+                that.tabledata=[]
+            console.log(response)
+            let arrdata = response.rows.map(item => {
+                return {
+                    ...item,
+                    nameinput:false,
+                    kwinput:false
+                }
+            })
+            that.loading = false
+            that.serloading = false
+            that.total = response.total
+            that.tabledata = arrdata
+            })
+        },
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getterminal_list()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getterminal_list()
+        },
+        
     }
 }
 </script>

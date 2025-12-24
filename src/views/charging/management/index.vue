@@ -14,7 +14,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>电站名称</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable @change="getgunList()">
                             <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
                                 :value="item.stationId" />
                         </el-select>
@@ -23,8 +23,8 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>终端编号</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
+                        <el-select v-model="queryParams.gunId" placeholder="请选择" clearable>
+                            <el-option v-for="(item, index) in gunlist" :key="index" :label="item.name"
                                 :value="item.stationId" />
                         </el-select>
                     </div>
@@ -42,13 +42,24 @@
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">电站列表</span>
-                <span class="t2">共50条信息</span>
+                <span class="t2">共{{total || tabledata.length}}条信息</span>
             </div>
             <div>
-                <managementitem></managementitem>
+                <managementitem :loadingtype="loading" :tabledata="tabledata"></managementitem>
                 <div style="width: 100%; height: 10px"></div>
                 <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
                     </el-pagination>
                 </div>
             </div>
@@ -58,7 +69,7 @@
 </template>
 
 <script>
-import { stationList } from "@/api/order/index"
+import { stationList ,gunList} from "@/api/order/index"
 import managementitem from '../components/managementitem'
 export default {
     name: 'period',
@@ -70,10 +81,8 @@ export default {
         return {
             show3: false,
             stationlist: [],
-            selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
-            queryParams: {
-                stationId: null
-            },
+            tabledata:[],
+            gunlist:[],
             seldayId: 'daterange',
             inputaccount: '',
             radio: 1,
@@ -81,9 +90,14 @@ export default {
             dateRange: '',
             dateRange1: '',
             input: '',
+            loading:false,
             queryParams: {
-                status: '1'
-            }
+                stationId:null,
+                gunId:null,
+                pageNum:1,
+                pageSize:20
+            },
+            total:0,
         }
     },
     computed: {
@@ -91,6 +105,8 @@ export default {
     },
     mounted() {
         this.getstationList()
+        this.getgunList()
+        this.getstationList1()
     },
     methods: {
         timetype() {
@@ -104,6 +120,37 @@ export default {
                 console.log(response)
                 that.stationlist = response.data
             })
+        },
+        
+        //获取电站列表
+        getstationList1() {
+            let that = this
+            stationList(this.queryParams).then(response => {
+                console.log(response)
+                that.tabledata=[]
+                console.log(response)
+                that.loading = false
+                that.serloading = false
+                that.total = response.total
+                that.tabledata = response.data
+            })
+        },
+        //获取电枪列表
+        getgunList(){
+            let that = this
+            gunList({stationId:this.queryParams.stationId}).then(response => {
+                console.log(response)
+                that.gunlist = response.data
+            })
+        },
+        
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getstationList1()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getstationList1()
         },
     }
 }
