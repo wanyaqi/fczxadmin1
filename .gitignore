@@ -24,3 +24,6 @@ yarn.lock
 
 *.md
 .windsurfrules
+.cursor/rules/design.mdc
+.gitignore
+.superdesign/design_iterations/default_ui_darkmode.css
