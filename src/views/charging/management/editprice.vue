@@ -14,19 +14,15 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>电价名称</span>
-                        <el-input v-model="input" class='el-input' placeholder="请输入电价名称">
+                        <el-input v-model="queryParams.pricename" class='el-input' placeholder="请输入电价名称">
                         </el-input>
                     </div>
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>生效时间</span>
-                        <el-date-picker
-                            v-model="value1"
-                            prefix-icon="1"
-                            type="datetime"
-                            placeholder="开始时间">
-                            </el-date-picker>
+                        <el-date-picker v-model="queryParams.date" prefix-icon="1" type="datetime" placeholder="开始时间">
+                        </el-date-picker>
                     </div>
                 </el-col>
             </el-row>
@@ -35,27 +31,27 @@
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">价格类别</span>
-                <span class="t2">价格时段最多可设置48个时段，价格费用最多只支持4组 拷贝</span>
+                <span class="t2">价格时段最多可设置48个时段，价格费用最多只支持4组</span>
             </div>
             <div>
-                <el-row :gutter="10" v-for="(item,index) in PriceList" :key="index">
+                <el-row :gutter="10" v-for="(item, index) in pricelist" :key="index">
                     <el-col :span="8">
                         <div class="searchboxlist">
-                        <span>类别名称</span>
-                            <el-input v-model="item.name" disabled class='el-input' placeholder="请输入"></el-input>
+                            <span>类别名称</span>
+                            <el-input v-model="item.typeName" disabled class='el-input' placeholder="请输入"></el-input>
                         </div>
                     </el-col>
                     <el-col :span="8">
                         <div class="searchboxlist searchboxlist5">
-                        <span>电费</span>
-                            <el-input v-model="item.price" class='el-input' placeholder="请输入"></el-input>
+                            <span>电费</span>
+                            <el-input v-model="item.costElectricity" class='el-input' placeholder="请输入"></el-input>
                             <strong>元/度</strong>
                         </div>
                     </el-col>
                     <el-col :span="8">
                         <div class="searchboxlist searchboxlist6">
-                        <span>服务费</span>
-                            <el-input v-model="item.serve" class='el-input' placeholder="请输入"></el-input>
+                            <span>服务费</span>
+                            <el-input v-model="item.costService" class='el-input' placeholder="请输入"></el-input>
                             <strong>元/度</strong>
                         </div>
                     </el-col>
@@ -63,50 +59,42 @@
             </div>
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
-        
+
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">价格设置</span>
             </div>
             <div>
-                <div class="pricesetbox" v-for="(item,index) in timedata" :key="index">
+                <div class="pricesetbox" v-for="(item, index) in timedata" :key="index">
                     <div class="inputwid">
                         <div class="searchboxlistin">
-                            <el-time-select
-                                v-model="item.statime"
-                                :picker-options="{
+                            <el-time-select v-model="item.startTime" :picker-options="{
                                 start: '00:00',
                                 step: '00:30',
-                                end: '23:59'
-                                }"
-                                placeholder="开始时间">
+                                end: '24:00'
+                            }" placeholder="开始时间">
                             </el-time-select>
                         </div>
                     </div>
                     <span class="textst">至</span>
-                    <div class="inputwid"> 
-                        <div class="searchboxlistin">                            
-                            <el-time-select
-                                v-model="item.endtime"
-                                :picker-options="{
-                                start: item.statime?item.statime:'00:00',
+                    <div class="inputwid">
+                        <div class="searchboxlistin">
+                            <el-time-select v-model="item.endTime" :picker-options="{
+                                start: item.startTime ? item.startTime : '00:00',
                                 step: '00:30',
-                                end: '23:59'
-                                }"
-                                placeholder="结束时间">
+                                end: '24:00'
+                            }" placeholder="结束时间">
                             </el-time-select>
                         </div>
                     </div>
                     <span style="width: 20px;display: block;"></span>
                     <div class="inputwid">
                         <div class="searchboxlistin">
-                            <el-select v-model="item.setprice" placeholder="请选择">
-                                <el-option
-                                v-for="item in PriceList"
-                                :key="item.id"
-                                :label="item.name"
-                                :value="item.id">
-                                <span style="float: left">{{ item.name }}：电费【{{ item.price }}】服务费【{{ item.serve }}】</span>
+                            <el-select v-model="item.type" placeholder="请选择" @change="gerprice(item.type,index)">
+                                <el-option v-for="item in pricelist" :key="item.chargePriceId" :label="item.typeName"
+                                    :value="item.type">
+                                    <span style="float: left">{{ item.typeName }}：电费【{{ item.costElectricity }}】服务费【{{
+                                        item.costService }}】</span>
                                 </el-option>
                             </el-select>
                         </div>
@@ -124,18 +112,19 @@
                 </div>
             </div>
         </div>
-        
+
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div>
             <div class="cheackbox">
                 <span class="t1">同步其他电站</span>
-                <div>
+                <div style="flex: 1;">
                     <el-checkbox-group v-model="checkList">
-                        <el-checkbox v-for="city in checkboxGroup1" :label="city.id" :key="city.id">{{city.name}}</el-checkbox>
+                        <el-checkbox v-for="city in checkboxGroup1" :label="city.stationId" :key="city.stationId">{{ city.name
+                            }}</el-checkbox>
                     </el-checkbox-group>
                 </div>
                 <div class="btnbox">
-                    <el-button type="primary" size="small">保存</el-button>
+                    <el-button type="primary" size="small" @click="editprice">保存</el-button>
                     <el-button size="small">取消</el-button>
                 </div>
             </div>
@@ -144,7 +133,7 @@
 </template>
 
 <script>
-import { stationList } from "@/api/order/index"
+import { stationList, charge_list, charge_price,charge_standardedit,charge_priceedit } from "@/api/order/index"
 import managementitem from '../components/managementitem'
 import Price from "./price.vue";
 export default {
@@ -155,25 +144,17 @@ export default {
     },
     data() {
         return {
-            input:null,
-            checkList:[],
-            checkboxGroup1: [{name:'乐聪即刻行充电站(星瑞众创)',id:1},{name:'乐聪即刻行充电站(掌合天下)',id:2},{name:'乐聪即刻行充电站(沁县一号)',id:3},],
+            input: null,
+            checkList: [],
+            checkboxGroup1: [],
             value1: '',
-            PriceList: [
-                {name:'尖',price:'0.2000',serve:'0.4500',id:1},
-                {name:'峰',price:'0.4000',serve:'0.4500',id:2},
-                {name:'平',price:'0.6000',serve:'0.4500',id:3},
-                {name:'谷',price:'0.8000',serve:'0.4500',id:4}
+            pricelist: [],
+            timedata: [
             ],
-            timedata:[
-                {statime:null,endtime:null,setprice:null},
-                {statime:null,endtime:null,setprice:null},
-                {statime:null,endtime:null,setprice:null},
-                {statime:null,endtime:null,setprice:null},
-                {statime:null,endtime:null,setprice:null},
-            ],
+            stationId: null,
             queryParams: {
-                stationId: null,
+                pricename:null,
+                date: null,
             }
         }
     },
@@ -181,14 +162,146 @@ export default {
 
     },
     mounted() {
+        this.stationId = this.$route.params.id
+        this.getcharge_price()
+        this.getstationList()
     },
     methods: {
-        addtimefun(){
-            this.timedata.push({statime:null,endtime:null,setprice:null})
+        getcharge_price() {
+            let that = this
+            charge_price({ stationId: this.stationId, pageNum: 1, pageSize: 30 }).then(response => {
+                console.log(response)
+                that.pricelist = response.data
+                this.getcharge_list()
+            })
         },
-        delarr(index){
-            this.timedata.splice(index,1)
-        },  
+        addtimefun() {
+            let startTime = null
+            if (this.timedata.length) {
+                startTime = this.timedata[this.timedata.length - 1].endTime
+            }
+
+            this.timedata.push({ startTime: startTime ? startTime : null, endTime: null, type: null })
+        },
+        delarr(index) {
+            this.timedata.splice(index, 1)
+        },
+        getcharge_list() {
+            let that = this
+            charge_list({ stationId: this.stationId, pageNum: 1, pageSize: 30 }).then(response => {
+                console.log(response)
+                that.timedata = response.rows
+            })
+        },
+        getstationList() {
+            let that = this
+            stationList().then(response => {
+                console.log(response)
+                this.checkboxGroup1 = response.data
+            })
+        },
+        gerprice(e,f){
+            let priceArr = this.pricelist.filter(f => f.type == e)
+            console.log(priceArr,f)
+            console.log({...priceArr[0],...this.timedata[f]})
+            this.timedata[f] = {...priceArr[0],...this.timedata[f]}
+            console.log(this.timedata)
+        },
+        editprice() {
+            let inputtrue = this.timedata.every(f => {
+                return (
+                    f.startTime && f.endTime && f.type
+                )
+            })
+            if (!inputtrue) {
+                this.$message({
+                    message: '请完善时间段',
+                    type: 'warning'
+                });
+                return
+            }
+            console.log(inputtrue)
+            let inputtrue1 = this.timedata.every(e => {
+                return this.time_to_sec(e.endTime) - this.time_to_sec(e.startTime) > 0
+            })
+            console.log(inputtrue1)
+            if (!inputtrue1) {
+                this.$message({
+                    message: '开始时间不得大于结束时间',
+                    type: 'warning'
+                });
+                return
+            }
+            
+            let dateAr = this.timedata
+            function Fn() {
+                for (let k in dateAr) {
+                    if (!judege(k)) {
+                        return false
+                    }
+                }
+                return true
+            }
+            function judege(idx) {
+                for (let k in dateAr) {
+                    if (idx !== k) {
+                        if (dateAr[k].s <= dateAr[idx].s && dateAr[k].e > dateAr[idx].s) {
+                            return false
+                        }
+                        if (dateAr[k].s < dateAr[idx].e && dateAr[k].e >= dateAr[idx].e) {
+                            return false
+                        }
+                    }
+                }
+                return true
+            }
+            if(!Fn()){
+                this.$message({
+                    message: '时间段有重叠',
+                    type: 'warning'
+                });
+                return
+            }//true的话表示没有重叠，false表示有重叠
+            this.editpricefun()
+        },
+        editpricefun() {
+            // timedata
+            let that = this
+            let pricelist = this.pricelist.map(f => {
+                return {
+                    ...f,
+                    chargePrice:f.chargePrice?f.chargePrice:f.costElectricity+f.costService,
+                }
+            })
+            // pricelist
+            charge_priceedit(this.pricelist ).then(response => {
+            })
+            let timedata = this.timedata.map(f => {
+                return {
+                    ...f,
+                    chargePrice:f.chargePrice?f.chargePrice:f.costElectricity+f.costService,
+                    periodTime:f.startTime+'-' + f.endTime,
+                    addtime:new Date().getTime()
+                }
+            })
+            charge_standardedit(timedata ).then(response => {
+              
+                that.$message({
+                    message: '保存成功',
+                    type: 'success'
+              })
+            })
+        },
+        time_to_sec(time) {
+            if (time !== null) {
+                var s = "";
+                var hour = time.split(":")[0];
+                var min = time.split(":")[1];
+                var sec = '00';
+                s = Number(hour * 3600) + Number(min * 60) + Number(sec);
+                return s;
+            }
+        },
     }
 }
 </script>
@@ -197,23 +310,27 @@ export default {
 .content {
     width: 100%;
 }
-.cheackbox{
+
+.cheackbox {
     display: flex;
     align-items: center;
     padding: 0px 20px;
     padding-top: 10px;
     box-sizing: border-box;
-    .t1{
+
+    .t1 {
         font-weight: 500;
-font-size: 14px;
-margin-right: 30px;
-color: #F56D1C;
+        font-size: 14px;
+        margin-right: 30px;
+        color: #F56D1C;
     }
-    .btnbox{
+
+    .btnbox {
         margin-left: auto;
     }
 }
-.addbtn{
+
+.addbtn {
     width: calc(33.3% - 40px);
     height: 36px;
     border-radius: 4px;
@@ -224,38 +341,45 @@ color: #F56D1C;
     cursor: pointer;
     margin-left: auto;
     margin-right: 60px;
-    span{
+
+    span {
         font-weight: 500;
-font-size: 14px;
-color: #F56D1C;
+        font-size: 14px;
+        color: #F56D1C;
     }
 }
-.pricesetbox{
+
+.pricesetbox {
     width: 100%;
-    display: flex;    
+    display: flex;
     margin-bottom: 16px;
     align-items: center;
-    .inputwid{
+
+    .inputwid {
         width: calc(33.3% - 40px);
         // width: 33%;
     }
-    .textst{
+
+    .textst {
         width: 40px;
         font-weight: 500;
         font-size: 14px;
         color: #8D8F92;
         text-align: center;
     }
-    .delbox{
+
+    .delbox {
         width: 60px;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        img{
+
+        img {
             width: 14px;
         }
-        span{
+
+        span {
             font-weight: 500;
             font-size: 14px;
             color: #333333;
@@ -263,6 +387,7 @@ color: #F56D1C;
         }
     }
 }
+
 .topflextitle {
     height: 50px;
     background: #FFFFFF;
@@ -319,6 +444,7 @@ color: #F56D1C;
     height: 34px;
     position: relative;
     margin-bottom: 16px;
+
     span {
         display: inline-block;
         line-height: 34px;
@@ -330,7 +456,8 @@ color: #F56D1C;
         font-size: 14px;
         color: #8D8F92;
     }
-    .shouicon{
+
+    .shouicon {
         width: 14px;
         display: block;
         position: absolute;
@@ -338,7 +465,8 @@ color: #F56D1C;
         top: 0px;
         z-index: 1;
     }
-    strong{
+
+    strong {
         display: inline-block;
         line-height: 34px;
         position: absolute;
@@ -351,6 +479,7 @@ color: #F56D1C;
     }
 
 }
+
 .ordernum {
     width: 100%;
     height: 64px;
@@ -358,8 +487,8 @@ color: #F56D1C;
 
     .t1 {
         font-weight: 500;
-font-size: 14px;
-color: #F56D1C;
+        font-size: 14px;
+        color: #F56D1C;
     }
 
     .t2 {
@@ -369,16 +498,20 @@ color: #F56D1C;
         margin-left: 12px;
     }
 }
-::v-deep .searchboxlist5 .el-input__inner{
+
+::v-deep .searchboxlist5 .el-input__inner {
     padding-left: 50px !important;
 }
-::v-deep .searchboxlist6 .el-input__inner{
+
+::v-deep .searchboxlist6 .el-input__inner {
     padding-left: 66px !important;
 }
-::v-deep .searchboxlistin .el-date-editor{
-width: 100% !important;
+
+::v-deep .searchboxlistin .el-date-editor {
+    width: 100% !important;
 }
-::v-deep .searchboxlistin .el-select--medium{
-width: 100% !important;
+
+::v-deep .searchboxlistin .el-select--medium {
+    width: 100% !important;
 }
 </style>

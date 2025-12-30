@@ -299,3 +299,29 @@ export function charge_price(data) {
     params: data
   })
 }
+//充电价格标准资费列表
+export function charge_list(data) {
+  return request({
+    url: '/charge/list/'+data.stationId,
+    method: 'get',
+    params: data
+  })
+}
+//修改充电资费
+
+export function charge_standardedit(data) {
+  return request({
+    url: '/charge/standard/edit',
+    method: 'post',
+    data: data
+  })
+}
+//更新价格标准
+
+export function charge_priceedit(data) {
+  return request({
+    url: '/charge/price/edit',
+    method: 'post',
+    data: data
+  })
+}

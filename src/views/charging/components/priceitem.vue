@@ -12,14 +12,14 @@
                     <span>默认长期</span>
                 </template>
             </el-table-column>
-            <el-table-column prop="name" label="电价类型" min-width="120">
-                <template  slot-scope="scope">
+            <el-table-column prop="typeName" label="电价类型" min-width="120">
+                <!-- <template  slot-scope="scope">
                     <span v-if="scope.row.type == 0">尖</span>                    
                     <span v-else-if="scope.row.type == 1">峰</span>
                     <span v-else-if="scope.row.type == 2">平</span>
                     <span v-else-if="scope.row.type == 3">谷</span>
                     <span v-else>未设置</span>
-                </template>
+                </template> -->
             </el-table-column>
             <el-table-column prop="periodTime" label="电价时段" min-width="120">
             </el-table-column>

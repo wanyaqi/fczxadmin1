@@ -29,45 +29,46 @@
 
       </template>
       <div class="right-menu-item" style="padding-right: 0px;">
-        <span style="font-size: 14px;color: #333333;line-height: 46px;">2025年11月10日，欢迎回来</span>
+        <span style="font-size: 14px;color: #333333;line-height: 46px;">{{parseTime( new Date())}}，欢迎回来</span>
         <span style="margin-left: 8px;font-size: 14px;color: #333333;line-height: 50px;">|</span>
       </div>
-      <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="hover" style="">
+      <el-dropdown class="avatar-container right-menu-item hover-effect" trigger="click" style="">
         <div class="avatar-wrapper">
           <!-- <img :src="avatar" class="user-avatar"> -->
           <!-- <span class="user-nickname"> {{ nickName }} </span> -->
-          <span class="user-nickname">{{ nickName }} </span>
+          <span class="user-nickname">{{ userdatainfo.name }} </span>
         </div>
         <el-dropdown-menu slot="dropdown">
-          <router-link to="/user/profile">
+          <!-- <router-link to="/user/profile"> -->
+            <!-- <router-link> -->
             <!-- <el-dropdown-item>个人中心</el-dropdown-item> -->
             <div class="openuser">
               <img :src="avatar" class="user-avatar">
               <div>
-                <span>山西即刻行新能源科技有限公司{{ id }}</span>
-                <span>ID:2655455444</span>
+                <span>{{userdatainfo.name}}</span>
+                <span>ID:{{userdatainfo.merchantId}}</span>
               </div>
             </div>
-          </router-link>
+          <!-- </router-link> -->
           <div class="frbox">
             <span>官方账号</span>
-            <span>{{phonenumber}}</span>
+            <span>{{userdatainfo.phone}}</span>
             <span class="t1">主账号</span>
           </div>
           <div class="companyinfo">
             <div class="t1">企业信息</div>
             <div class="t2">
               <span class="t3">法人(负责人)</span>
-              <span class="t4">路文波</span>
+              <span class="t4">{{userdatainfo.merchantInfo?userdatainfo.merchantInfo.legalName:''}}</span>
             </div>
             <div class="t2">
               <span class="t3">身份证/组织机构代码</span>
-              <span class="t4">MA0L4BBY6</span>
+              <span class="t4">{{userdatainfo.merchantInfo?userdatainfo.merchantInfo.creditCode:''}}</span>
             </div>
           </div>
-          <el-dropdown-item @click.native="setLayout" v-if="setting">
+          <!-- <el-dropdown-item @click.native="setLayout" v-if="setting">
             <span>布局设置</span>
-          </el-dropdown-item>
+          </el-dropdown-item> -->
           <el-dropdown-item divided @click.native="logout">
             <span style="text-align: center;display: block;">退出登录</span>
           </el-dropdown-item>
@@ -107,7 +108,7 @@ export default {
       'device',
       'nickName',
       'id',
-      'phonenumber'
+      'userdatainfo'
     ]),
     setting: {
       get() {
@@ -259,7 +260,8 @@ color: #333333;
 .openuser{
   display: flex;
   align-items: center;
-  width: 270px;
+  width: 100%;
+  min-width: 270px;
   height: 50px;
   background: #F5F5F5;
   padding: 6px 10px;
@@ -304,7 +306,7 @@ color: #333333;
 }
 .companyinfo{
   box-sizing: border-box;
-  padding: 8px 0px 3px 11px;
+  padding: 8px 11px 3px 11px;
   span{
     line-height: 30px;
   }
@@ -321,6 +323,7 @@ color: #333333;
       color: #898B8F;
     }
     .t4{
+      flex: 1;
       font-size: 14px;
       margin-left: 10px;
       color: #333333;

@@ -24,7 +24,7 @@
 </template>
 
 <script>
-import { stationList,charge_price } from "@/api/order/index"
+import { stationList,charge_price,charge_list } from "@/api/order/index"
 import priceitem from '../components/priceitem'
 export default {
     name: 'period',
@@ -62,17 +62,25 @@ export default {
         console.log(45645645)
         console.log()
         this.stationId = this.$route.params.id
-        this.getcharge_price()
+        // this.getcharge_price()
+        this.getcharge_list()
     },
     methods: {
         timetype() {
             this.dateRange = null
             this.dateRange1 = null
         },
-        //获取电站列表
+        
         getcharge_price() {
             let that = this
             charge_price({stationId:this.stationId,pageNum: 1,pageSize: 30}).then(response => {
+                console.log(response)
+                that.pricelist = response.rows
+            })
+        },
+        getcharge_list() {
+            let that = this
+            charge_list({stationId:this.stationId,pageNum: 1,pageSize: 30}).then(response => {
                 console.log(response)
                 that.pricelist = response.rows
             })

@@ -344,6 +344,8 @@ export default {
         display: block;
         line-height: 38px;
         font-weight: 600;
+        text-align: left;
+        margin-bottom: 0px;
 font-size: 14px;
 color: #333333;
 padding-left: 13px;

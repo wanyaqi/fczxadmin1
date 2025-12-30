@@ -11,6 +11,7 @@ const user = {
     id: '',
     name: '',
     nickName: '',
+    userdatainfo:'',
     avatar: '',
     roles: [],
     permissions: []
@@ -28,6 +29,9 @@ const user = {
     },
     SET_NICK_NAME: (state, nickName) => {
       state.nickName = nickName
+    },
+    SET_userdatainfo: (state, userdatainfo) => {
+      state.userdatainfo = userdatainfo
     },
     SET_AVATAR: (state, avatar) => {
       state.avatar = avatar
@@ -63,6 +67,7 @@ const user = {
       return new Promise((resolve, reject) => {
         getInfo().then(res => {
           const user = res.user
+          const merchant = res.merchant
           let avatar = user.avatar || ""
           if (!isHttp(avatar)) {
             avatar = (isEmpty(avatar)) ? defAva : process.env.VUE_APP_BASE_API + avatar
@@ -76,6 +81,7 @@ const user = {
           commit('SET_ID', user.userId)
           commit('SET_NAME', user.userName)
           commit('SET_NICK_NAME', user.nickName)
+          commit('SET_userdatainfo', merchant)
           commit('SET_AVATAR', avatar)
           /* 初始密码提示 */
           if(res.isDefaultModifyPwd) {
