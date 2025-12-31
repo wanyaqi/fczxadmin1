@@ -299,3 +299,12 @@ export function charge_price(data) {
     params: data
   })
 }
+
+//电站详情信息
+export function stationDetail(data) {
+  return request({
+    url: '/station/detail/'+ parseStrEmpty(data.stationId),
+    method: 'get',
+    params: data
+  })
+}
