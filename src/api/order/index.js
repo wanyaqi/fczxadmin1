@@ -308,3 +308,49 @@ export function stationDetail(data) {
     params: data
   })
 }
+
+//电站费用信息
+export function chargeList(data) {
+  return request({
+    url: '/charge/list/'+parseStrEmpty(data.stationId),
+    method: 'get',
+    params: data
+  })
+}
+
+//充电经营数据
+export function stationBusinessList(data) {
+  return request({
+    url: '/station/business/'+parseStrEmpty(data.stationId)+'/'+parseStrEmpty(data.merchantId),
+    method: 'get',
+    params: data
+  })
+}
+
+
+//充电终端信息
+export function stationTerminalList(data) {
+  return request({
+    url: '/station/terminal/'+parseStrEmpty(data.stationId)+'/'+parseStrEmpty(data.merchantId),
+    method: 'get',
+    params: data
+  })
+}
+
+//充电站信息编辑
+export function stationEdit(data) {
+  return request({
+    url: '/station/edit',
+    method: 'post',
+    params: data
+  })
+}
+
+//充电站信息编辑
+export function dictData(data) {
+  return request({
+    url: '/dict/data',
+    method: 'get',
+    params: data
+  })
+}
