@@ -324,6 +324,14 @@ export function charge_list(data) {
     params: data
   })
 }
+//电站详情信息
+export function stationDetail(data) {
+  return request({
+    url: '/station/detail/'+ parseStrEmpty(data.stationId),
+    method: 'get',
+    params: data
+  })
+}
 //修改充电资费
 
 export function charge_standardedit(data) {
@@ -348,5 +356,51 @@ export function charge_limitadd(data) {
     url: '/charge/limit/add',
     method: 'post',
     data: data
+  })
+}
+
+//电站费用信息
+export function chargeList(data) {
+  return request({
+    url: '/charge/list/'+parseStrEmpty(data.stationId),
+    method: 'get',
+    params: data
+  })
+}
+
+//充电经营数据
+export function stationBusinessList(data) {
+  return request({
+    url: '/station/business/'+parseStrEmpty(data.stationId)+'/'+parseStrEmpty(data.merchantId),
+    method: 'get',
+    params: data
+  })
+}
+
+
+//充电终端信息
+export function stationTerminalList(data) {
+  return request({
+    url: '/station/terminal/'+parseStrEmpty(data.stationId)+'/'+parseStrEmpty(data.merchantId),
+    method: 'get',
+    params: data
+  })
+}
+
+//充电站信息编辑
+export function stationEdit(data) {
+  return request({
+    url: '/station/edit',
+    method: 'post',
+    params: data
+  })
+}
+
+//充电站信息编辑
+export function dictData(data) {
+  return request({
+    url: '/dict/data',
+    method: 'get',
+    params: data
   })
 }

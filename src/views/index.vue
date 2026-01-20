@@ -44,7 +44,7 @@
               <el-col :span="4">
                 <div class="datalistnum">
                   <span class="t1">已插枪</span>
-                  <span class="t2">{{homeindex.zhiLiuList.chaGunNumber}}</span>
+                  <span class="t2">{{homeindex.zhiLiuList && homeindex.zhiLiuList.chaGunNumber ? homeindex.zhiLiuList.chaGunNumber : '0'}}</span>
                 </div>
               </el-col>
             </el-row>
@@ -62,7 +62,7 @@
               <el-col :span="4">
                 <div class="datalistnum">
                   <span class="t1">已插枪</span>
-                  <span class="t2">{{homeindex.jiaoLiuList.chaGunNumber}}</span>
+                  <span class="t2">{{homeindex.jiaoLiuList && homeindex.jiaoLiuList.chaGunNumber ? homeindex.jiaoLiuList.chaGunNumber : '0'}}</span>
                 </div>
               </el-col>
             </el-row>

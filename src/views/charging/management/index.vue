@@ -106,7 +106,7 @@ export default {
     mounted() {
         this.getstationList()
         this.getgunList()
-        this.getstationList1()
+        // this.getstationList1()
     },
     methods: {
         timetype() {
@@ -116,9 +116,11 @@ export default {
         //获取电站列表
         getstationList() {
             let that = this
-            stationList().then(response => {
-                console.log(response)
-                that.stationlist = response.data
+            stationList(this.queryParams).then(response => {
+                that.loading = false
+                that.serloading = false
+                that.total = response.total
+                that.tabledata = response.data
             })
         },
         
