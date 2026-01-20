@@ -281,6 +281,15 @@ export default {
 
     },
     mounted() {
+        if(this.$route.query.date){
+            this.queryParams.endTime =this.$route.query.date
+            this.queryParams.startTime = this.$route.query.date
+            this.queryParams.time = [this.$route.query.date,this.$route.query.date]
+            
+            this.querylistParams.endTime =this.$route.query.date
+            this.querylistParams.startTime = this.$route.query.date
+            this.querylistParams.time = [this.$route.query.date,this.$route.query.date]
+        }
         this.getstationList()
         this.getstatics()
         this.getplalist()

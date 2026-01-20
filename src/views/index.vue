@@ -11,7 +11,7 @@
     <div style="width: 30px;display: block;"></div>
   <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
     
-    <el-checkbox v-for="city in cities" :label="city.name" :key="city.stationId">{{city.name}}</el-checkbox>
+    <el-checkbox v-for="city in cities" :label="city.stationId" :key="city.stationId">{{city.name}}</el-checkbox>
   </el-checkbox-group>
           </div>
       </el-col>
@@ -150,8 +150,11 @@ export default {
     return {
       checkList:['全部电站'],
       isIndeterminate:true,
-      homeindex:{},
-      checkAll: false,
+      homeindex:{
+        zhiLiuList:{},
+        jiaoLiuList:{},
+      },
+      checkAll: true,
       stationlist:[],
         checkedCities: [],
         cities: [],
@@ -164,12 +167,13 @@ export default {
       tableData: [],
       queryParams: {
         timeType:1,
+        stationId:null,
       }
     }
   },
   mounted() {
     this.getstationList()
-    this.gethome_index()
+    // this.gethome_index()
   },
   methods: {
     goTarget(href) {
@@ -185,6 +189,11 @@ export default {
     },
     gethome_index(){
             let that = this
+            if(this.checkAll){
+                this.queryParams.stationId = null
+            }else{
+                this.queryParams.stationId = this.checkedCities.join(',')
+            }
             home_index(this.queryParams).then(response => {
               console.log('1111111111111')
                 console.log(response)
@@ -213,15 +222,18 @@ export default {
         handleCheckAllChange(val) {
           console.log(val)
           let list = this.cities.map(item => {
-            return item.name
+            return item.stationId
           })
         this.checkedCities = val ? list : [];
         this.isIndeterminate = false;
+        this.gethome_index()
       },
       handleCheckedCitiesChange(value) {
         let checkedCount = value.length;
         this.checkAll = checkedCount === this.cities.length;
         this.isIndeterminate = checkedCount > 0 && checkedCount < this.cities.length;
+        
+        this.gethome_index()
       },
     tableRowClassName({ row, column, rowIndex, columnIndex }) {
       let rowBackground = {};

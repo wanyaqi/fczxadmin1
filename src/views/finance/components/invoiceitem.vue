@@ -112,7 +112,7 @@
 
             <el-table-column fixed="right" label="操作" width="100">
                 <template slot-scope="scope">
-                    <el-button :disabled="scope.row.status !== 0" @click.native.prevent="deleteRow(scope.$index, tableData)" type="text" size="small">
+                    <el-button :disabled="scope.row.status !== 0" @click.native.prevent="deleteRow(scope.row)" type="text" size="small">
                         开具发票
                     </el-button>
                 </template>
@@ -169,6 +169,11 @@ export default {
                 rowBackground.borderRight = "1px solid #EBEEF5";
             }
             return rowBackground;
+        },
+        deleteRow(e){
+            console.log(e)
+            this.$emit('openInvoice', e);
+
         },
         async copyText(text) {
             try {

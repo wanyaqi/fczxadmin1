@@ -87,7 +87,7 @@
                 <el-row :gutter="10">
                     <el-col  :xs="12" :sm="8" :md="6" :lg="4" :xl="4" v-for="(item,index) in monitorlist" :key="index">
                         <div class="charlist">
-                            <span class="title">终端编号:{{item.code}}</span>
+                            <span class="title" :class="index%2==0?'titleactive':''">终端编号:{{item.code}}</span>
                             <template   v-if="item.soc != 0">
                                 <div class="typebox">
                                     <span class="t1">{{index<9?"0"+(index+1):index+1}}</span>
@@ -353,6 +353,9 @@ box-sizing: border-box;
 overflow: hidden; //超出的文本隐藏
 text-overflow: ellipsis; //溢出用省略号显示
 white-space: nowrap;  // 默认不换行；
+    }
+    .titleactive{
+        background: #FFF9F7;
     }
     .typebox{
         height: 44px;

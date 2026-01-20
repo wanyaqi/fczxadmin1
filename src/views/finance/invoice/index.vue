@@ -75,7 +75,7 @@
             
 
             <div class="filtratebox">
-                <el-button type="primary" size="small" @click="getinvoicelist">查询</el-button>
+                <el-button type="primary" size="small" @click="getinvoicelist1">查询</el-button>
                 <el-button size="small" @click="reshlist">重置</el-button>
                 <el-button size="small">导出订单</el-button>
             </div>
@@ -128,7 +128,7 @@
                 </div> -->
                 <div class="listboxstawm">
                     <!-- <div v-for="i in 10" :key="i" class="listboxsta"> -->
-                        <invoiceitem :loadingtype="loading" :tabledata="tabledata"></invoiceitem>
+                        <invoiceitem :loadingtype="loading" :tabledata="tabledata" @openInvoice="openInvoice"></invoiceitem>
                     <!-- </div> -->
                 </div>
                 <div style="width: 100%;height: 10px;"></div>
@@ -161,7 +161,7 @@
                             <span>开票总额</span>
                         </div>
                         <div class="inforight">
-                           <span class="pricesty">58888元</span>
+                           <span class="pricesty">{{invoiceitemdata.amount}}元</span>
                         </div>
                     </div>
                     <div class="selecttype" style="height: 40px;">
@@ -170,7 +170,7 @@
                             <span>申请账号</span>
                         </div>
                         <div class="inforight">
-                           <span class="pricesty">133562356223</span>
+                           <span class="pricesty">{{invoiceitemdata.user}}</span>
                         </div>
                     </div>
                     <div class="selecttype" style="height: 40px;">
@@ -179,7 +179,7 @@
                             <span>电子邮箱</span>
                         </div>
                         <div class="inforight">
-                           <span class="pricesty">616548723@qq.com</span>
+                           <span class="pricesty">{{invoiceitemdata.email}}</span>
                         </div>
                     </div>
                 </div>
@@ -188,19 +188,21 @@
                     <span class="t1">发票链接<i style="color: red;">*</i></span>
                     <el-upload
                         class="avatar-uploader"
-                        action="https://jsonplaceholder.typicode.com/posts/"
+                        :headers="headers"
+                        :action="uploadUrl"
                         :show-file-list="false"
-                        :on-success="handleAvatarSuccess"
-                        :before-upload="beforeAvatarUpload">
-                        <img v-if="imageUrl" :src="imageUrl" class="avatar">
+                        :on-success="handleUploadSuccess"
+                        :on-error="handleUploadError"
+                        :before-upload="handleBeforeUpload">
+                        <img v-if="fullName" :src="fullName" class="avatar">
                         <i v-else class="el-icon-plus avatar-uploader-icon"></i>
                         </el-upload>
                         
                     <span class="t2">发票将以邮件 形式发送给用户 请仔细核对</span>
                 </div>
                 <div class="btn">
-                    <el-button type="primary" size="small" @click="towithdrawsq">提现</el-button>
-                    <el-button size="small"  @click="dialogTableVisible = false">取消</el-button>
+                    <el-button type="primary" size="small" @click="towithdrawsq">保存</el-button>
+                    <el-button size="small"  @click="dialogTableVisible = false,fullName=null">取消</el-button>
                 </div>
             </div>
 </el-dialog>
@@ -209,9 +211,10 @@
 
 <script>
 
-import {invoicestatics,invoicelist} from "@/api/order/index"
+import {invoicestatics,invoicelist,invoicekp} from "@/api/order/index"
 import invoiceitem from '../components/invoiceitem'
 import { time } from "echarts";
+import { getToken } from "@/utils/auth"
 export default {
     name: 'realorder',
     dicts: ['v_invoice_type'],
@@ -221,6 +224,12 @@ export default {
     },
     data() {
         return {
+            fullName:null,
+            uploadUrl: process.env.VUE_APP_BASE_API + "/upload/uploadFile", // 上传的图片服务器地址
+            headers: {
+                Authorization: "Bearer " + getToken()
+            },
+            invoiceitemdata:{},
             show3: false,
             dateRange: '',
             dialogTableVisible:false,
@@ -265,9 +274,53 @@ export default {
         getstatics(){
             let that = this
             invoicestatics(this.queryParams).then(response => {
-                console.log(response)
+               if(response.code == 200){
                 this.waiteddata = response.data
+               }else{
+                this.$message.error(response.msg)
+               }
             })
+        },
+        
+    // 上传前校检格式和大小
+    handleBeforeUpload(file) {
+    //   const type = ["image/jpeg", "image/jpg", "image/png", "image/svg"]
+    //   const isJPG = type.includes(file.type)
+    //   // 检验文件格式
+    //   if (!isJPG) {
+    //     this.$message.error(`图片格式错误!`)
+    //     return false
+    //   }
+      // 校检文件大小
+      if (this.fileSize) {
+        const isLt = file.size / 1024 / 1024 < 10
+        if (!isLt) {
+          this.$message.error(`上传文件大小不能超过10MB!`)
+          return false
+        }
+      }
+      return true
+    },
+    handleUploadSuccess(res, file) {
+        console.log(res)
+      // 如果上传成功
+      if (res.code == 200) {
+        this.fullName = res.data.fullName
+      } else {
+        this.$message.error("发票上传失败")
+      }
+    },
+    handleUploadError() {
+      this.$message.error("发票上传失败")
+    },
+        openInvoice(e){
+            console.log(e)
+            this.invoiceitemdata = e
+            this.dialogTableVisible = true
+        },
+        getinvoicelist1(){
+            this.queryParams.pageNum = 1
+            this.getinvoicelist()
         },
         getinvoicelist(){
             let that = this
@@ -297,7 +350,29 @@ export default {
             }
         },
         towithdrawsq(){
-
+            let that = this
+            if(!this.fullName){
+                this.$message.error('请上传发票')
+                return
+            }
+            let data = {
+                imageUpload:this.fullName,
+                invoiceId :this.invoiceitemdata.invoiceId
+            }
+            invoicekp(data).then(response => {
+                if(response.code == 200){
+                    this.$message({
+                        message: '开票成功',
+                        type: 'success'
+                    });
+                    this.dialogTableVisible =false
+                this.getinvoicelist()
+               }else{
+                this.$message.error(response.msg)
+               }
+                // this.waiteddata = response.data
+            })
+            
         },
         handleAvatarSuccess(res, file) {
         this.imageUrl = URL.createObjectURL(file.raw);

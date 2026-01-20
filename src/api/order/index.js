@@ -43,6 +43,15 @@ export function historystatistics(data) {
     params: data
   })
 }
+//获取shishi订单统计
+
+export function realorderstatistics(data) {
+  return request({
+    url: '/order/realorder/statistics',
+    method: 'get',
+    params: data
+  })
+}
 //获取实时订单
 export function stationorderlist(data) {
   return request({
@@ -126,9 +135,9 @@ export function invoicelist(data) {
 //订单详情
 export function chargeOrderDetail(data) {
   return request({
-    url: '/order/chargeOrderDetail',
-    method: 'post',
-    data: data
+    url: '/order/chargeOrderDetail/'+data.chargeOrderId,
+    method: 'get',
+    params: data
   })
 }
 //经营总览header
@@ -243,6 +252,14 @@ export function account_userlist(data) {
     data: data
   })
 }
+//开票
+export function invoicekp(data) {
+  return request({
+    url: '/invoice/invoice',
+    method: 'post',
+    data: data
+  })
+}
 //消息列表
 export function notice_list(data) {
   return request({
@@ -321,6 +338,14 @@ export function charge_standardedit(data) {
 export function charge_priceedit(data) {
   return request({
     url: '/charge/price/edit',
+    method: 'post',
+    data: data
+  })
+}
+//新增充电限制
+export function charge_limitadd(data) {
+  return request({
+    url: '/charge/limit/add',
     method: 'post',
     data: data
   })

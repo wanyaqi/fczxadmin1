@@ -74,7 +74,7 @@
       width="100">
       <template slot-scope="scope">
         <el-button
-          @click.native.prevent="deleteRow(scope.$index, tableData)"
+          @click.native.prevent="deleteRow(scope.row)"
           type="text"
           size="small">
           查看订单
@@ -130,6 +130,9 @@ export default {
             rowBackground.borderRight = "1px solid #EBEEF5";
         }
         return rowBackground;
+        },
+        deleteRow(rows) {
+            this.$router.push({ path: "/order/history", query: {stationId: rows.stationId, stationName: rows.stationName} });
         },
     }
 }

@@ -12,13 +12,13 @@
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding-left: 20px;overflow: hidden;">
             <div class="titlenames">平台使用攻略</div>
-            <div class="listbox" v-for="item in 13" :key="item" @click="topage">
+            <div class="listbox"  v-for="(item,index) in tableData" :key="index" @click="topage">
                 <div class="topimg">
                     <img src="../../../assets/images/syicon.png" alt="">
                     <span>使用指南</span>
                 </div>
-                <span class="t1">订单管理使用攻略</span>
-                <span class="t2">2025-09-29 17:56:01</span>
+                <span class="t1">{{item.title}}</span>
+                <span class="t2">{{item.addtime?parseTime(item.addtime):'-'}}</span>
             </div>
         </div>
         <div style="padding-left: 20px;overflow: hidden;">
@@ -71,8 +71,8 @@ export default {
         getnotice_list(){
             let that = this
             notice_list(this.queryParams).then(response => {
-                console.log(response)
                 this.tableData = response.rows
+                console.log(this.tableData)
             })
         },
     }
@@ -121,6 +121,11 @@ color: #333333;
 display: block;
 margin: 10px 0px;
 padding-left: 24px;
+white-space: nowrap; /* 不换行 */
+  overflow: hidden; /* 隐藏超出的内容 */
+  text-overflow: ellipsis; /* 用省略号表示被隐藏的部分 */
+  width: 100%;
+  display: block;
     }
     .t2{
         display: block;

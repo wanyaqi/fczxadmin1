@@ -121,13 +121,13 @@
       width="150">
       <template slot-scope="scope">
         <el-button
-          @click.native.prevent="deleteRow(scope.$index, tableData)"
+          @click.native.prevent="deleteRow(scope.row)"
           type="text"
           size="small">
           历史订单
         </el-button>
         <el-button
-          @click.native.prevent="deleteRow(scope.$index, tableData)"
+          @click.native.prevent="deleteRow1(scope.row)"
           type="text"
           size="small">
           结算账单
@@ -206,6 +206,12 @@ export default {
         //     rowBackground.background = "#FFff00";
         // }
         return rowBackground;
+        },
+        deleteRow1(rows) {
+            this.$router.push({ path: "/finance/settleaccounts", query: {date: rows.date} });
+        },
+        deleteRow(rows) {
+            this.$router.push({ path: "/order/history", query: {date: rows.date} });
         },
     }
 }

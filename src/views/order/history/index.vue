@@ -251,9 +251,21 @@ export default {
 
     },
     mounted() {
-        this.getList()
+        if(this.$route.query.stationId){
+            this.queryParams.stationId = Number(this.$route.query.stationId)
+        }
+        if(this.$route.query.date){
+            this.queryParams.endTime = [this.$route.query.date,this.$route.query.date]
+            this.queryParams.endStartTime = this.$route.query.date
+            this.queryParams.endEndTime = this.$route.query.date
+        }
+        if(this.$route.query.gunName){
+            this.queryParams.gunName = this.$route.query.gunName
+        }
+        
         this.getstationList()
         this.getgunList()
+        this.getList()
         this.getcompanyList()
         this.gethistorystatistics()
     },
@@ -307,6 +319,9 @@ export default {
             gunList({stationId:this.queryParams.stationId}).then(response => {
                 console.log(response)
                 that.gunlist = response.data
+                if(this.$route.query.gunName){
+            this.queryParams.gunName = this.$route.query.gunName
+        }
             })
         },
         //获取电站列表
@@ -315,6 +330,10 @@ export default {
             stationList().then(response => {
                 console.log(response)
                 that.stationlist = response.data
+                
+                if(this.$route.query.stationId){
+                    this.queryParams.stationId = Number(this.$route.query.stationId)
+                }
             })
         },
         //筛选

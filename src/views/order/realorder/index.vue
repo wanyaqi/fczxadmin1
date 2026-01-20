@@ -125,7 +125,7 @@
         <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">订单列表</span>
-                <span class="t2">共300条信息 | 微信小程序 200条 | 蜂潮智行APP 100条 | 会员订单 100条 | 机构订单 10条</span>
+                <span class="t2">共{{dataNum.totalNum}}条信息 | 微信小程序 {{dataNum.minNum}}条 | 蜂潮智行APP {{dataNum.appNum}}条 | 会员订单 {{dataNum.vipNum}}条 | 机构订单 {{dataNum.companyNum}}条</span>
             </div>
             <div>
                 <div class="listboxstawm">
@@ -155,7 +155,7 @@
 </template>
 
 <script>
-import { stationorderlist,stationList,gunList,companyList } from "@/api/order/index"
+import { stationorderlist,stationList,gunList,companyList,realorderstatistics } from "@/api/order/index"
 import orderitem from '../components/orderitem'
 export default {
     name: 'realorder',
@@ -181,6 +181,7 @@ export default {
             }],
             input: '',
             total: 0,
+            dataNum:{},
             queryParams: {
                 paymode:null,
                 levelId:null,
@@ -206,6 +207,7 @@ export default {
         this.getstationList()
         this.getgunList()
         this.getcompanyList()
+        this.getrealorderstatistics()
     },
     methods: {
         reshdata(){
@@ -225,6 +227,13 @@ export default {
                 pageSize: 10,
             }
             this.getList()
+        },
+        getrealorderstatistics(){
+            let that = this
+            realorderstatistics(this.queryParams).then(response => {
+                console.log(response)
+                this.dataNum = response.data
+            })
         },
         //获取公司列表
         getcompanyList(){
@@ -255,6 +264,7 @@ export default {
             this.queryParams.pageNum = 1
             this.serloading = true
             this.getList()
+            this.getrealorderstatistics()
         },
         /** 查询字典类型列表 */
         getList() {
