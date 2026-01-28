@@ -11,7 +11,7 @@
       <template v-if="device!=='mobile'">
         <search id="header-search" class="right-menu-item" />
         <div class="right-menu-item">
-            <i class="el-icon-s-comment"></i>
+            <i class="el-icon-s-comment" style="cursor: pointer;" @click="tomasg()"></i>
           </div>
         <!-- <el-tooltip content="源码地址" effect="dark" placement="bottom">
           <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />
@@ -124,6 +124,9 @@ export default {
   methods: {
     toggleSideBar() {
       this.$store.dispatch('app/toggleSideBar')
+    },
+    tomasg(){
+      this.$router.push({ path: "/admin/information"});
     },
     setLayout(event) {
       this.$emit('setLayout')

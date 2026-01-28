@@ -360,10 +360,9 @@ export default {
         //订单导出
         historyexportfun(){
             let that = this
-            historyexport(this.queryParams).then(response => {
-                console.log(response)
-                const blob = new Blob
-            })
+            this.download('/order/export', {
+                ...this.queryParams
+            }, `history_${new Date().getTime()}.xlsx`)
         },
         handleSizeChange(val) {
             this.queryParams.pageSize = val

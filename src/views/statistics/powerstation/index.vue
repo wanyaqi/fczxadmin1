@@ -45,7 +45,7 @@
                     <div class="filtratebox">
                 <el-button type="primary" size="small" @click="sendtime">查询</el-button>
                 <el-button size="small" @click="reshdata">重置</el-button>
-                <el-button size="small">导出订单</el-button>
+                <el-button size="small" @click="exportfun">导出订单</el-button>
             </div>
                 </el-col>
             </el-row>
@@ -123,6 +123,13 @@ export default {
         timetype(){
             this.dateRange = null
             this.dateRange1 = null
+        },
+        
+        exportfun(){
+            let that = this
+            this.download('/statistics/stationStatistics/export', {
+                ...this.queryParams
+            }, `powerstation_${new Date().getTime()}.xlsx`)
         },
         reshdata(){
             this.queryParams = {

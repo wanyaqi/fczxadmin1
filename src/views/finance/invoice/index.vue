@@ -77,7 +77,7 @@
             <div class="filtratebox">
                 <el-button type="primary" size="small" @click="getinvoicelist1">查询</el-button>
                 <el-button size="small" @click="reshlist">重置</el-button>
-                <el-button size="small">导出订单</el-button>
+                <el-button size="small" @click="exportfun">导出订单</el-button>
             </div>
         </div>
         
@@ -157,7 +157,7 @@
                 <div class="infolist">
                     <div class="selecttype" style="height: 40px;">
                         <div class="infoleft">
-                            <img src="../../../assets/images/order/tx2.png" alt="">
+                            <img src="../../../assets/images/order/tx1.png" alt="">
                             <span>开票总额</span>
                         </div>
                         <div class="inforight">
@@ -166,7 +166,7 @@
                     </div>
                     <div class="selecttype" style="height: 40px;">
                         <div class="infoleft">
-                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <img src="../../../assets/images/order/tx2.png" alt="">
                             <span>申请账号</span>
                         </div>
                         <div class="inforight">
@@ -175,7 +175,7 @@
                     </div>
                     <div class="selecttype" style="height: 40px;">
                         <div class="infoleft">
-                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <img src="../../../assets/images/order/tx3.png" alt="">
                             <span>电子邮箱</span>
                         </div>
                         <div class="inforight">
@@ -317,6 +317,13 @@ export default {
             console.log(e)
             this.invoiceitemdata = e
             this.dialogTableVisible = true
+        },
+        
+        exportfun(){
+            let that = this
+            this.download('/invoice/export', {
+                ...this.queryParams
+            }, `invoice_${new Date().getTime()}.xlsx`)
         },
         getinvoicelist1(){
             this.queryParams.pageNum = 1
@@ -530,7 +537,7 @@ export default {
             font-weight: 500;
             font-size: 14px;
             color: #333333;
-            height: 22px;
+            //height: 22px;
             line-height: 22px;
         }
         .t2{

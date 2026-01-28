@@ -70,7 +70,7 @@
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
-                        <span>快捷选择</span>
+                        <span>提现状态</span>
                         <el-select v-model="queryParams.withdrawType" placeholder="请选择" clearable>
                             <el-option v-for="dict in dict.type.withdraw_status" :key="dict.value" :label="dict.label"
                                 :value="dict.value" />
@@ -83,7 +83,7 @@
             <div class="filtratebox">
                 <el-button type="primary" size="small" @click="getlist">查询</el-button>
                 <el-button size="small" @click="reshdata">重置</el-button>
-                <el-button size="small">导出订单</el-button>
+                <el-button size="small" @click="exportfun">导出订单</el-button>
             </div>
         </div>
         
@@ -179,6 +179,13 @@ export default {
                 startTime: null,
             }
             this.getlist()
+        },
+        
+        exportfun(){
+            let that = this
+            this.download('/withdraw/export', {
+                ...this.queryParams
+            }, `withdrawalstatement_${new Date().getTime()}.xlsx`)
         },
         //获取列表
         

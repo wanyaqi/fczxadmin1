@@ -24,7 +24,7 @@
                     <div class="filtratebox">
                 <el-button type="primary" size="small" @click="getfinanceData">查询</el-button>
                 <el-button size="small" @click="reshfun">重置</el-button>
-                <el-button size="small">导出订单</el-button>
+                <!-- <el-button size="small">导出订单</el-button> -->
             </div>
                 </el-col>
             </el-row>
@@ -46,10 +46,10 @@
                     <span class="nametitle">税费列表</span>
                     <div class="occupynameleft leftblue">
                         <div>
-                        <span class="t1">开票总金额(元)</span><div class="t2"><span>{{viewdata.invoiceTotalPrice}}</span></div>
+                        <span class="t1">开票总金额(元)</span><div class="t2"><span>{{viewdata.invoiceTotalPrice||0}}</span></div>
                        </div>
                        <div>
-                        <span class="t1">税点总金额(元)</span><div class="t2"> <span>{{viewdata.tax}}</span></div>
+                        <span class="t1">税点总金额(元)</span><div class="t2"> <span>{{viewdata.tax||0}}</span></div>
                        </div>
                     </div>
                 </el-col>
@@ -120,7 +120,7 @@
                     <div class="filtratebox">
                 <el-button type="primary" size="small">查询</el-button>
                 <el-button size="small">重置</el-button>
-                <el-button size="small">导出订单</el-button>
+                <!-- <el-button size="small">导出订单</el-button> -->
             </div>
                 </el-col>
             </el-row>
@@ -213,7 +213,7 @@
                             <span>到卡金额</span>
                         </div>
                         <div class="inforight">
-                           <span class="pricesty">￥{{tcquery.banlance}}</span>
+                           <span class="pricesty">￥{{tcquery.actualAmount}}</span>
                         </div>
                     </div>
                     <div class="selecttype" style="height: 40px;" v-if="tcquery.withdrawalType == 2">
@@ -272,7 +272,7 @@ export default {
             tcquery:{
                 commissionAmount:10,
                 merchantId:null,
-                banlance:'-',
+                actualAmount:0,
                 remark:'提现',
                 withdrawalAmount:null,
                 withdrawalType:1,
@@ -297,7 +297,7 @@ export default {
         },        
         towithdrawsq(){
             let that = this
-            if(this.tcquery.withdrawalAmount < 100){
+            if(this.tcquery.withdrawalAmount < 100 && this.tcquery.withdrawalType == 2){
                 this.$modal.msgWarning("提示：最低提现金额100！");
                 return
             }
@@ -322,7 +322,7 @@ export default {
                 // this.tcquery.withdrawalAmount = 0
             }else{
                 this.tcquery.commissionAmount = 10
-                this.tcquery.banlance = this.tcquery.withdrawalAmount - this.tcquery.commissionAmount
+                this.tcquery.actualAmount = this.tcquery.withdrawalAmount - this.tcquery.commissionAmount
             }
         },
         getfinanceData(){

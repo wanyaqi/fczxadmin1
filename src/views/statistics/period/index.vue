@@ -45,7 +45,7 @@
                     <div class="filtratebox">
                 <el-button type="primary" size="small" @click="sendtime">查询</el-button>
                 <el-button size="small" @click="reshdata">重置</el-button>
-                <el-button size="small">导出订单</el-button>
+                <el-button size="small" @click="exportfun">导出订单</el-button>
             </div>
                 </el-col>
             </el-row>
@@ -137,6 +137,13 @@ export default {
         },
         sendtime(){
             this.getstatistics()
+        },
+        
+        exportfun(){
+            let that = this
+            this.download('/statistics/periodStatistics/export', {
+                ...this.queryParams
+            }, `period_${new Date().getTime()}.xlsx`)
         },
         //获取数据
         

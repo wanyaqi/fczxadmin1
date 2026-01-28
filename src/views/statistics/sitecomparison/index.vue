@@ -42,7 +42,7 @@
                     <div class="filtratebox" style="margin-top: 16px;">
                 <el-button type="primary" size="small" @click="sendtime">查询</el-button>
                 <el-button size="small" @click="reshdata">重置</el-button>
-                <el-button size="small">导出订单</el-button>
+                <el-button size="small" @click="exportfun">导出订单</el-button>
             </div>
                 </el-col>
             </el-row>
@@ -119,6 +119,12 @@ export default {
         this.getstatistics()
     },
     methods: {
+        exportfun(){
+            let that = this
+            this.download('/statistics/compareStatisticsDate/export', {
+                ...this.queryParams
+            }, `sitecomparison_${new Date().getTime()}.xlsx`)
+        },
         timetype(){
             this.dateRange = null
             this.dateRange1 = null

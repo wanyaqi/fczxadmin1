@@ -404,3 +404,12 @@ export function dictData(data) {
     params: data
   })
 }
+//终端明细
+export function terminaldata(data) {
+  return request({
+    url: '/station/terminal',
+    method: 'get',
+    params: data
+  })
+}
+ 

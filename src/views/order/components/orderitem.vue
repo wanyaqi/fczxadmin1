@@ -6,16 +6,17 @@
                     <div class="listflexbox">
                         <div v-if="type != 1">
                             <strong>结束原因：</strong>
-                            <strong v-if="scope.row.endReason" style="color: #F56D1C;"><dict-tag :options="dict.type.charge_newend" :value="scope.row.endReason"/></strong>
-                            <strong v-else style="color: #F56D1C;">正常结算</strong>
+                            <!-- <strong v-if="scope.row.endReason" style="color: #F56D1C;"><dict-tag :options="dict.type.charge_newend" :value="scope.row.endReason"/></strong> -->
+                            <!-- <strong v-if="scope.row.endReason" style="color: #F56D1C;"><dict-tag :options="dict.type.charge_newend" :value="scope.row.endReason"/></strong> -->
+                            <strong style="color: #F56D1C;">{{scope.row.endReasonName}}</strong>
                              <!-- {{ dict.type.charge_end }} -->
                             <!-- <dict-tag :options="dict.type.charge_end" :value="scope.row.endReason"/> -->
-                            <span style="color: red;margin-right: 5px;" class="actsta"></span>
-                            <el-tooltip class="item" popper-class="listtooltip" :toopstyle="toopstyle" v-if="scope.row.endReason"
+                            <!-- <span style="color: red;margin-right: 5px;" class="actsta"></span> -->
+                            <!-- <el-tooltip class="item" popper-class="listtooltip" :toopstyle="toopstyle" v-if="scope.row.endReason"
                                  placement="top" effect="light">
                                 <div slot="content"><dict-tag :options="dict.type.charge_newend" :value="scope.row.endReason"/></div>
                                 <i class="el-icon-question" style="color: #F56D1C;"></i>
-                            </el-tooltip>
+                            </el-tooltip> -->
 
                         </div>
                         <div v-else>

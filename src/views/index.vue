@@ -29,7 +29,7 @@
         <div class="boxlist">
           <div class="titleboxlist">
             <span class="t1">终端状态</span>
-            <span class="t2">电站监控</span>
+            <span class="t2" @click="tomonitoring" style="cursor: pointer;">电站监控</span>
           </div>
          <div style="display: flex;">
           <div class="datalistbox">
@@ -74,7 +74,7 @@
         <div class="boxlist">
           <div class="titleboxlist">
             <span class="t1">结算信息</span>
-            <span class="t2">申请结算</span>
+            <span class="t2" @click="tosettleaccounts" style="cursor: pointer;">申请结算</span>
           </div>
           <div class="accountbox">
             <div class="accountban">
@@ -84,7 +84,11 @@
             <div class="accountfl">
               <div class="t1">
                 <span>累计提现（元）</span>
-                <span>提现手续费（元）</span>
+                <span>提现手续费（元）<el-tooltip 
+                                 placement="top">
+                                <div slot="content">提现手续费（元）</div>
+                                <i class="el-icon-question" style="color: #F56D1C;"></i>
+                            </el-tooltip></span>
               </div>
               <div class="t2">
                 <span>{{ homeindex.accumulatedWithdrawalPrice }}</span>
@@ -187,6 +191,14 @@ export default {
       }
       this.gethome_index()
     },
+    
+    tomonitoring(){
+      this.$router.push({ path: "/charging/monitoring"});
+    },
+    tosettleaccounts(){
+      this.$router.push({ path: "/finance/settleaccounts"});
+    },
+    
     gethome_index(){
             let that = this
             if(this.checkAll){

@@ -61,7 +61,7 @@
                         <el-button type="text" @click="deleteRow(scope.row)" style="color: #FF8916;" size="small">
                             充电订单
                         </el-button>
-
+                        <span style="width: 20px;display: inline-block;"></span>
                     <el-switch style="font-size: 12px;" v-model="scope.row.status" active-value="1" inactive-value="0" active-color="#FF8916" inactive-color="#f5f5f5" active-text="启用中"
                     inactive-text="停用中">
                     </el-switch>

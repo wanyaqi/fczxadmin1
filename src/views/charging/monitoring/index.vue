@@ -40,11 +40,26 @@
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div class="numboxlist">
-            <div>
+            <!-- <div>
                 <span>设备总数</span>
                 <strong>54</strong>
-            </div>
-            <div>
+            </div> -->
+            <el-row :gutter="10">
+                <el-col   :xs="6" :sm="4" :md="4" :lg="3" :xl="2" v-for="(item,index) in monitordatalist" :key="index">
+                   <div  class="listboxm" :class="item.operateState == queryParams.operateState?'active':''" @click="operateStatefun(item.operateState)">
+                    <span>{{item.operateStateName}}</span>
+                    <strong>{{item.quantity}}</strong>
+                   </div>
+                </el-col>
+                
+            </el-row>
+            <!-- <el-row :gutter="1">
+                <el-col >
+                    <span>{{item.operateStateName}}</span>
+                    <strong>{{item.quantity}}</strong>
+                </el-col>
+            </el-row> -->
+            <!-- <div>
                 <span>充电中</span>
                 <strong>54</strong>
             </div>
@@ -76,7 +91,7 @@
             <div>
                 <span>充后占用</span>
                 <strong>54</strong>
-            </div>
+            </div> -->
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
@@ -248,7 +263,7 @@
 </template>
 
 <script>
-import { stationList,monitor_list,gunList } from "@/api/order/index"
+import { stationList,monitor_list,gunList,terminaldata } from "@/api/order/index"
 export default {
     name: 'period',
     dicts: ['charge_mode'],
@@ -258,6 +273,7 @@ export default {
         return {
             show3: false,
             stationlist: [],
+            monitordatalist:[],
             monitorlist:[],
             selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
             gunlist: [],
@@ -271,6 +287,7 @@ export default {
             queryParams: {
                 stationId:null,
                 gunId:null,
+                operateState:0,
                 pageNum:1,
                 pageSize:20
             }
@@ -294,8 +311,20 @@ export default {
                 stationId:null,
                 gunId:null,
                 pageNum:1,
-                pageSize:20
+                pageSize:20,
+                operateState:0,
             }
+            this.getmonitor_list()
+        },
+        operateStatefun(e){
+            if(e==this.queryParams.operateState) return
+            this.queryParams.operateState=e
+            this.queryParams.pageNum=1
+            this.getmonitor_list()
+        },
+        stationIdfun(e){
+            if(e==this.queryParams.stationId) return
+            this.queryParams.stationId=e
             this.getmonitor_list()
         },
         //获取电枪列表
@@ -317,9 +346,13 @@ export default {
         //获取电站列表
         getmonitor_list() {
             let that = this
-            monitor_list().then(response => {
+            monitor_list(this.queryParams).then(response => {
                 console.log(response)
                 that.monitorlist = response.data
+            })
+            terminaldata(this.queryParams).then(response => {
+                console.log(response)
+                that.monitordatalist = response.data
             })
         },
         
@@ -583,19 +616,20 @@ white-space: nowrap;  // 默认不换行；
 
 }
 .numboxlist{
-    display: flex;
-    padding: 14px 19px 19px 19px;
+    // display: flex;
+    // overflow: hidden;
     box-sizing: border-box;
-    justify-content: space-between;
-    >div {
-        width: 9%;
+    padding: 5px 20px 15px 20px;
+    // justify-content: space-between;
+    .listboxm {
         cursor: pointer;
         height: 74px;
         background: #FFFFFF;
         border-radius: 4px;
         border: 1px solid #D4D9D7;
-        padding-left: 12px;
         box-sizing: border-box;
+        padding-left: 12px;
+        margin-top: 10px;
         span{
             display: block;
             line-height: 36px;

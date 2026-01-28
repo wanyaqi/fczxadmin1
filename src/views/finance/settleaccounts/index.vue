@@ -163,7 +163,7 @@
                     <div class="filtratebox">
                 <el-button type="primary" size="small" @click="getplalist()">查询</el-button>
                 <el-button size="small" @click="reshdata1()">重置</el-button>
-                <el-button size="small">导出订单</el-button>
+                <el-button size="small" @click="exportfun">导出订单</el-button>
             </div>
                 </el-col>
             </el-row>
@@ -331,6 +331,12 @@ export default {
             this.getstatics()
         },
         
+        exportfun(){
+            let that = this
+            this.download('/platformSettlement/export', {
+                ...this.queryParams
+            }, `settleaccounts_${new Date().getTime()}.xlsx`)
+        },
         //重置
         reshdata1(){
             this.querylistParams = {
