@@ -119,8 +119,8 @@
                         <span class="t2"  v-if="!iseditshow">{{ independenceText }}</span>
                         <div class="tright" v-else>
                             <el-radio-group v-model="editIndependence">
-                                <el-radio label="411">增容</el-radio>
-                                <el-radio label="412">不增容</el-radio>
+                                <el-radio :label="411">增容</el-radio>
+                                <el-radio :label="412">不增容</el-radio>
                             </el-radio-group>
                         </div>
                     </div>
@@ -1180,6 +1180,7 @@ export default {
         toggleEdit() {
             this.iseditshow = !this.iseditshow;
             if (this.iseditshow) {
+                console.log(this.station)
                 this.longitude = this.station.longitude || '';
                 this.latitude = this.station.latitude || '';
                 this.editStationMode = this.station.stationMode || null;
@@ -2067,7 +2068,7 @@ export default {
                 freeOccupy: s.freeOccupy,
                 freePark: s.freePark,
                 idleQuantity: s.idleQuantity,
-                independence: s.independence,
+                independence: this.editIndependence !== null ? this.editIndependence : s.independence,
                 introduce: s.introduce,
                 invoicing: s.invoicing,
                 lastTime: s.lastTime,
@@ -2144,6 +2145,7 @@ export default {
             this.editsurroundingFacilities = this.station.surroundingFacilities ? this.station.surroundingFacilities.split(',').map(item => item.trim()) : [];
             this.remarksInput = this.station.introduce || this.station.remarks || '';
             this.iseditshow = false;
+            this.voltage = this.station.voltage || '';
         },
         saveEdit() {
             const payload = this.buildStationPayload();
