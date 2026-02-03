@@ -47,7 +47,7 @@
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">订单充电月表</span>
-                <span class="t2">共{{total}}条信息 小计费用总和 1564575.23 元</span>
+                <span class="t2">共{{total}}条信息 小计费用总和 {{totalPrice}} 元</span>
             </div>
             <div>
                 <peakvalleydayitem :loadingtype="loading" :tabledata="tabledata"></peakvalleydayitem>
@@ -90,6 +90,7 @@ export default {
             dialogTableVisible: false,
             tabledata:[],
             dateRange: '',
+            totalPrice:null,
             dateRange1: '',
             input: '',
             loading:false,
@@ -128,6 +129,8 @@ export default {
                 pageNum:1,
                 pageSize:20
             }
+            
+            this.dateRange=null
             this.getstatistics()
         },
         sendtime(){
@@ -144,6 +147,7 @@ export default {
                 console.log(response)
                 that.loading = false
                 that.total = response.total
+                that.totalPrice = response.totalPrice
                 that.tabledata = response.rows
             })
         },

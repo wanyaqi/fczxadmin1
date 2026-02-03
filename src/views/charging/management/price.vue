@@ -2,7 +2,7 @@
 <template>
     <div class="content">
         <div class="topflextitle">
-            <div class="titlename">乐聪即刻行充电站</div>
+            <div class="titlename">{{staname}}</div>
             <span class="toplable"></span>
             <div class="sybox">
                 <img src="../../../assets/images/syicon.png" alt="">
@@ -41,6 +41,7 @@ export default {
             queryParams: {
                 stationId: null
             },
+            staname:'-',
             stationId:null,
             seldayId: 'daterange',
             inputaccount: '',
@@ -64,6 +65,7 @@ export default {
         this.stationId = this.$route.params.id
         // this.getcharge_price()
         this.getcharge_list()
+        this.getstationList()
     },
     methods: {
         timetype() {
@@ -83,6 +85,15 @@ export default {
             charge_list({stationId:this.stationId,pageNum: 1,pageSize: 30}).then(response => {
                 console.log(response)
                 that.pricelist = response.rows
+            })
+        },
+        getstationList() {
+            let that = this
+            stationList().then(response => {
+                console.log(response)
+                this.checkboxGroup1 = response.data
+                let arr = this.checkboxGroup1.filter(f => f.stationId == this.stationId)
+                this.staname = arr[0]?arr[0].name:'-'
             })
         },
     }

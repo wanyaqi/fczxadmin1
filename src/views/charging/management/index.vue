@@ -106,12 +106,19 @@ export default {
     mounted() {
         this.getstationList()
         this.getgunList()
-        // this.getstationList1()
+        this.getstationList2()
     },
     methods: {
         timetype() {
             this.dateRange = null
             this.dateRange1 = null
+        },
+        getstationList2(){
+            let that = this
+            stationList().then(response => {
+                console.log(response)
+                that.stationlist = response.data
+            })
         },
         //获取电站列表
         getstationList() {

@@ -55,7 +55,7 @@
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">订单结算记录</span>
-                <span class="t2">共{{total}}条信息 运营商应收合计 1564575.23 元</span>
+                <span class="t2">共{{total}}条信息 运营商应收合计 {{totalPrice}} 元</span>
             </div>
             <div>
                 <terminalitem :loadingtype="loading" :tabledata="tabledata"></terminalitem>
@@ -98,6 +98,7 @@ export default {
             radio: 1,
             dialogTableVisible: false,
             tabledata:[],
+            totalPrice:null,
             dateRange: '',
             dateRange1: '',
             input: '',
@@ -157,6 +158,7 @@ export default {
                 console.log(response)
                 that.loading = false
                 that.total = response.total
+                that.totalPrice= response.totalPrice
                 that.tabledata = response.rows
             })
         },

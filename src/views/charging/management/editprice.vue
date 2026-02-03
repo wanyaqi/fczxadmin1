@@ -1,7 +1,7 @@
 <template>
     <div class="content">
         <div class="topflextitle">
-            <div class="titlename">乐聪即刻行充电站(星瑞众创)</div>
+            <div class="titlename">{{staname}}</div>
             <span class="toplable"></span>
             <div class="sybox">
                 <img src="../../../assets/images/syicon.png" alt="">
@@ -21,7 +21,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>生效时间</span>
-                        <el-date-picker v-model="queryParams.date" prefix-icon="1" type="datetime" placeholder="开始时间">
+                        <el-date-picker v-model="queryParams.date" format="yyyy-MM-dd HH:mm:ss" value-format="yyyy-MM-dd HH:mm:ss" prefix-icon="1" type="datetime" placeholder="生效时间">开始时间">
                         </el-date-picker>
                     </div>
                 </el-col>
@@ -72,7 +72,7 @@
                                 start: '00:00',
                                 step: '00:30',
                                 end: '24:00'
-                            }" placeholder="开始时间">
+                            }" placeholder="开始时间" :editable="false">
                             </el-time-select>
                         </div>
                     </div>
@@ -83,7 +83,7 @@
                                 start: item.startTime ? item.startTime : '00:00',
                                 step: '00:30',
                                 end: '24:00'
-                            }" placeholder="结束时间">
+                            }" placeholder="结束时间" :editable="false">
                             </el-time-select>
                         </div>
                     </div>
@@ -91,7 +91,7 @@
                     <div class="inputwid">
                         <div class="searchboxlistin">
                             <el-select v-model="item.type" placeholder="请选择" @change="gerprice(item.type,index)">
-                                <el-option v-for="item in pricelist" :key="item.chargePriceId" :label="item.typeName"
+                                <el-option v-for="item in pricelist" :key="item.chargePriceId" :label="item.typeName+'：电费【'+item.costElectricity+'】服务费【'+item.costService+'】'"
                                     :value="item.type">
                                     <span style="float: left">{{ item.typeName }}：电费【{{ item.costElectricity }}】服务费【{{
                                         item.costService }}】</span>
@@ -152,6 +152,7 @@ export default {
             timedata: [
             ],
             stationId: null,
+            staname:'-',
             queryParams: {
                 pricename:null,
                 date: null,
@@ -163,6 +164,7 @@ export default {
     },
     mounted() {
         this.stationId = this.$route.params.id
+        this.checkList=this.$route.params.id?[Number(this.$route.params.id)]:[]
         this.getcharge_price()
         this.getstationList()
     },
@@ -198,14 +200,16 @@ export default {
             stationList().then(response => {
                 console.log(response)
                 this.checkboxGroup1 = response.data
+                let arr = this.checkboxGroup1.filter(f => f.stationId == this.stationId)
+                this.staname = arr[0]?arr[0].name:'-'
             })
         },
         gerprice(e,f){
-            let priceArr = this.pricelist.filter(f => f.type == e)
-            console.log(priceArr,f)
-            console.log({...priceArr[0],...this.timedata[f]})
-            this.timedata[f] = {...priceArr[0],...this.timedata[f]}
-            console.log(this.timedata)
+            // let priceArr = this.pricelist.filter(f => f.type == e)
+            // console.log(priceArr,f)
+            // console.log({...priceArr[0],...this.timedata[f]})
+            // this.timedata[f] = {...priceArr[0],...this.timedata[f],endTime:e.endTime?e.endTime:null,startTime:e.startTime?e.startTime:null}
+            // console.log(this.timedata)
         },
         editprice() {
             let inputtrue = this.timedata.every(f => {
@@ -220,7 +224,11 @@ export default {
                 });
                 return
             }
-            console.log(inputtrue)
+            // let priceArr = this.pricelist.filter(f => f.type == e)
+            // console.log(priceArr,f)
+            // console.log({...priceArr[0],...this.timedata[f]})
+            // this.timedata[f] = {...priceArr[0],...this.timedata[f],endTime:e.endTime?e.endTime:null,startTime:e.startTime?e.startTime:null}
+            // console.log(this.timedata)
             let inputtrue1 = this.timedata.every(e => {
                 return this.time_to_sec(e.endTime) - this.time_to_sec(e.startTime) > 0
             })
@@ -266,6 +274,7 @@ export default {
         },
         editpricefun() {
             // timedata
+
             let that = this
             let pricelist = this.pricelist.map(f => {
                 return {
@@ -277,11 +286,16 @@ export default {
             charge_priceedit(this.pricelist ).then(response => {
             })
             let timedata = this.timedata.map(f => {
+                let priceArr = this.pricelist.filter(d => d.type == f.type)
                 return {
                     ...f,
+                    ...priceArr[0],
                     chargePrice:f.chargePrice?f.chargePrice:f.costElectricity+f.costService,
                     periodTime:f.startTime+'-' + f.endTime,
-                    addtime:new Date().getTime()
+                    addtime:new Date().getTime(),
+                    typeName:this.queryParams.pricename,
+                    validtime:this.queryParams.date,
+                    stationId:this.checkList.join(','),
                 }
             })
             charge_standardedit(timedata ).then(response => {

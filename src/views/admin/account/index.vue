@@ -72,7 +72,7 @@
             <span class="usertitle">账户信息</span>
             <div>
                 <el-row :gutter="20">
-                    <el-col :xs="12" :sm="12" :md="8" :lg="8">
+                    <el-col :xs="12" :sm="12" :md="8" :lg="8" v-if="viewdata.bankName">
                         <div class="useraccbox">
                             <div class="useraccedit">
                                 <img src="../../../assets/images/order/accdel.png" alt="" @click="delfun()">
@@ -95,7 +95,7 @@
                             </div>
                         </div>
                     </el-col>
-                    <el-col :xs="12" :sm="12" :md="8" :lg="8">
+                    <el-col :xs="12" :sm="12" :md="8" :lg="8"  v-if="!viewdata.bankName">
                         <div class="useraccbox" @click="dialogTableVisible = true">
                             <div class="useraccedit" style="height: 16px;">
                             </div>

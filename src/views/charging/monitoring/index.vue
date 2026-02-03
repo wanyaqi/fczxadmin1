@@ -24,7 +24,7 @@
                     <div class="searchboxlist">
                         <span>终端编号</span>
                         <el-select v-model="queryParams.gunId" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in gunlist" :key="index" :label="item.name"
+                            <el-option v-for="(item, index) in gunlist" :key="index" :label="item.code"
                                 :value="item.gunId" />
                         </el-select>
                     </div>
@@ -253,7 +253,22 @@
             <div>
                 <div style="width: 100%; height: 10px"></div>
                 <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="1000">
+                    <el-pagination background layout="prev, pager, next" :total="total">
+                    </el-pagination>
+                </div>
+                <div class="pagination">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
                     </el-pagination>
                 </div>
             </div>
@@ -280,6 +295,7 @@ export default {
             seldayId: 'daterange',
             inputaccount: '',
             radio: 1,
+            total:0,
             dialogTableVisible: false,
             dateRange: '',
             dateRange1: '',
@@ -331,8 +347,8 @@ export default {
         getgunList(){
             let that = this
             gunList({stationId:this.queryParams.stationId}).then(response => {
-                console.log(response)
                 that.gunlist = response.data
+
             })
         },
         //获取电站列表
@@ -348,12 +364,21 @@ export default {
             let that = this
             monitor_list(this.queryParams).then(response => {
                 console.log(response)
-                that.monitorlist = response.data
+                that.monitorlist = response.rows
+                that.total=response.total
             })
             terminaldata(this.queryParams).then(response => {
                 console.log(response)
                 that.monitordatalist = response.data
             })
+        },
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getmonitor_list()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getmonitor_list()
         },
         
     }

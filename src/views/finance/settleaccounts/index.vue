@@ -249,16 +249,16 @@ export default {
             tabledata:[],
             input: '',
             itemlist:[
-                {name:'分润',remark:'分润提示消息',price:0,id:1},
-                {name:'sass费',remark:'sass费提示消息',price:0,id:2},
-                {name:'支付手续费',remark:'支付手续费提示消息',price:0,id:3},
-                {name:'引流抽成',remark:'引流抽成提示消息',price:0,id:4},
-                {name:'其他',remark:'其他提示消息',price:0,id:5},
+                {name:'分润',remark:'分润',price:0,id:1},
+                {name:'sass费',remark:'sass费',price:0,id:2},
+                {name:'支付手续费',remark:'支付手续费',price:0,id:3},
+                {name:'引流抽成',remark:'引流抽成',price:0,id:4},
+                {name:'其他',remark:'其他',price:0,id:5},
             ],
             itemlist1:[
-                {name:'优惠券',remark:'分润提示消息',price:0,id:1},
-                {name:'米豆',remark:'sass费提示消息',price:0,id:2},
-                {name:'会员折扣',remark:'支付手续费提示消息',price:0,id:3}
+                {name:'优惠券',remark:'优惠券',price:0,id:1},
+                {name:'米豆',remark:'米豆',price:0,id:2},
+                {name:'会员折扣',remark:'会员折扣',price:0,id:3}
             ],
             queryParams: {
                 stationId:null,

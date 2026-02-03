@@ -54,7 +54,7 @@
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">电站维度统计表</span>
-                <span class="t2">共计{{tabledatalist.length}}天 合计 1564575.23 元</span>
+                <span class="t2">共计{{tabledatalist.length}}天 合计 {{totalPrice}} 元</span>
             </div>
             <div>
                 <sitecomparisonitem :loadingtype="loading" :tabledata="tabledata" :tabledatalist="tabledatalist"></sitecomparisonitem>
@@ -97,6 +97,7 @@ export default {
             dateRange: '',
             dateRange1: '',
             tabledata:[],
+            totalPrice:0,
             tabledatalist:[],
             loading:false,
             total:0,
@@ -161,7 +162,8 @@ export default {
                 console.log(response)
                 that.loading = false
                 that.total = response.total
-                that.tabledata = response.rows
+                that.totalPrice = response.totalPrice
+                that.tabledata =  [...response.rows,{ ...response.totalList,stationName:'总计'}]
             })
         },
         //获取电站列表
