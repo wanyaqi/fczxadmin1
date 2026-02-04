@@ -31,9 +31,9 @@
                 </el-col>
                 <el-col :span="8">
                     <div class="filtratebox">
-                        <el-button type="primary" size="small">查询</el-button>
-                        <el-button size="small">重置</el-button>
-                        <el-button size="small">导出订单</el-button>
+                        <el-button type="primary" size="small" @click="getstationList">查询</el-button>
+                        <el-button size="small" @click="rushfun">重置</el-button>
+                        <el-button size="small" @click="historyexportfun">导出列表</el-button>
                     </div>
                 </el-col>
             </el-row>
@@ -120,6 +120,19 @@ export default {
                 that.stationlist = response.data
             })
         },
+        historyexportfun(){
+            let that = this
+            this.download('/station/export', this.queryParams, `management_${new Date().getTime()}.xlsx`)
+        },
+        rushfun() {
+            this.queryParams={
+                stationId:null,
+                gunId:null,
+                pageNum:1,
+                pageSize:20,
+            }
+            this.getstationList()
+        },
         //获取电站列表
         getstationList() {
             let that = this
@@ -127,7 +140,7 @@ export default {
                 that.loading = false
                 that.serloading = false
                 that.total = response.total
-                that.tabledata = response.data
+                that.tabledata = response.rows
             })
         },
         

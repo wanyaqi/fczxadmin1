@@ -33,7 +33,7 @@
                     <div class="filtratebox">
                         <el-button type="primary" size="small" @click="getmonitor_list">查询</el-button>
                         <el-button size="small" @click="rushfun">重置</el-button>
-                        <el-button size="small">导出订单</el-button>
+                        <el-button size="small" @click="historyexportfun">导出列表</el-button>
                     </div>
                 </el-col>
             </el-row>
@@ -331,6 +331,11 @@ export default {
                 operateState:0,
             }
             this.getmonitor_list()
+        },
+         //订单导出
+         historyexportfun(){
+            let that = this
+            this.download('/gun/terminal/export', this.queryParams, `terminal_${new Date().getTime()}.xlsx`)
         },
         operateStatefun(e){
             if(e==this.queryParams.operateState) return

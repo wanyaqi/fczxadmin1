@@ -392,7 +392,7 @@ export function stationEdit(data) {
   return request({
     url: '/station/edit',
     method: 'post',
-    params: data
+    data: data
   })
 }
 

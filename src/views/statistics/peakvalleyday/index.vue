@@ -109,6 +109,17 @@ export default {
     },
     
     mounted() {
+        // 获取当前月份第一天
+        let date = new Date();
+        date.setDate(1);
+        let date1 = new Date();
+        date1.setMonth(date1.getMonth() + 1);
+        date1.setDate(0);
+        console.log(this.parseTime(date))
+        console.log(this.parseTime(date1))
+        this.queryParams.startTime = this.parseTime(date).substring(0,10)
+        this.queryParams.endTime = this.parseTime(date1).substring(0,10)
+        this.dateRange=[this.parseTime(date).substring(0,10),this.parseTime(date1).substring(0,10)]
         this.getstationList()
         this.getstatistics()
     },
