@@ -160,7 +160,7 @@ export default {
         //订单导出
         historyexportfun(){
             let that = this
-            this.download('/gun/export', this.queryParams, `terminal_${new Date().getTime()}.xlsx`)
+            this.download('/gun/terminal/export', this.queryParams, `terminal_${new Date().getTime()}.xlsx`)
         },
         handleSizeChange(val) {
             this.queryParams.pageSize = val
