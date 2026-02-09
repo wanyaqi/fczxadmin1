@@ -11,7 +11,7 @@
                     <div class="editname" v-else>
                         <el-input v-model="scope.row.gunName" placeholder="请输入内容"></el-input>
                         <img @click="scope.row.nameinput = !scope.row.nameinput" src="../../../assets/images/order/tran1.png" alt="">
-                        <img @click="scope.row.nameinput = !scope.row.nameinput" src="../../../assets/images/order/tran3.png" alt="">
+                        <img @click="fungunteredit(scope.row,2)" src="../../../assets/images/order/tran3.png" alt="">
                     </div>
                 </template>
             </el-table-column>
@@ -33,7 +33,7 @@
                     <div class="editname" v-else>
                         <el-input v-model="scope.row.power" placeholder="请输入内容"></el-input>
                         <img @click="scope.row.kwinput = !scope.row.kwinput" src="../../../assets/images/order/tran1.png" alt="">
-                        <img @click="scope.row.kwinput = !scope.row.kwinput" src="../../../assets/images/order/tran3.png" alt="">
+                        <img @click="fungunteredit(scope.row,1)" src="../../../assets/images/order/tran3.png" alt="">
                     </div>
                 </template>
             </el-table-column>
@@ -74,6 +74,7 @@
 
 <script>
 
+import { gunteredit } from "@/api/order/index"
 export default {
     name: 'realorder',
     data() {
@@ -112,7 +113,29 @@ export default {
 
     },
     methods: {
-
+        fungunteredit(e,f){
+            gunteredit({gunId:e.gunId,name:e.gunName,power:e.power}).then(response => {
+                console.log(response)
+                if(response.code == 200){
+                    this.$message({
+                        message: response.msg,
+                        type: 'success'
+                    });
+                    if(f == 1){
+                        e.kwinput = !e.kwinput
+                    }else{
+                        e.nameinput = !e.nameinput
+                    }
+                }else{
+                    this.$message({
+                        message: response.msg,
+                        type: 'error'
+                    });
+                }
+                
+           
+            })
+        },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
             let rowBackground = {};
             if (rowIndex == 0) {

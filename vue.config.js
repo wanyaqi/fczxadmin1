@@ -10,7 +10,7 @@ const CompressionPlugin = require('compression-webpack-plugin')
 const name = process.env.VUE_APP_TITLE || '蜂潮智行管理系统' // 网页标题
 
 // const baseUrl = 'http://test.operator.api.sxfczx.com' // 后端接口
-const baseUrl = 'http://192.168.1.40:9094' // 后端接口
+const baseUrl = 'http://192.168.1.27:9094' // 后端接口
 
 const port = process.env.port || process.env.npm_config_port || 80 // 端口
 
@@ -30,27 +30,27 @@ module.exports = {
   productionSourceMap: false,
   transpileDependencies: ['quill'],
   // webpack-dev-server 相关配置
-  devServer: {
-    host: '0.0.0.0',
-    port: port,
-    open: true,
-    proxy: {
-      // detail: https://cli.vuejs.org/config/#devserver-proxy
-      [process.env.VUE_APP_BASE_API]: {
-        target: baseUrl,
-        changeOrigin: true,
-        pathRewrite: {
-          ['^' + process.env.VUE_APP_BASE_API]: ''
-        }
-      },
-      // springdoc proxy
-      '^/v3/api-docs/(.*)': {
-        target: baseUrl,
-        changeOrigin: true
-      }
-    },
-    disableHostCheck: true
-  },
+  // devServer: {
+  //   host: '0.0.0.0',
+  //   port: port,
+  //   open: true,
+  //   proxy: {
+  //     // detail: https://cli.vuejs.org/config/#devserver-proxy
+  //     [process.env.VUE_APP_BASE_API]: {
+  //       target: baseUrl,
+  //       changeOrigin: true,
+  //       pathRewrite: {
+  //         ['^' + process.env.VUE_APP_BASE_API]: ''
+  //       }
+  //     },
+  //     // springdoc proxy
+  //     '^/v3/api-docs/(.*)': {
+  //       target: baseUrl,
+  //       changeOrigin: true
+  //     }
+  //   },
+  //   disableHostCheck: true
+  // },
   css: {
     loaderOptions: {
       sass: {

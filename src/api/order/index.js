@@ -412,4 +412,36 @@ export function terminaldata(data) {
     params: data
   })
 }
+//终端修改
+export function gunteredit(data) {
+  return request({
+    url: '/gun/terminal/edit',
+    method: 'post',
+    data: data
+  })
+}
  
+//员工删除
+
+export function accountuserdel(data) {
+  return request({
+    url: '/account/user/delete',
+    method: 'post',
+    data: data
+  })
+}
+//账号编辑
+export function accountedit(data) {
+  return request({
+    url: '/account/edit',
+    method: 'post',
+    data: data
+  })
+}
+export function accountdelete(data) {
+  return request({
+    url: '/account/delete',
+    method: 'post',
+    data: data
+  })
+}

@@ -45,12 +45,12 @@
                             <div>
                                 <strong>管理员姓名：</strong>
                                 <span>{{viewdata.nickName}}</span>
-                                <img src="../../../assets/images/order/tran2.png" alt="">
+                                <!-- <img src="../../../assets/images/order/tran2.png" alt=""> -->
                             </div>
                             <div style="margin-top: 30px;">
                                 <strong>管理员账号：</strong>
                                 <span>{{viewdata.userName}}</span>
-                                <img src="../../../assets/images/order/tran2.png" alt="">
+                                <!-- <img src="../../../assets/images/order/tran2.png" alt=""> -->
                             </div>
                         </div>
                     </el-col>
@@ -96,7 +96,7 @@
                         </div>
                     </el-col>
                     <el-col :xs="12" :sm="12" :md="8" :lg="8"  v-if="!viewdata.bankName">
-                        <div class="useraccbox" @click="dialogTableVisible = true">
+                        <div class="useraccbox" @click="dialogTableVisible = true" style="cursor: pointer;">
                             <div class="useraccedit" style="height: 16px;">
                             </div>
                             <div class="useraccicon">
@@ -113,7 +113,7 @@
         <div style="padding:0px 20px;">
             <div class="ordernum">
                 <span class="t1">员工管理</span>
-                <span class="t2">共100条信息</span>
+                <span class="t2">共{{total}}条信息</span>
             </div>
             <div>
                 <el-table
@@ -151,29 +151,33 @@
         label="操作">
         <template slot-scope="scope">
         <el-button
-          @click.native.prevent="deleteRow(scope.$index, tableData)"
+          @click.native.prevent="opendetail(scope.row)"
           type="text"
           size="small">
           详情
         </el-button>
         <el-button
-          @click.native.prevent="deleteRow(scope.$index, tableData)"
+          @click.native.prevent="opendetail(scope.row)"
           type="text"
           size="small">
           编辑
         </el-button>
         <el-button
-          @click.native.prevent="deleteRow(scope.$index, tableData)"
+          @click.native.prevent="opendetail(scope.row)"
           type="text"
           size="small">
           修改资料
         </el-button>
-        <el-button
+        <el-popconfirm title="确认删除该账号？" @confirm="deleteRow(scope.row)">
+            <el-button slot="reference" type="text" size="small" style="padding-left: 10px;">删除</el-button>
+        </el-popconfirm>
+
+        <!-- <el-button
           @click.native.prevent="deleteRow(scope.$index, tableData)"
           type="text"
           size="small">
           删除
-        </el-button>
+        </el-button> -->
       </template>
       </el-table-column>
     </el-table>
@@ -189,7 +193,7 @@
                 <div class="infolist">
                     <div class="selecttype">
                         <div class="infoleft">
-                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <!-- <img src="../../../assets/images/order/tx1.png" alt=""> -->
                             <span>开户行名称</span>
                         </div>
                         <div class="inforight">
@@ -201,7 +205,7 @@
                     </div>
                     <div class="selecttype" style="height: 40px;">
                         <div class="infoleft">
-                            <img src="../../../assets/images/order/tx2.png" alt="">
+                            <!-- <img src="../../../assets/images/order/tx2.png" alt=""> -->
                             <span>收款卡号</span>
                         </div>
                         <div class="inforight">
@@ -213,7 +217,7 @@
                     </div>
                     <div class="selecttype" style="height: 40px;">
                         <div class="infoleft">
-                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <!-- <img src="../../../assets/images/order/tx1.png" alt=""> -->
                             <span>预留手机号</span>
                         </div>
                         
@@ -241,12 +245,64 @@
                 </div>
             </div>
 </el-dialog>
+<!-- 员工编辑 -->
+<el-dialog :visible.sync="dialogTableVisible1"  top="calc(50vh - 230px) !important" custom-class="dialogclass" width="510px" :show-close="false">
+            <div slot="title" style="padding-bottom: 20px;">
+                <div  class="diatitle">
+                    <span class="t1">用户信息</span>
+                    <!-- <span class="t2">可提现金额：{{viewdata.balance}}元</span> -->
+                    <img @click="dialogTableVisible1 = false" src="../../../assets/images/order/disclose.png" alt="">
+                </div>
+                <div class="infolist">
+                    <div class="selecttype">
+                        <div class="infoleft">
+                            <!-- <img src="../../../assets/images/order/tx1.png" alt=""> -->
+                            <span>员工账号</span>
+                        </div>
+                        <div class="inforight">
+                            <el-input v-model="ygdata.userName" type="text" placeholder="请输入员工账号">
+                               
+                            </el-input>
+                            <!-- <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span> -->
+                        </div>
+                    </div>
+                    <div class="selecttype" style="height: 40px;">
+                        <div class="infoleft">
+                            <!-- <img src="../../../assets/images/order/tx2.png" alt=""> -->
+                            <span>员工姓名</span>
+                        </div>
+                        <div class="inforight">
+                            <el-input v-model="ygdata.nickName" type="text" placeholder="请输入员工姓名">
+                                
+                            </el-input>
+                            <!-- <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span> -->
+                        </div>
+                    </div>
+                    <div class="selecttype" style="height: 40px;">
+                        <div class="infoleft">
+                            <!-- <img src="../../../assets/images/order/tx1.png" alt=""> -->
+                            <span>状态</span>
+                        </div>
+                        
+                        <div class="inforight">
+                            <el-input v-model="ygdata.status" type="text" placeholder="请输入账号状态">
+                               
+                            </el-input>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn">
+                    <el-button type="primary" size="small" @click="towithdrawsq">确定</el-button>
+                    <el-button size="small"  @click="dialogTableVisible1 = false">取消</el-button>
+                </div>
+            </div>
+</el-dialog>
     </div>
 </template>
 
 <script>
     
-import { account_index,account_userlist } from "@/api/order/index"
+import { account_index,account_userlist,accountuserdel,accountedit,accountdelete } from "@/api/order/index"
 export default {
     name: 'astrict',
     components: {
@@ -254,15 +310,18 @@ export default {
     data() {
         return {
             dialogTableVisible:false,
+            dialogTableVisible1:false,
             form: {
                 desc: '',
                 
             },
+            total:0,
             qudata:{
                 bankName:'',
                 bankCode:'',
                 legalMobile:'',
             },
+            ygdata:{},
             tcquery:{},
             viewdata:{
             },
@@ -289,6 +348,19 @@ export default {
             account_userlist().then(response => {
                 console.log(response)
                 this.tableData = response.rows
+                this.total = response.total
+            })
+        },
+        opendetail(data){
+            this.dialogTableVisible1 = true
+            this.ygdata = data
+        },
+        //删除
+        deleteRow(data){
+            accountuserdel(data).then(response => {
+                console.log(response)
+                this.tableData = response.rows
+                this.total = response.total
             })
         },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
@@ -300,7 +372,38 @@ export default {
         return rowBackground;
         },
         towithdrawsq(){
-
+            accountedit({...this.viewdata,...this.qudata}).then(response => {
+                if(response.code == 200){
+                    this.$message({
+                        message: '修改成功',
+                        type: 'success'
+                    });
+                    this.dialogTableVisible = false
+                    this.getaccount_index()
+                }else{
+                    this.$message({
+                        message: response.msg,
+                        type: 'error'
+                    });
+                }
+            })
+        },
+        accountdel(){
+            accountdelete(this.viewdata).then(response => {
+                if(response.code == 200){
+                    this.$message({
+                        message: '删除成功',
+                        type: 'success'
+                    });
+                    this.dialogTableVisible = false
+                    this.getaccount_index()
+                }else{
+                    this.$message({
+                        message: response.msg,
+                        type: 'error'
+                    });
+                }
+            })
         },
         editfun(){
             this.dialogTableVisible = true
@@ -314,10 +417,7 @@ export default {
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
-          this.$message({
-            type: 'success',
-            message: '删除成功!'
-          });
+          this.accountdel()
         }).catch(() => {
           this.$message({
             type: 'info',
