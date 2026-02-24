@@ -12,7 +12,7 @@
             </el-table-column>
                
             <el-table-column label="设备信息" min-width="140">
-                <template slot-scope="scope">
+                <template>
                     <span>终端总数：45641</span>
                     <span>120kw :123</span>
                     <span>直流：523</span>
@@ -45,7 +45,7 @@
                 </template>
             </el-table-column>
             <el-table-column label="充电次数" min-width="180">
-                <template slot-scope="scope">                      
+                <template>                      
                     <span>分润范围：全部</span>
                     <span>分润模式：服务费分润</span>
                     <span>分润比例：20%</span>
