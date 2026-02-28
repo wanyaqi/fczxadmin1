@@ -271,9 +271,9 @@ export function notice_list(data) {
 //电站列表
 export function station_list(data) {
   return request({
-    url: '/station/list',
-    method: 'post',
-    data: data
+    url: '/station/page/list',
+    method: 'get',
+    params: data
   })
 }
 //编辑电站信息

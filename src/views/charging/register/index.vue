@@ -1,14 +1,14 @@
 
 <template>
     <div class="content">
-        <div class="topflextitle">
-            <div class="titlename">终端管理</div>
+        <!-- <div class="topflextitle">
+            <div class="titlename">终端列表</div>
             <span class="toplable"></span>
             <div class="sybox">
                 <img src="../../../assets/images/syicon.png" alt="">
                 <span>使用指南</span>
             </div>
-        </div>
+        </div> -->
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding:18px 20px;background-color: #ffffff;box-sizing: border-box;">
             <div class="ordernum">

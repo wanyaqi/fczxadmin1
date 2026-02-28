@@ -91,7 +91,7 @@ export default {
             let that = this
             stationList().then(response => {
                 console.log(response)
-                this.checkboxGroup1 = response.data
+                this.checkboxGroup1 = response.rows
                 let arr = this.checkboxGroup1.filter(f => f.stationId == this.stationId)
                 this.staname = arr[0]?arr[0].name:'-'
             })

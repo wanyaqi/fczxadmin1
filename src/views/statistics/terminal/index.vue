@@ -167,7 +167,7 @@ export default {
             let that = this
             stationList().then(response => {
                 console.log(response)
-                that.stationlist = response.data
+                that.stationlist = response.rows
             })
         },
         

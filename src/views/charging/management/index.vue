@@ -31,7 +31,7 @@
                 </el-col>
                 <el-col :span="8">
                     <div class="filtratebox">
-                        <el-button type="primary" size="small" @click="getstationList">查询</el-button>
+                        <el-button type="primary" size="small" @click="getstationList1">查询</el-button>
                         <el-button size="small" @click="rushfun">重置</el-button>
                         <el-button size="small" @click="historyexportfun">导出列表</el-button>
                     </div>
@@ -69,7 +69,7 @@
 </template>
 
 <script>
-import { stationList ,gunList} from "@/api/order/index"
+import { stationList ,gunList,station_list} from "@/api/order/index"
 import managementitem from '../components/managementitem'
 export default {
     name: 'period',
@@ -104,7 +104,7 @@ export default {
 
     },
     mounted() {
-        this.getstationList()
+        this.getstationList1()
         this.getgunList()
         this.getstationList2()
     },
@@ -117,7 +117,7 @@ export default {
             let that = this
             stationList().then(response => {
                 console.log(response)
-                that.stationlist = response.data
+                that.stationlist = response.rows
             })
         },
         historyexportfun(){
@@ -131,30 +131,20 @@ export default {
                 pageNum:1,
                 pageSize:20,
             }
-            this.getstationList()
-        },
-        //获取电站列表
-        getstationList() {
-            let that = this
-            stationList(this.queryParams).then(response => {
-                that.loading = false
-                that.serloading = false
-                that.total = response.total
-                that.tabledata = response.rows
-            })
+            this.getstationList1()
         },
         
         //获取电站列表
         getstationList1() {
             let that = this
-            stationList(this.queryParams).then(response => {
+            station_list(this.queryParams).then(response => {
                 console.log(response)
                 that.tabledata=[]
                 console.log(response)
                 that.loading = false
                 that.serloading = false
                 that.total = response.total
-                that.tabledata = response.data
+                that.tabledata = response.rows
             })
         },
         //获取电枪列表

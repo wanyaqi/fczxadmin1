@@ -227,7 +227,7 @@ export default {
             let that = this
             stationList().then(response => {
                 console.log(response)
-                that.cities = response.data
+                that.cities = response.rows
                 this.handleCheckAllChange(true)
             })
         },
