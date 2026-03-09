@@ -13,16 +13,22 @@
       <span>电话咨询</span>
       <div class="flexbox" v-show="showkf">
         <div class="flexkf">
-        <span class="t1">平台客服</span>
+        <span class="t1">电话咨询</span>
         <span class="t2">7*24小时服务</span>
-        <span class="t3">0355 2033755</span>
+        <span class="t3">0355-2033755</span>
       </div>
       </div>
     </div>
-    <div class="listbox">
+    <div class="listbox"  @mouseenter="showapp = true" @mouseleave="showapp = false">
       <img src="../../../assets/images/flex3.png" alt="">
       <span>APP</span>
+      
+      <div class="flexbox" v-show="showapp">
+        <div class="flexkf" style="padding: 0px;width: 131px;height: 131px;padding-top: 12px;">
+        <img class="t6" src="../../../assets/images/appdown.png" alt="">
+      </div>
     </div>
+  </div>
   </div>
   </div>
 </template>
@@ -40,7 +46,8 @@ export default {
   },
   data() {
     return {
-      showkf: false
+      showkf: false,
+      showapp:false
     }
   },
 }
@@ -113,6 +120,10 @@ line-height: 35px;
       font-weight: 500;
 font-size: 16px;
 color: #333333;
+    }
+    .t6{
+      width: 106px;
+      height: 106px;
     }
     :before{
         content: "";

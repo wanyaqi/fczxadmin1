@@ -99,6 +99,47 @@
         </div>
       </el-col>
     </el-row>
+    <div>
+        <div class="boxlist" style="height: auto;">
+          <div class="titleboxlist">
+            <span class="t1">月度渠道电量排行</span>
+          </div>
+          <el-row :gutter="10">
+            <el-col :xs="24" :sm="24" :md="24" :lg="16">
+              <div class="echart" id="mychart11" :style="myChartStyle"></div>
+            </el-col>
+            <el-col :xs="24" :sm="24" :md="24" :lg="8">
+              <div style="width: 100%;padding:0px 20px;box-sizing: border-box;">
+                <div class="toptitle">
+                  <strong class="t1">渠道</strong>
+                  <strong class="t2">电量/度</strong>
+                  <strong class="t3">占比</strong>
+                </div>
+                <div>
+                  <div class="listboxinfo">
+                    <span class="t4">1</span>
+                    <span class="t1">星星充电-微信</span>
+                    <span class="t2">5.11KW</span>
+                    <span class="t3">55%</span>
+                  </div>
+                  <div class="listboxinfo">
+                    <span class="t4">2</span>
+                    <span class="t1">星星充电-微信</span>
+                    <span class="t2">5.11KW</span>
+                    <span class="t3">55%</span>
+                  </div>
+                  <div class="listboxinfo">
+                    <span class="t4">3</span>
+                    <span class="t1">星星充电-微信</span>
+                    <span class="t2">5.11KW</span>
+                    <span class="t3">55%</span>
+                  </div>
+                </div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+      </div>
     <el-row :gutter="10">
       <el-col  :span="24">
         <div class="boxlist" style="height: auto;">
@@ -144,6 +185,7 @@
 import { home_index,stationList } from "@/api/order/index"
 import chargedata from './components/chargedata'
 import chargeechart from './components/chargeechart'
+import * as echarts from "echarts";
 export default {
   name: "Index",
   components: {
@@ -154,6 +196,8 @@ export default {
     return {
       checkList:['全部电站'],
       isIndeterminate:true,
+      myChart:{},
+      myChartStyle: { float: "left", width: "100%", height: "500px" },
       homeindex:{
         zhiLiuList:{},
         jiaoLiuList:{},
@@ -177,6 +221,7 @@ export default {
   },
   mounted() {
     this.getstationList()
+    this.initEcharts()
     // this.gethome_index()
   },
   methods: {
@@ -247,6 +292,75 @@ export default {
         
         this.gethome_index()
       },
+      
+    initEcharts() {
+      let that = this
+      // 饼图
+      const option = {
+        title: {
+    text: ''
+  },
+  tooltip: {
+    trigger: 'axis'
+  },
+  legend: {
+    data: ['Email', 'Union Ads', 'Video Ads', 'Direct', 'Search Engine']
+  },
+  grid: {
+    left: '3%',
+    right: '1%',
+    bottom: '4%',
+    containLabel: true
+  },
+  xAxis: {
+    type: 'category',
+    boundaryGap: false,
+    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  yAxis: {
+    type: 'value'
+  },
+  series: [
+    {
+      name: 'Email',
+      type: 'line',
+      stack: 'Total',
+      data: [120, 132, 101, 134, 90, 230, 210]
+    },
+    {
+      name: 'Union Ads',
+      type: 'line',
+      stack: 'Total',
+      data: [220, 182, 191, 234, 290, 330, 310]
+    },
+    {
+      name: 'Video Ads',
+      type: 'line',
+      stack: 'Total',
+      data: [150, 232, 201, 154, 190, 330, 410]
+    },
+    {
+      name: 'Direct',
+      type: 'line',
+      stack: 'Total',
+      data: [320, 332, 301, 334, 390, 330, 320]
+    },
+    {
+      name: 'Search Engine',
+      type: 'line',
+      stack: 'Total',
+      data: [820, 932, 901, 934, 1290, 1330, 1320]
+    }
+  ]
+      };
+      console.log(this.seriesData);
+      this.myChart = echarts.init(document.getElementById("mychart11"));
+      this.myChart.setOption(option);
+      //随着屏幕大小调节图表
+      window.addEventListener("resize", () => {
+        this.myChart.resize();
+      });
+    },
     tableRowClassName({ row, column, rowIndex, columnIndex }) {
       let rowBackground = {};
       rowBackground.background = "#f5f5f5";
@@ -263,6 +377,46 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.listboxinfo,.toptitle{
+  margin-bottom: 26px;
+  width: 100%;
+  display: flex;
+  padding-left: 28px;
+  strong{
+    font-size: 16px;
+    color: #000000;
+    font-weight: 500;
+  }
+  span{
+    font-size: 14px;
+    display: block;
+    font-weight: 500;
+    line-height: 28px;
+  }
+  .t1{
+    flex: 1;
+  }
+  .t2{
+    display: block;
+    width: 70px;
+  }
+  .t3{
+    display: block;
+    width: 60px;
+    text-align: right;
+  }
+  .t4{
+    width: 28px;
+    text-align: center;
+    font-weight: 700;
+    color: #000;
+  }
+}
+.listboxinfo{
+  padding-left: 0px;
+  margin-bottom: 0px;
+  margin: 8px 0px;
+}
 .home {
   background: #f5f5f5;
   padding: 0px 0px;
