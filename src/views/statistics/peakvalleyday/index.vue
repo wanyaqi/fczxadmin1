@@ -115,8 +115,6 @@ export default {
         let date1 = new Date();
         date1.setMonth(date1.getMonth() + 1);
         date1.setDate(0);
-        console.log(this.parseTime(date))
-        console.log(this.parseTime(date1))
         this.queryParams.startTime = this.parseTime(date).substring(0,10)
         this.queryParams.endTime = this.parseTime(date1).substring(0,10)
         this.dateRange=[this.parseTime(date).substring(0,10),this.parseTime(date1).substring(0,10)]
@@ -151,9 +149,9 @@ export default {
             this.loading = true
             let that = this
             statistics_peakDayStatistics(this.queryParams).then(response => {
-                console.log(response)
+                
                 that.tabledata=[]
-                console.log(response)
+                
                 that.loading = false
                 that.totalPrice = response.totalPrice
                 that.total = response.total
@@ -164,12 +162,12 @@ export default {
         getstationList(){
             let that = this
             stationList().then(response => {
-                console.log(response)
+                
                 that.stationlist = response.rows
             })
         },
         paytimefun(val){
-            console.log(val)
+            
             if(val){
                 this.queryParams.startTime = val[0]
                 this.queryParams.endTime = val[1]

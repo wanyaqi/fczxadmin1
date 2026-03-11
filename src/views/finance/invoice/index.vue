@@ -302,7 +302,6 @@ export default {
       return true
     },
     handleUploadSuccess(res, file) {
-        console.log(res)
       // 如果上传成功
       if (res.code == 200) {
         this.fullName = res.data.fullName
@@ -314,7 +313,6 @@ export default {
       this.$message.error("发票上传失败")
     },
         openInvoice(e){
-            console.log(e)
             this.invoiceitemdata = e
             this.dialogTableVisible = true
         },
@@ -347,7 +345,7 @@ export default {
             this.getplalist()
         },
         listtimefun(val){
-            console.log(val)
+            
             if(val){
                 this.queryParams.startTime = val[0]
                 this.queryParams.endTime = val[1]

@@ -397,7 +397,6 @@ import { chargeOrderDetail } from "@/api/order/index"
     computed: {},
     mounted() {
         let id = this.$route.params&&this.$route.params.id
-        console.log(id)
         this.getoderdetail(id)
         // chargeOrderDetail
     },
@@ -405,7 +404,7 @@ import { chargeOrderDetail } from "@/api/order/index"
         getoderdetail(e){
             let that = this
             chargeOrderDetail({chargeOrderId:e}).then(response => {
-                console.log(response)
+                
                 this.orderdetail = response.data
                 this.datatime = response.data.time
                 this.data1 = response.data.xuQiuVoltage

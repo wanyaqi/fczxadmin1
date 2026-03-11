@@ -211,14 +211,14 @@ export default {
         getbusheader(){
             let that = this
             busheader(this.queryParams).then(response => {
-                console.log(response)
+                
                 this.topview = response.data
             })
         },     
         getbustop(){
             let that = this
             bustop(this.queryParams).then(response => {
-                console.log(response)
+                
                 this.list[0].listchil = response.data.channel
                 this.list[1].listchil = response.data.degreeCount
                 this.list[2].listchil = response.data.degreeRank
@@ -230,9 +230,9 @@ export default {
             this.loading = true
             let that = this
             buslist(this.queryParams).then(response => {
-                console.log(response)
+                
                 that.tabledata=[]
-                console.log(response)
+                
                 that.loading = false
                 that.total = response.total
                 that.tabledata = response.rows
@@ -242,13 +242,13 @@ export default {
         getstationList(){
             let that = this
             stationList().then(response => {
-                console.log(response)
+                
                 that.stationlist = response.rows
             })
         },
         
         paytimefun(val){
-            console.log(val)
+            
             if(val){
                 this.queryParams.startTime = val[0]
                 this.queryParams.endTime = val[1]

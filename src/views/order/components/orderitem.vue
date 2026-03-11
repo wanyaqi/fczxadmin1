@@ -127,7 +127,7 @@
                         </div>
                         <div>
                             <strong>订单折扣：</strong>
-                            <span>{{ scope.row.rvalue?'+'+scope.row.rvalue+'%':'-' }}</span>
+                            <span>{{ scope.row.rvalue?scope.row.rvalue==100?'无折扣':scope.row.rvalue+'%':'-' }}</span>
                         </div>
                         <div>
                             <strong>支付时间：</strong>
@@ -182,7 +182,6 @@ export default {
     },
     mounted() {
         this.$nextTick(() => {
-            console.log(this.tabledata.length)
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
             this.tableAotoHeight = windowHeight - 206
         },100)

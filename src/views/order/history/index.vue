@@ -300,7 +300,7 @@ export default {
         gethistorystatistics(){
             let that = this
             historystatistics(this.queryParams).then(response => {
-                console.log(response)
+                
                 this.dataNum = response.data
             })
         },
@@ -308,16 +308,15 @@ export default {
         getcompanyList(){
             let that = this
             companyList().then(response => {
-                console.log(response)
+                
                 that.companylist = response.data
             })
         },
         //获取电枪列表
         getgunList(){
-            console.log(1111)
             let that = this
             gunList({stationId:this.queryParams.stationId}).then(response => {
-                console.log(response)
+                
                 that.gunlist = response.data
                 if(this.$route.query.gunName){
             this.queryParams.gunName = this.$route.query.gunName
@@ -328,7 +327,7 @@ export default {
         getstationList(){
             let that = this
             stationList().then(response => {
-                console.log(response)
+                
                 that.stationlist = response.rows
                 
                 if(this.$route.query.stationId){
@@ -350,7 +349,7 @@ export default {
         this.loading = true
         historyList(this.queryParams).then(response => {
             that.tabledata=[]
-            console.log(response)
+            
             that.loading = false
             that.serloading = false
             that.total = response.total
@@ -373,7 +372,7 @@ export default {
             this.getList()
         },
         paytimefun(val){
-            console.log(val)
+            
             if(val){
                 this.queryParams.payStartTime = val[0]
                 this.queryParams.payEndTime = val[1]
@@ -391,7 +390,7 @@ export default {
                 this.queryParams.endEndTime = null
             }
             
-            console.log(val)
+            
         }
     }
 }

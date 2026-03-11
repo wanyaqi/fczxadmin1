@@ -107,7 +107,7 @@ export default {
 
         this.$nextTick(() => {
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-            console.log(windowHeight)
+            
             this.tableAotoHeight = windowHeight - 206
         })
 
@@ -115,7 +115,7 @@ export default {
     methods: {
         fungunteredit(e,f){
             gunteredit({gunId:e.gunId,name:e.gunName,power:e.power}).then(response => {
-                console.log(response)
+                
                 if(response.code == 200){
                     this.$message({
                         message: response.msg,
@@ -149,7 +149,6 @@ export default {
         },
         
         deleteRow(rows) {
-            console.log(rows)
             this.$router.push({ path: "/order/history", query: {stationId: rows.stationId, stationName: rows.stationName, gunName: rows.gunName, gunCode: rows.gunCode} });
         },
     }

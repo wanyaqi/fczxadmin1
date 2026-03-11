@@ -360,7 +360,7 @@ export default {
         getstationList() {
             let that = this
             stationList().then(response => {
-                console.log(response)
+                
                 that.stationlist = response.rows
             })
         },
@@ -368,12 +368,12 @@ export default {
         getmonitor_list() {
             let that = this
             monitor_list(this.queryParams).then(response => {
-                console.log(response)
+                
                 that.monitorlist = response.rows
                 that.total=response.total
             })
             terminaldata(this.queryParams).then(response => {
-                console.log(response)
+                
                 that.monitordatalist = response.data
             })
         },

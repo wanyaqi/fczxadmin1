@@ -96,7 +96,7 @@ export default {
         getnotice_list(){
             let that = this
             notice_list(this.queryParams).then(response => {
-                console.log(response)
+                
                 this.tableData = response.rows
                 this.total = response.total
             })
@@ -107,7 +107,7 @@ export default {
             this.getnotice_list()
         },
         getchange(val){
-            console.log(val)
+            
             if(val){
                 this.queryParams.isRead = 0
                 this.queryParams.pageNum = 1

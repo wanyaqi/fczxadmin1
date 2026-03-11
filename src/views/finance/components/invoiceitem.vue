@@ -156,7 +156,7 @@ export default {
     },
     mounted() {
         this.$nextTick(() => {
-            console.log(this.tabledata.length)
+            
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
             this.tableAotoHeight = windowHeight - 206
         }, 100)
@@ -171,7 +171,6 @@ export default {
             return rowBackground;
         },
         deleteRow(e){
-            console.log(e)
             this.$emit('openInvoice', e);
 
         },
@@ -180,7 +179,6 @@ export default {
                 await navigator.clipboard.writeText(text);
                 this.$modal.msgSuccess("复制成功");
             } catch (err) {
-                console.log('复制失败', err);
                 this.$modal.msgError("复制失败");
             }
         }

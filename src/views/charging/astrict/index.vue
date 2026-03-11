@@ -137,7 +137,7 @@ export default {
     },
     handleRemove(file, fileList) {
         this.fileList = fileList
-      console.log(file, fileList)
+      
     },
     handleUploadError(err, file, fileList) {
         this.fileList = fileList

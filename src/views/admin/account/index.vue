@@ -339,14 +339,14 @@ export default {
         getaccount_index(){
             let that = this
             account_index().then(response => {
-                console.log(response)
+                
                 this.viewdata = response.data
             })
         },
         getaccount_userlist(){
             let that = this
             account_userlist().then(response => {
-                console.log(response)
+                
                 this.tableData = response.rows
                 this.total = response.total
             })
@@ -358,7 +358,7 @@ export default {
         //删除
         deleteRow(data){
             accountuserdel(data).then(response => {
-                console.log(response)
+                
                 this.tableData = response.rows
                 this.total = response.total
             })

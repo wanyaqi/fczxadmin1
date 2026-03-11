@@ -231,7 +231,7 @@ export default {
         getrealorderstatistics(){
             let that = this
             realorderstatistics(this.queryParams).then(response => {
-                console.log(response)
+                
                 this.dataNum = response.data
             })
         },
@@ -239,7 +239,7 @@ export default {
         getcompanyList(){
             let that = this
             companyList().then(response => {
-                console.log(response)
+                
                 that.companylist = response.data
             })
         },
@@ -247,7 +247,7 @@ export default {
         getgunList(){
             let that = this
             gunList().then(response => {
-                console.log(response)
+                
                 that.gunlist = response.data
             })
         },
@@ -255,7 +255,7 @@ export default {
         getstationList(){
             let that = this
             stationList().then(response => {
-                console.log(response)
+                
                 that.stationlist = response.rows
             })
         },
@@ -272,7 +272,7 @@ export default {
         this.loading = true
         stationorderlist(this.queryParams).then(response => {
             that.tabledata=[]
-            console.log(response)
+            
             that.loading = false
             that.serloading = false
             that.total = response.total

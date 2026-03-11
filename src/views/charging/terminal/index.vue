@@ -133,7 +133,7 @@ export default {
         getstationList() {
             let that = this
             stationList().then(response => {
-                console.log(response)
+                
                 that.stationlist = response.rows
             })
         },
@@ -143,7 +143,7 @@ export default {
             this.loading = true
             terminal_list(this.queryParams).then(response => {
                 that.tabledata=[]
-            console.log(response)
+            
             let arrdata = response.rows.map(item => {
                 return {
                     ...item,

@@ -116,7 +116,7 @@ export default {
         getstationList2(){
             let that = this
             stationList().then(response => {
-                console.log(response)
+                
                 that.stationlist = response.rows
             })
         },
@@ -138,9 +138,9 @@ export default {
         getstationList1() {
             let that = this
             station_list(this.queryParams).then(response => {
-                console.log(response)
+                
                 that.tabledata=[]
-                console.log(response)
+                
                 that.loading = false
                 that.serloading = false
                 that.total = response.total
@@ -151,7 +151,7 @@ export default {
         getgunList(){
             let that = this
             gunList({stationId:this.queryParams.stationId}).then(response => {
-                console.log(response)
+                
                 that.gunlist = response.data
             })
         },

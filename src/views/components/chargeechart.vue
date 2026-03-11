@@ -156,7 +156,7 @@ export default {
           }
         ]
       };
-      console.log(this.seriesData);
+      
       this.myChart = echarts.init(document.getElementById("mychart"));
       this.myChart.setOption(option);
       //随着屏幕大小调节图表

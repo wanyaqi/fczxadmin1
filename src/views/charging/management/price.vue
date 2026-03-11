@@ -60,8 +60,6 @@ export default {
 
     },
     mounted() {
-        console.log(45645645)
-        console.log()
         this.stationId = this.$route.params.id
         // this.getcharge_price()
         this.getcharge_list()
@@ -76,21 +74,21 @@ export default {
         getcharge_price() {
             let that = this
             charge_price({stationId:this.stationId,pageNum: 1,pageSize: 30}).then(response => {
-                console.log(response)
+                
                 that.pricelist = response.rows
             })
         },
         getcharge_list() {
             let that = this
             charge_list({stationId:this.stationId,pageNum: 1,pageSize: 30}).then(response => {
-                console.log(response)
+                
                 that.pricelist = response.rows
             })
         },
         getstationList() {
             let that = this
             stationList().then(response => {
-                console.log(response)
+                
                 this.checkboxGroup1 = response.rows
                 let arr = this.checkboxGroup1.filter(f => f.stationId == this.stationId)
                 this.staname = arr[0]?arr[0].name:'-'

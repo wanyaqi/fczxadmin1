@@ -56,7 +56,7 @@ export default {
         
         this.$nextTick(() => {
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-                console.log(windowHeight)
+                
                 this.tableAotoHeight = windowHeight - 206
         })
        

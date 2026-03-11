@@ -299,7 +299,7 @@ export default {
         getstatics(){
             let that = this
             plastatics(this.queryParams).then(response => {
-                console.log(response)
+                
                 if(response.code == 200){
                     this.staticsData = response.data
                     this.itemlist1[0].price = response.data.discountAmount
@@ -352,7 +352,7 @@ export default {
         getstationList(){
             let that = this
             stationList().then(response => {
-                console.log(response)                
+                                
                 that.stationlist = response.rows
             })
         },
@@ -376,7 +376,7 @@ export default {
             this.getplalist()
         },
         listtimefun(val){
-            console.log(val)
+            
             if(val){
                 this.querylistParams.startTime = val[0]
                 this.querylistParams.endTime = val[1]
@@ -386,7 +386,7 @@ export default {
             }
         },
         jstimefun(val){
-            console.log(val)
+            
             if(val){
                 this.queryParams.startTime = val[0]
                 this.queryParams.endTime = val[1]

@@ -230,7 +230,6 @@ export default {
     },
     //不同时间段
     getdateFun(e){
-      console.log(e)
       if(e){
         this.queryParams.timeType = e
       }
@@ -252,10 +251,9 @@ export default {
                 this.queryParams.stationId = this.checkedCities.join(',')
             }
             home_index(this.queryParams).then(response => {
-              console.log('1111111111111')
-                console.log(response)
+                
                 this.homeindex = response.data
-                console.log(this.homeindex)
+                // console.log(this.homeindex)
                 this.tableData = response.data.stationRankingList
                 this.chargedata1[0].number = this.homeindex.zhiLiuList.chargingGunNumber
                 this.chargedata1[1].number = this.homeindex.zhiLiuList.idleGunNumber
@@ -271,13 +269,13 @@ export default {
         getstationList(){
             let that = this
             stationList().then(response => {
-                console.log(response)
+                
                 that.cities = response.rows
                 this.handleCheckAllChange(true)
             })
         },
         handleCheckAllChange(val) {
-          console.log(val)
+          
           let list = this.cities.map(item => {
             return item.stationId
           })
@@ -341,7 +339,7 @@ export default {
     }
   ]
       };
-      console.log(this.seriesData);
+      
       this.myChart = echarts.init(document.getElementById("mychart11"));
       this.myChart.setOption(option);
       //随着屏幕大小调节图表

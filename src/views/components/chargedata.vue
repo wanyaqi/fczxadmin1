@@ -223,7 +223,7 @@ export default {
                     }
                 ]
             };
-            console.log(this.seriesData);
+            
             this.mychart3 = echarts.init(document.getElementById("mychart3"));
             this.mychart3.setOption(option);
             //随着屏幕大小调节图表
@@ -285,7 +285,7 @@ export default {
                     }
                 ]
             };
-            console.log(this.seriesData);
+            
             this.mychart4 = echarts.init(document.getElementById("mychart4"));
             this.mychart4.setOption(option);
             //随着屏幕大小调节图表

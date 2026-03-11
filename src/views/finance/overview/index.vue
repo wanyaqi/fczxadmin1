@@ -302,7 +302,7 @@ export default {
                 return
             }
             withdrawsq(this.tcquery).then(response => {
-                console.log(response)
+                
                 if(response.code == 200){
                     this.$modal.msgSuccess("申请成功");
                     this.dialogTableVisible = false
@@ -313,7 +313,6 @@ export default {
             })
         },
         moneyblur(){
-            console.log(this.tcquery.withdrawalType)
             if(this.tcquery.withdrawalType == 1){
                 return
             }
@@ -328,7 +327,7 @@ export default {
         getfinanceData(){
             let that = this
             financeData(this.queryParams).then(response => {
-                console.log(response)
+                
                 this.viewdata = response.data
             })
         },

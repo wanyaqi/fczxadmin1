@@ -108,7 +108,7 @@ export default {
     mounted() {
         this.$nextTick(() => {
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-                console.log(windowHeight)
+                
                 this.tableAotoHeight = windowHeight - 206
         })
     },
@@ -123,17 +123,15 @@ export default {
         return rowBackground;
         },
         getstation_edit(e,f) {
-            console.log(e)
             let that = this
             station_edit({stationId:e,operateState: f}).then(response => {
-                console.log(response)
+                
             })
         },
         getstation_edit1(e,f) {
-            console.log(e,f)
             let that = this
             station_edit({stationId:e,appIsShow: f}).then(response => {
-                console.log(response)
+                
             })
         },
     }

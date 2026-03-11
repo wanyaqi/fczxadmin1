@@ -131,7 +131,7 @@ export default {
     },
     mounted() {
         this.$nextTick(() => {
-            console.log(this.tabledata.length)
+            
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
             this.tableAotoHeight = windowHeight - 206
         },100)

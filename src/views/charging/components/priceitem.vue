@@ -114,7 +114,7 @@ export default {
         this.stationId = this.$route.params.id
         this.$nextTick(() => {
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-            console.log(windowHeight)
+            
             this.tableAotoHeight = windowHeight - 206
         })
 

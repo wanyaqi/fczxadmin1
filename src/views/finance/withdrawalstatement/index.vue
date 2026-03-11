@@ -193,7 +193,7 @@ export default {
             let that = this
             withdrawlist(this.queryParams).then(response => {
                 that.tabledata=[]
-                console.log(response)
+                
                 that.loading = false
                 that.serloading = false
                 that.total = response.total
@@ -203,13 +203,13 @@ export default {
         getstatics(){
             let that = this
             withdrawStatics(this.queryParams).then(response => {
-                console.log(response)
+                
                 this.staticsData = response.data
             })
         },
         
         timefun(val){
-            console.log(val)
+            
             if(val){
                 this.queryParams.startTime = val[0]
                 this.queryParams.endTime = val[1]

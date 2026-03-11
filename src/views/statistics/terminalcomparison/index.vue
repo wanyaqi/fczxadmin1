@@ -157,9 +157,7 @@ export default {
                
             })
             statistics_gunCompareStatistics(this.queryParams).then(response => {
-                console.log(response)
                 that.tabledata=[]
-                console.log(response)
                 that.loading = false
                 that.total = response.total
                 that.totalPrice = response.totalPrice
@@ -170,12 +168,10 @@ export default {
         getstationList(){
             let that = this
             stationList().then(response => {
-                console.log(response)
                 that.stationlist = response.rows
             })
         },
         paytimefun(val){
-            console.log(val)
             if(val){
                 this.queryParams.startTime = val[0]
                 this.queryParams.endTime = val[1]

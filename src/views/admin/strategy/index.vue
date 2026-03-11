@@ -72,7 +72,7 @@ export default {
             let that = this
             notice_list(this.queryParams).then(response => {
                 this.tableData = response.rows
-                console.log(this.tableData)
+                // console.log(this.tableData)
             })
         },
     }
