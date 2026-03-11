@@ -1,7 +1,7 @@
 {
   "name": "ruoyi",
   "version": "3.9.0",
-  "description": "蜂潮智行管理系统",
+  "description": "蜂潮智行商家管理系统",
   "author": "蜂潮智行",
   "license": "MIT",
   "scripts": {

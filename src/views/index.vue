@@ -124,15 +124,15 @@
                   </div>
                   <div class="listboxinfo">
                     <span class="t4">2</span>
-                    <span class="t1">星星充电-微信</span>
-                    <span class="t2">5.11KW</span>
-                    <span class="t3">55%</span>
+                    <span class="t1">星星充电-APP</span>
+                    <span class="t2">2.82KW</span>
+                    <span class="t3">28.64%</span>
                   </div>
                   <div class="listboxinfo">
                     <span class="t4">3</span>
-                    <span class="t1">星星充电-微信</span>
-                    <span class="t2">5.11KW</span>
-                    <span class="t3">55%</span>
+                    <span class="t1">山西即刻行新能源科技有限公司</span>
+                    <span class="t2">9600KW</span>
+                    <span class="t3">30%</span>
                   </div>
                 </div>
               </div>
@@ -304,7 +304,7 @@ export default {
     trigger: 'axis'
   },
   legend: {
-    data: ['Email', 'Union Ads', 'Video Ads', 'Direct', 'Search Engine']
+    data: ['星星充用-微信', '山西即刻行新能源科技有限公司', '星星充甩-APP']
   },
   grid: {
     left: '3%',
@@ -315,41 +315,29 @@ export default {
   xAxis: {
     type: 'category',
     boundaryGap: false,
-    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    data: ['3-05', '3-06', '3-07', '3-08', '3-09', '3-10', '3-11']
   },
   yAxis: {
     type: 'value'
   },
   series: [
     {
-      name: 'Email',
+      name: '星星充用-微信',
       type: 'line',
       stack: 'Total',
       data: [120, 132, 101, 134, 90, 230, 210]
     },
     {
-      name: 'Union Ads',
+      name: '山西即刻行新能源科技有限公司',
       type: 'line',
       stack: 'Total',
       data: [220, 182, 191, 234, 290, 330, 310]
     },
     {
-      name: 'Video Ads',
+      name: '星星充甩-APP',
       type: 'line',
       stack: 'Total',
       data: [150, 232, 201, 154, 190, 330, 410]
-    },
-    {
-      name: 'Direct',
-      type: 'line',
-      stack: 'Total',
-      data: [320, 332, 301, 334, 390, 330, 320]
-    },
-    {
-      name: 'Search Engine',
-      type: 'line',
-      stack: 'Total',
-      data: [820, 932, 901, 934, 1290, 1330, 1320]
     }
   ]
       };

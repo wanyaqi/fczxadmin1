@@ -127,7 +127,7 @@
                         </div>
                         <div>
                             <strong>订单折扣：</strong>
-                            <span>{{ scope.row.rValue?'+'+scope.row.rValue+'折':'-' }}</span>
+                            <span>{{ scope.row.rvalue?'+'+scope.row.rvalue+'%':'-' }}</span>
                         </div>
                         <div>
                             <strong>支付时间：</strong>
