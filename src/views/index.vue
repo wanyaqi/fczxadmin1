@@ -18,10 +18,10 @@
     </el-row>
     <el-row :gutter="10">
       <el-col :xs="24" :sm="24" :md="24" :lg="16">
-        <chargedata :homeData="homeindex" @getdateFun="getdateFun"></chargedata>
+        <chargedata :homeData="homeindex" @getdateFun="getdateFun" ref="chargedata"></chargedata>
       </el-col>
       <el-col :xs="24" :sm="24" :md="24" :lg="8">
-        <chargeechart :homeData="homeindex"></chargeechart>
+        <chargeechart :homeData="homeindex" ref="chargeechart"></chargeechart>
       </el-col>
     </el-row>
     <el-row :gutter="10">
@@ -86,7 +86,7 @@
                 <span>累计提现（元）</span>
                 <span>提现手续费（元）<el-tooltip 
                                  placement="top">
-                                <div slot="content">提现手续费（元）</div>
+                                <div slot="content">平台需收取提现手续费10元/笔。</div>
                                 <i class="el-icon-question" style="color: #F56D1C;"></i>
                             </el-tooltip></span>
               </div>
@@ -118,21 +118,27 @@
                 <div>
                   <div class="listboxinfo">
                     <span class="t4">1</span>
-                    <span class="t1">星星充电-微信</span>
+                    <span class="t1">蜂潮智行-APP</span>
                     <span class="t2">5.11KW</span>
                     <span class="t3">55%</span>
                   </div>
                   <div class="listboxinfo">
                     <span class="t4">2</span>
-                    <span class="t1">星星充电-APP</span>
+                    <span class="t1">蜂潮智行-小程序</span>
                     <span class="t2">2.82KW</span>
                     <span class="t3">28.64%</span>
                   </div>
                   <div class="listboxinfo">
                     <span class="t4">3</span>
-                    <span class="t1">山西即刻行新能源科技有限公司</span>
+                    <span class="t1">星星充电-APP</span>
                     <span class="t2">9600KW</span>
                     <span class="t3">30%</span>
+                  </div>
+                  <div class="listboxinfo">
+                    <span class="t4">4</span>
+                    <span class="t1">星星充电-小程序</span>
+                    <span class="t2">6600KW</span>
+                    <span class="t3">28%</span>
                   </div>
                 </div>
               </div>
@@ -197,7 +203,7 @@ export default {
       checkList:['全部电站'],
       isIndeterminate:true,
       myChart:{},
-      myChartStyle: { float: "left", width: "100%", height: "500px" },
+      myChartStyle: { float: "left", width: "100%", height: "300px" },
       homeindex:{
         zhiLiuList:{},
         jiaoLiuList:{},
@@ -240,7 +246,7 @@ export default {
       this.$router.push({ path: "/charging/monitoring"});
     },
     tosettleaccounts(){
-      this.$router.push({ path: "/finance/settleaccounts"});
+      this.$router.push({ path: "/finance/overview", query: {showview: 1,}});
     },
     
     gethome_index(){
@@ -251,8 +257,11 @@ export default {
                 this.queryParams.stationId = this.checkedCities.join(',')
             }
             home_index(this.queryParams).then(response => {
-                
                 this.homeindex = response.data
+                // console.log()
+                this.$refs.chargeechart.initEcharts(response.data)
+                this.$refs.chargedata.initEcharts(response.data)
+                this.$refs.chargedata.initEcharts1(response.data)
                 // console.log(this.homeindex)
                 this.tableData = response.data.stationRankingList
                 this.chargedata1[0].number = this.homeindex.zhiLiuList.chargingGunNumber
@@ -302,7 +311,7 @@ export default {
     trigger: 'axis'
   },
   legend: {
-    data: ['星星充用-微信', '山西即刻行新能源科技有限公司', '星星充甩-APP']
+    data: ['蜂潮智行-APP', '蜂潮智行-小程序', '星星充电-APP', '星星充电-小程序']
   },
   grid: {
     left: '3%',
@@ -320,22 +329,32 @@ export default {
   },
   series: [
     {
-      name: '星星充用-微信',
+      name: '蜂潮智行-APP',
       type: 'line',
       stack: 'Total',
-      data: [120, 132, 101, 134, 90, 230, 210]
+      smooth: true,
+      data: [20, 32, 55, 34, 90, 30, 10]
     },
     {
-      name: '山西即刻行新能源科技有限公司',
+      name: '蜂潮智行-小程序',
       type: 'line',
       stack: 'Total',
-      data: [220, 182, 191, 234, 290, 330, 310]
+      smooth: true,
+      data: [20, 82, 11, 24, 20, 35, 10]
     },
     {
       name: '星星充甩-APP',
       type: 'line',
       stack: 'Total',
-      data: [150, 232, 201, 154, 190, 330, 410]
+      smooth: true,
+      data: [50, 32, 15, 54, 90, 30, 10]
+    },
+    {
+      name: '星星充电-小程序',
+      type: 'line',
+      stack: 'Total',
+      smooth: true,
+      data: [10, 32, 56, 54, 30, 59, 55]
     }
   ]
       };

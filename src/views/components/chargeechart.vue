@@ -20,7 +20,7 @@
         </div>
         <div class="usernum">
           <span>昨日充电用户数：{{ homeData.yesterdayChargeAccountNumber }}人</span>
-          <span>昨日充电用户新增：{{ homeData.yesterdayTotalAccountNumber }}人</span>
+          <span>昨日充电用户新增：{{ homeData.yesterdayNewChargeAccountNumber }}人</span>
         </div>
       </div>
     </div>
@@ -42,7 +42,7 @@
         </div>
         <div class="usernum">
           <span>本月充电用户数：{{homeData.monthChargeAccountNumber}}人</span>
-          <span>本月充电用户新增：{{homeData.monthTotalAccountNumber}}人</span>
+          <span>本月充电用户新增：{{homeData.monthNewChargeAccountNumber}}人</span>
         </div>
       </div>
     </div>
@@ -66,11 +66,16 @@ export default {
     }
   },
   mounted() {
-    this.initEcharts();
+    
+    
+    // setTimeout(() => {
+    //   this.initEcharts();
+    //     }, 2000);
   },
   methods: {
-    initEcharts() {
+    initEcharts(ecdata) {
       let that = this
+      console.log(ecdata)
       // 饼图
       const option = {
         tooltip: {
@@ -107,8 +112,8 @@ export default {
               show: false
             },
             data: [
-              { value: that.yesterdayMinAccountNumber, name: '小程序用户' },
-              { value: that.yesterdayAppAccountNumber, name: 'APP用户' }
+              { value: ecdata.yesterdayMinAccountNumber, name: '小程序用户' },
+              { value: ecdata.yesterdayAppAccountNumber, name: 'APP用户' }
             ]
           }
         ]
@@ -150,8 +155,8 @@ export default {
               show: false
             },
             data: [
-              { value: that.monthMinAccountNumber, name: '小程序用户' },
-              { value: that.monthAppAccountNumber, name: 'APP用户' }
+              { value: ecdata.monthMinAccountNumber, name: '小程序用户' },
+              { value: ecdata.monthAppAccountNumber, name: 'APP用户' }
             ]
           }
         ]

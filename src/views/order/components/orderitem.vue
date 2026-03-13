@@ -39,7 +39,7 @@
                         </div>
                         <div>
                             <strong>登录账号：</strong>
-                            <span>{{scope.row.user?scope.row.user.replace(/.(?=.{4})/g,'*'):'-'}}</span>
+                            <span>{{scope.row.user}}</span>
                         </div>
                         <div>
                             <strong>充电方式：</strong>
@@ -77,7 +77,7 @@
                     <div class="listflexbox">
                         <div>
                             <strong>企业名称：</strong>
-                            <span>{{scope.row.companyName?scope.row.companyName:'-'}}</span>
+                            <span>{{scope.row.companyName&&scope.row.companyId?scope.row.companyName:'-'}}</span>
                         </div>
                         <div>
                             <strong>用户昵称：</strong>

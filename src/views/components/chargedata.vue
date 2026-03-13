@@ -3,8 +3,8 @@
         <div class="topbox">
             <!-- {{ homeData }} -->
             <span class="title">经营数据</span>
-            <!-- <span class="lable">7日电站排行 </span>
-            <span class="sort">3名</span> -->
+            <span class="lable">7日蜂潮智行充电商家</span>
+            <span class="sort">{{homeData.rankNum||'-'}}名</span>
             <span class="time">{{homeData.currentTime}}</span>
             <img class="resh" src="../../assets/images/refresh.png" alt="" @click="reshTime()">
             <div class="timeselect">
@@ -27,15 +27,15 @@
                             <img src="../../assets/images/gjicon.png" alt="">
                             <span class="t2">构成</span>
                             <div class="echbox" v-show="show1">
-                                <span class="title">成交订单数构成</span>
+                                <span class="title">用户支付金额构成</span>
                                 <div class="echart" id="mychart3" :style="myChartStyle"></div>
                             </div>
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
-                            <!-- <span class="t2">持平</span> -->
-                            <span class="t3">-36%</span>
-                            <!-- <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
+                            <span class="t2" v-if="homeData.compareYesterdayPayPrice==0||homeData.compareYesterdayPayPrice==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareYesterdayPayPrice<1">-{{(homeData.compareYesterdayPayPrice*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayPayPrice*100).toFixed(2) }}%</span>
                         </div>
                     </div>
                 </el-col>
@@ -55,7 +55,11 @@
                             <span class="t1">较昨日</span>
                             <!-- <span class="t2">持平</span> -->
                             <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span> -->
-                            <span class="t4">+ 120%</span>
+                            <!-- <span class="t4">+ 120%</span> -->
+                            
+                            <span class="t2" v-if="homeData.compareYesterdayChargeOrderCount==0||homeData.compareYesterdayChargeOrderCount==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareYesterdayChargeOrderCount<1">-{{(homeData.compareYesterdayChargeOrderCount*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayChargeOrderCount*100).toFixed(2) }}%</span>
                         </div>
                     </div>
                 </el-col>
@@ -67,9 +71,9 @@
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
-                            <span class="t2">持平</span>
-                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
-                            <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
+                            <span class="t2" v-if="homeData.compareYesterdayAveragePrice==0||homeData.compareYesterdayAveragePrice==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareYesterdayAveragePrice<1">-{{(homeData.compareYesterdayAveragePrice*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayAveragePrice*100).toFixed(2) }}%</span>
                         </div>
                         <div class="lablebox">同行基准值2.3</div>
                     </div>
@@ -80,7 +84,8 @@
                     <div class="listbox">
                         <span class="title">分润比例</span>
                         <div class="pricebox">
-                            <span class="t1">{{ homeData.profitSharingRate *100 }}%</span>
+                            <!-- <span class="t1">{{ homeData.profitSharingRate *100 }}%</span> -->
+                            <span class="t1">-</span>
                         </div>
                         <div class="trendbox">
                             <span class="t1">分润方式</span>
@@ -98,9 +103,9 @@
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
-                            <span class="t2">持平</span>
-                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
-                            <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
+                            <span class="t2" v-if="homeData.compareElectricityPrice==0||homeData.compareElectricityPrice==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareElectricityPrice<1">-{{(homeData.compareElectricityPrice*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareElectricityPrice*100).toFixed(2) }}%</span>
                         </div>
                     </div>
                 </el-col>
@@ -112,9 +117,9 @@
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
-                            <span class="t2">持平</span>
-                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
-                            <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
+                            <span class="t2" v-if="homeData.compareYesterdayServicePrice==0||homeData.compareYesterdayServicePrice==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareYesterdayServicePrice<1">-{{(homeData.compareYesterdayServicePrice*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayServicePrice*100).toFixed(2) }}%</span>
                         </div>
                     </div>
                 </el-col>
@@ -122,7 +127,8 @@
                     <div class="listbox">
                         <span class="title">分润金额</span>
                         <div class="pricebox">
-                            <span class="t1">{{ homeData.sharingPrice }}</span>
+                            <!-- <span class="t1">{{ homeData.sharingPrice }}</span> -->
+                            <span class="t1">-</span>
                         </div>
                         
                     </div>
@@ -158,8 +164,12 @@ export default {
         }
     },
     mounted() {
-        this.initEcharts()
-        this.initEcharts1()
+        // this.nextTick(() => {
+        // },1000)
+        // setTimeout(() => {
+        //     this.initEcharts()
+        // this.initEcharts1()
+        // }, 2000);
     },
     methods: {
         reshTime(e){
@@ -168,7 +178,7 @@ export default {
             }
             this.$emit('getdateFun', e)
         },
-        initEcharts() {
+        initEcharts(ecdata) {
             // 饼图
                 let that  = this
             const option = {
@@ -208,10 +218,10 @@ export default {
                             }
                         },
                         data: [
-                            { value: that.homeData.integerPayPrice, name: '米豆' },
-                            { value: that.homeData.wechatPayPrice, name: '微信' },
-                            { value: that.homeData.alipayPayPrice, name: '支付宝' },
-                            { value: that.homeData.balancePayPrice, name: '余额' },
+                            { value: ecdata.integerPayPrice, name: '米豆' },
+                            { value: ecdata.wechatPayPrice, name: '微信' },
+                            { value: ecdata.alipayPayPrice, name: '支付宝' },
+                            { value: ecdata.balancePayPrice, name: '余额' },
                         ],
                         emphasis: {
                             itemStyle: {
@@ -232,7 +242,7 @@ export default {
             // });
         },
 
-        initEcharts1() {
+        initEcharts1(ecdata) {
             let that  = this
             // 饼图
             const option = {
@@ -259,7 +269,7 @@ export default {
                         color: ['#F5BB4F', '#98A682', '#334553'],
                         label: {
                             alignTo: 'edge',
-                            formatter: '{d}%\n{b}\n￥{c}',
+                            formatter: '{d}%\n{b}\n{c}',
                             minMargin: 5,
                             edgeDistance: 10,
                             lineHeight: 15,
@@ -271,9 +281,9 @@ export default {
                             }
                         },
                         data: [
-                            { value: that.homeData.appChargeOrderCount || 0, name: 'APP' },
-                            { value: that.homeData.minChargeOrderCount|| 0, name: '小程序' },
-                            { value: that.homeData.thirdChargeOrderCount|| 0, name: '三方平台' },
+                            { value: ecdata.appChargeOrderCount || 0, name: 'APP' },
+                            { value: ecdata.minChargeOrderCount|| 0, name: '小程序' },
+                            { value: ecdata.thirdChargeOrderCount|| 0, name: '三方平台' },
                         ],
                         emphasis: {
                             itemStyle: {
@@ -330,7 +340,7 @@ export default {
     .sort {
         font-size: 14px;
         color: #F56D1C;
-        margin-left: 10px;
+        margin-left: 5px;
     }
 
     .time {

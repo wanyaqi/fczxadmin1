@@ -168,7 +168,13 @@
             </div>
             <div class="ordernum">
                 <span class="t1">订单列表</span>
-                <span class="t2">共{{dataNum.totalNum}}条信息 | 微信小程序 {{dataNum.minNum}}条 | 蜂潮智行APP {{dataNum.appNum}}条 | 会员订单 {{dataNum.vipNum}}条 | 机构订单 {{dataNum.companyNum}}条</span>
+                <span class="t2">
+                    <span @click="queryParams.chargingMethod=null,queryParams.iscompany=null,toquery()">共{{dataNum.totalNum}}条信息</span>                    | 
+                    <span :class="queryParams.chargingMethod==1010?'active':''" @click="queryParams.chargingMethod=1010,toquery()">微信小程序 {{dataNum.minNum}}条</span> | 
+                    <span :class="queryParams.chargingMethod==1001?'active':''" @click="queryParams.chargingMethod=1001,toquery()">蜂潮智行APP {{dataNum.appNum}}条</span> | 
+                    <span :class="queryParams.iscompany==2?'active':''" @click="queryParams.iscompany=2,toquery()">会员订单 {{dataNum.vipNum}}条</span> | 
+                    <span :class="queryParams.iscompany==1?'active':''" @click="queryParams.iscompany=1,toquery()">机构订单 {{dataNum.companyNum}}条</span>
+                </span>
             </div>
             <div>
                 <div class="listboxstawm">
@@ -243,7 +249,9 @@ export default {
                 endStartTime: null,
                 endEndTime: null,
                 payStartTime: null,
-                payEndTime: null
+                payEndTime: null,
+                chargingMethod: null,
+                iscompany: null
             }
         }
     },
@@ -362,7 +370,7 @@ export default {
             let that = this
             this.download('/order/export', {
                 ...this.queryParams
-            }, `history_${new Date().getTime()}.xlsx`)
+            }, `历史订单_${new Date().getTime()}.xlsx`)
         },
         handleSizeChange(val) {
             this.queryParams.pageSize = val
@@ -546,6 +554,12 @@ export default {
         font-size: 14px;
         color: #7E7E7E;
         margin-left: 12px;
+        span{
+            cursor: pointer;
+        }
+        .active{
+            color: #F56D1C;
+        }
     }
 }
 </style>

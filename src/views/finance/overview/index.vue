@@ -75,7 +75,7 @@
                         <div style="width: 60%;">
                             <div class="t1 iconbox">
                                 <span>账户余额(元)</span>                               
-                                <el-tooltip class="item" effect="dark" content="Top Left 提示文字" placement="top">
+                                <el-tooltip class="item" effect="dark" content="用户通过米豆、余额、微信和支付宝完成结算的订单金额会统一归到此账户中。" placement="top">
                                     <img src="../../../assets/images/order/ywicon.png" alt="">
                                 </el-tooltip>
                             </div>
@@ -138,7 +138,7 @@
                             <span class="t6"></span>
                             <div style="padding-left: 5px;width: 26%;">
                                 <span style="margin-right: 4px;">分润汇总(元)</span>                                                        
-                                <el-tooltip class="item" effect="dark" content="Top Left 提示文字" placement="top">
+                                <el-tooltip class="item" effect="dark" content="站点的服务费按分润比例结算汇总到此。" placement="top">
                                     <img src="../../../assets/images/order/ywicon.png" alt="">
                                 </el-tooltip>
                             </div>

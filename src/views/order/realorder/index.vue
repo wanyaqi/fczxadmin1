@@ -27,7 +27,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>充电方式</span>
-                        <el-select v-model="queryParams.payType" placeholder="请选择" clearable>
+                        <el-select v-model="queryParams.chargingMethod" placeholder="请选择" clearable>
                             <el-option v-for="dict in dict.type.charging_method" :key="dict.value" :label="dict.label"
                                 :value="dict.value" />
                         </el-select>
@@ -125,7 +125,13 @@
         <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">订单列表</span>
-                <span class="t2">共{{dataNum.totalNum}}条信息 | 微信小程序 {{dataNum.minNum}}条 | 蜂潮智行APP {{dataNum.appNum}}条 | 会员订单 {{dataNum.vipNum}}条 | 机构订单 {{dataNum.companyNum}}条</span>
+               <span class="t2">
+                    <span @click="queryParams.chargingMethod=null,queryParams.iscompany=null,toquery()">共{{dataNum.totalNum}}条信息</span>                    | 
+                    <span :class="queryParams.chargingMethod==1010?'active':''" @click="queryParams.chargingMethod=1010,toquery()">微信小程序 {{dataNum.minNum}}条</span> | 
+                    <span :class="queryParams.chargingMethod==1001?'active':''" @click="queryParams.chargingMethod=1001,toquery()">蜂潮智行APP {{dataNum.appNum}}条</span> | 
+                    <span :class="queryParams.iscompany==2?'active':''" @click="queryParams.iscompany=2,toquery()">会员订单 {{dataNum.vipNum}}条</span> | 
+                    <span :class="queryParams.iscompany==1?'active':''" @click="queryParams.iscompany=1,toquery()">机构订单 {{dataNum.companyNum}}条</span>
+                </span>
             </div>
             <div>
                 <div class="listboxstawm">
@@ -187,7 +193,7 @@ export default {
                 levelId:null,
                 deviceType:null,
                 stationId:null,
-                payType:null,
+                chargingMethod:null,
                 orderNumber:null,
                 orderStatus:null,
                 companyId:null,
@@ -196,6 +202,8 @@ export default {
                 user:null,
                 pageNum: 1,
                 pageSize: 10,
+                chargingMethod:null,
+                iscompany:null,
             }
         }
     },
@@ -216,7 +224,7 @@ export default {
                 levelId:null,
                 deviceType:null,
                 stationId:null,
-                payType:null,
+                chargingMethod:null,
                 orderNumber:null,
                 orderStatus:null,
                 companyId:null,
@@ -440,6 +448,13 @@ export default {
         font-size: 14px;
         color: #7E7E7E;
         margin-left: 12px;
+        span{
+            cursor: pointer;
+        }
+        .active{
+            
+            color: #F56D1C;
+        }
     }
 }
 </style>
