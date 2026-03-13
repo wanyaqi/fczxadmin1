@@ -296,6 +296,7 @@ export default {
             }
             this.timeType = null
             this.getList()
+            this.gethistorystatistics()
         },
         gethistorystatistics(){
             let that = this
