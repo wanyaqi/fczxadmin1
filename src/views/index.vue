@@ -109,36 +109,18 @@
               <div class="echart" id="mychart11" :style="myChartStyle"></div>
             </el-col>
             <el-col :xs="24" :sm="24" :md="24" :lg="8">
-              <div style="width: 100%;padding:0px 20px;box-sizing: border-box;">
+              <div style="width: 100%;padding:10px 20px;box-sizing: border-box;">
                 <div class="toptitle">
                   <strong class="t1">渠道</strong>
                   <strong class="t2">电量/度</strong>
                   <strong class="t3">占比</strong>
                 </div>
                 <div>
-                  <div class="listboxinfo">
-                    <span class="t4">1</span>
-                    <span class="t1">蜂潮智行-APP</span>
-                    <span class="t2">5.11KW</span>
-                    <span class="t3">55%</span>
-                  </div>
-                  <div class="listboxinfo">
-                    <span class="t4">2</span>
-                    <span class="t1">蜂潮智行-小程序</span>
-                    <span class="t2">2.82KW</span>
-                    <span class="t3">28.64%</span>
-                  </div>
-                  <div class="listboxinfo">
-                    <span class="t4">3</span>
-                    <span class="t1">星星充电-APP</span>
-                    <span class="t2">9600KW</span>
-                    <span class="t3">30%</span>
-                  </div>
-                  <div class="listboxinfo">
-                    <span class="t4">4</span>
-                    <span class="t1">星星充电-小程序</span>
-                    <span class="t2">6600KW</span>
-                    <span class="t3">28%</span>
+                  <div class="listboxinfo" v-for="(item, index) in sortlist" :key="index">
+                    <span class="t4">{{index+1}}</span>
+                    <span class="t1">{{ item.chargingMethod }}</span>
+                    <span class="t2">{{ item.quantity }}KW</span>
+                    <span class="t3">{{ (item.proportion*100).toFixed(2) }}%</span>
                   </div>
                 </div>
               </div>
@@ -188,7 +170,7 @@
 
 <script>
 
-import { home_index,stationList } from "@/api/order/index"
+import { home_index,stationList ,monthchannel,monthchannelsort} from "@/api/order/index"
 import chargedata from './components/chargedata'
 import chargeechart from './components/chargeechart'
 import * as echarts from "echarts";
@@ -208,6 +190,8 @@ export default {
         zhiLiuList:{},
         jiaoLiuList:{},
       },
+      ecdate:[],
+      sortlist:[],
       checkAll: true,
       stationlist:[],
         checkedCities: [],
@@ -227,7 +211,7 @@ export default {
   },
   mounted() {
     this.getstationList()
-    this.initEcharts()
+    this.getmonthchannel()
     // this.gethome_index()
   },
   methods: {
@@ -248,7 +232,19 @@ export default {
     tosettleaccounts(){
       this.$router.push({ path: "/finance/overview", query: {showview: 1,}});
     },
-    
+    getmonthchannel(){
+      monthchannel().then(response => {
+                console.log(response.data)
+                this.ecdate = response.data.date
+                // this.queecdate = response.data.quantity
+                this.initEcharts()
+                
+            })
+      monthchannelsort().then(response => {
+          console.log(response.data)
+          this.sortlist = response.data
+      })
+    },
     gethome_index(){
             let that = this
             if(this.checkAll){
@@ -311,7 +307,7 @@ export default {
     trigger: 'axis'
   },
   legend: {
-    data: ['蜂潮智行-APP', '蜂潮智行-小程序', '星星充电-APP', '星星充电-小程序']
+    data: ['蜂潮智行-APP', '蜂潮智行-小程序', '星星充甩-APP', '星星充电-小程序']
   },
   grid: {
     left: '3%',
@@ -322,7 +318,7 @@ export default {
   xAxis: {
     type: 'category',
     boundaryGap: false,
-    data: ['3-05', '3-06', '3-07', '3-08', '3-09', '3-10', '3-11']
+    data: this.ecdate
   },
   yAxis: {
     type: 'value'
@@ -331,28 +327,24 @@ export default {
     {
       name: '蜂潮智行-APP',
       type: 'line',
-      stack: 'Total',
       smooth: true,
       data: [20, 32, 55, 34, 90, 30, 10]
     },
     {
       name: '蜂潮智行-小程序',
       type: 'line',
-      stack: 'Total',
       smooth: true,
       data: [20, 82, 11, 24, 20, 35, 10]
     },
     {
       name: '星星充甩-APP',
       type: 'line',
-      stack: 'Total',
       smooth: true,
-      data: [50, 32, 15, 54, 90, 30, 10]
+      data: [50, 32, 15, 54, 150, 30, 10]
     },
     {
       name: '星星充电-小程序',
       type: 'line',
-      stack: 'Total',
       smooth: true,
       data: [10, 32, 56, 54, 30, 59, 55]
     }

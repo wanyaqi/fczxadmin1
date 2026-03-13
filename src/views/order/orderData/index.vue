@@ -246,7 +246,7 @@
                             <div class="grid-content">
                                 <strong>米豆抵扣：</strong>
                                 <span>{{orderdetail.integralPrice}}</span>
-                                <i style="color: #7E7E7E;">米豆可全额抵扣服务费和电费（1个米豆抵扣0.1元）</i>
+                                <i style="color: #7E7E7E;font-size: 10px;">米豆可全额抵扣服务费和电费（1个米豆抵扣0.1元）</i>
                              </div>
                         </el-col>
                         <el-col :span="6">
@@ -259,7 +259,7 @@
                             <div class="grid-content">
                                 <strong>支付手续费：</strong>
                                 <span>{{orderdetail.commissionPrice}}元</span>
-                                <i>微信支付收取0.6%手续费</i>
+                                <i style="color: #7E7E7E;font-size: 10px;">微信支付收取0.6%手续费</i>
                              </div>
                         </el-col>
                         <el-col :span="6">

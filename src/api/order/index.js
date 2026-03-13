@@ -445,3 +445,19 @@ export function accountdelete(data) {
     data: data
   })
 }
+//月度渠道电量排行
+export function monthchannel(data) {
+  return request({
+    url: '/order/month/channel',
+    method: 'get',
+    params: data
+  })
+}
+//渠道排行 接口地址
+export function monthchannelsort(data) {
+  return request({
+    url: '/order/channel/sort',
+    method: 'get',
+    params: data
+  })
+}
