@@ -144,7 +144,7 @@ export default {
             let that = this
             this.download('/statistics/periodStatistics/export', {
                 ...this.queryParams
-            }, `period_${new Date().getTime()}.xlsx`)
+            }, `时期统计_${new Date().getTime()}.xlsx`)
         },
         //获取数据
         

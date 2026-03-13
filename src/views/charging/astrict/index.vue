@@ -179,6 +179,7 @@ export default {
     padding: 0px 30px;
     box-sizing: border-box;
     padding-bottom: 30px;
+    margin: 0 auto;
     .toptitle{
         width: 100%;
         font-weight: 500;

@@ -368,6 +368,10 @@ export default {
         //订单导出
         historyexportfun(){
             let that = this
+            this.$notify({
+                title: '提示',
+                message: '由于数据量过大，请耐心等待下载完成！'
+                });
             this.download('/order/export', {
                 ...this.queryParams
             }, `历史订单_${new Date().getTime()}.xlsx`)

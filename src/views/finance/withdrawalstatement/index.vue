@@ -185,7 +185,7 @@ export default {
             let that = this
             this.download('/withdraw/export', {
                 ...this.queryParams
-            }, `withdrawalstatement_${new Date().getTime()}.xlsx`)
+            }, `提现账单_${new Date().getTime()}.xlsx`)
         },
         //获取列表
         

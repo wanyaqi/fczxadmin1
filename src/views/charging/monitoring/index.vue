@@ -335,7 +335,7 @@ export default {
          //订单导出
          historyexportfun(){
             let that = this
-            this.download('/gun/monitor/export', this.queryParams, `monitor_${new Date().getTime()}.xlsx`)
+            this.download('/gun/monitor/export', this.queryParams, `电站监控_${new Date().getTime()}.xlsx`)
         },
         operateStatefun(e){
             if(e==this.queryParams.operateState) return

@@ -122,7 +122,7 @@ export default {
         },
         historyexportfun(){
             let that = this
-            this.download('/station/export', this.queryParams, `management_${new Date().getTime()}.xlsx`)
+            this.download('/station/export', this.queryParams, `电站管理_${new Date().getTime()}.xlsx`)
         },
         rushfun() {
             this.queryParams={

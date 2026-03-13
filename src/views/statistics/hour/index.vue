@@ -117,7 +117,7 @@ export default {
             let that = this
             this.download('/statistics/hourStatistics/export', {
                 ...this.queryParams
-            }, `hour_${new Date().getTime()}.xlsx`)
+            }, `小时统计_${new Date().getTime()}.xlsx`)
         },
         reshdata(){
             this.queryParams = {

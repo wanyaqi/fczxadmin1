@@ -130,7 +130,7 @@ export default {
             let that = this
             this.download('/statistics/stationStatistics/export', {
                 ...this.queryParams
-            }, `powerstation_${new Date().getTime()}.xlsx`)
+            }, `电站统计_${new Date().getTime()}.xlsx`)
         },
         reshdata(){
             this.queryParams = {

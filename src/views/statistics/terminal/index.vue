@@ -130,7 +130,7 @@ export default {
             let that = this
             this.download('/statistics/gunStatistics/export', {
                 ...this.queryParams
-            }, `terminal_${new Date().getTime()}.xlsx`)
+            }, `终端统计_${new Date().getTime()}.xlsx`)
         },
         reshdata(){
             this.queryParams = {

@@ -124,7 +124,7 @@ export default {
             let that = this
             this.download('/statistics/compareStatisticsDate/export', {
                 ...this.queryParams
-            }, `sitecomparison_${new Date().getTime()}.xlsx`)
+            }, `站点对比_${new Date().getTime()}.xlsx`)
         },
         timetype(){
             this.dateRange = null

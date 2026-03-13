@@ -118,7 +118,7 @@ export default {
             let that = this
             this.download('/statistics/peakMonthStatistics/export', {
                 ...this.queryParams
-            }, `peakvalleymonth_${new Date().getTime()}.xlsx`)
+            }, `峰谷月表_${new Date().getTime()}.xlsx`)
         },
         reshdata(){
             this.queryParams = {

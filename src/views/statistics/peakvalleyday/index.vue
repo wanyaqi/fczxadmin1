@@ -126,7 +126,7 @@ export default {
             let that = this
             this.download('/statistics/peakDayStatistics/export', {
                 ...this.queryParams
-            }, `peakvalleyday_${new Date().getTime()}.xlsx`)
+            }, `峰谷日表_${new Date().getTime()}.xlsx`)
         },
         reshdata(){
             this.queryParams = {

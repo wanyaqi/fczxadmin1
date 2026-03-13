@@ -124,7 +124,7 @@ export default {
             let that = this
             this.download('/statistics/gunCompareStatistics/export', {
                 ...this.queryParams
-            }, `terminalcomparison_${new Date().getTime()}.xlsx`)
+            }, `终端对比_${new Date().getTime()}.xlsx`)
         },
         timetype(){
             this.dateRange = null

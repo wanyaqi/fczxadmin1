@@ -335,7 +335,7 @@ export default {
             let that = this
             this.download('/platformSettlement/export', {
                 ...this.queryParams
-            }, `settleaccounts_${new Date().getTime()}.xlsx`)
+            }, `结算账单_${new Date().getTime()}.xlsx`)
         },
         //重置
         reshdata1(){

@@ -321,7 +321,7 @@ export default {
             let that = this
             this.download('/invoice/export', {
                 ...this.queryParams
-            }, `invoice_${new Date().getTime()}.xlsx`)
+            }, `发票管理_${new Date().getTime()}.xlsx`)
         },
         getinvoicelist1(){
             this.queryParams.pageNum = 1
