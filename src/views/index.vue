@@ -190,6 +190,8 @@ export default {
         zhiLiuList:{},
         jiaoLiuList:{},
       },
+      arrpush:[],
+      businessKeys:[],
       ecdate:[],
       sortlist:[],
       checkAll: true,
@@ -233,9 +235,38 @@ export default {
       this.$router.push({ path: "/finance/overview", query: {showview: 1,}});
     },
     getmonthchannel(){
+
+
+
+// 3. 根据 key 获取对应的数据
+// const appData = data["蜂潮智行-APP"];
+// console.log("APP 对应数据：", appData); // 输出：["1", "2", "3"]
+
       monthchannel().then(response => {
                 console.log(response.data)
                 this.ecdate = response.data.date
+
+                const data = response.data
+                // 1. 获取 data 中所有的 key（最基础需求）
+                const allKeys = Object.keys(data);
+                // 2. 排除 date，只获取业务相关的 key（常用场景）
+                const businessKeys = allKeys.filter(key => key !== "date");
+                this.businessKeys = businessKeys;
+                console.log("业务类 key：", businessKeys); 
+                // 输出：["蜂潮智行-小程序", "蜂潮智行-APP"]
+                let arr= []
+                businessKeys.forEach(key => {
+                  let data01 = {
+                    name: key,
+                      type: 'line',
+                      smooth: true,
+                      data: data[key]
+                  }
+                  console.log(data01)
+                  arr.push(data01)
+                })
+                this.arrpush = arr
+
                 // this.queecdate = response.data.quantity
                 this.initEcharts()
                 
@@ -307,7 +338,7 @@ export default {
     trigger: 'axis'
   },
   legend: {
-    data: ['蜂潮智行-APP', '蜂潮智行-小程序', '星星充甩-APP', '星星充电-小程序']
+    data: this.businessKeys
   },
   grid: {
     left: '3%',
@@ -323,32 +354,7 @@ export default {
   yAxis: {
     type: 'value'
   },
-  series: [
-    {
-      name: '蜂潮智行-APP',
-      type: 'line',
-      smooth: true,
-      data: [20, 32, 55, 34, 90, 30, 10]
-    },
-    {
-      name: '蜂潮智行-小程序',
-      type: 'line',
-      smooth: true,
-      data: [20, 82, 11, 24, 20, 35, 10]
-    },
-    {
-      name: '星星充甩-APP',
-      type: 'line',
-      smooth: true,
-      data: [50, 32, 15, 54, 150, 30, 10]
-    },
-    {
-      name: '星星充电-小程序',
-      type: 'line',
-      smooth: true,
-      data: [10, 32, 56, 54, 30, 59, 55]
-    }
-  ]
+  series: this.arrpush
       };
       
       this.myChart = echarts.init(document.getElementById("mychart11"));
