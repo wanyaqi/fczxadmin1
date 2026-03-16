@@ -68,6 +68,14 @@ export function financeData(data) {
     data: data
   })
 }
+//财务总览底部
+export function financeDatabottom(data) {
+  return request({
+    url: '/finance/indexBottom',
+    method: 'post',
+    data: data
+  })
+}
 //订单导出
 export function historyexport(data) {
   return request({

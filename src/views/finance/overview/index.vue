@@ -227,8 +227,8 @@
                     </div>
                 </div>
                 <div class="infobankname">
-                    <span>开户行名称：{{viewdata.merchantInfo.bankName}}</span>
-                    <span>收款卡号：{{viewdata.merchantInfo.bankCode}}</span>
+                    <span>开户行名称：{{viewdata1.merchantInfo.bankName}}</span>
+                    <span>收款卡号：{{viewdata1.merchantInfo.bankCode}}</span>
                 </div>
                 
                 <div class="banknamebg">
@@ -247,7 +247,7 @@
 
 <script>
 
-import { financeData,withdrawsq } from "@/api/order/index"
+import { financeData,withdrawsq,financeDatabottom } from "@/api/order/index"
 export default {
     name: 'realorder',
     dicts: ['charge_mode'],
@@ -348,7 +348,7 @@ export default {
         },
         getfinanceData1(){
             let that = this
-            financeData(this.queryParams1).then(response => {
+            financeDatabottom(this.queryParams1).then(response => {
                 
                 this.viewdata1 = response.data
             })

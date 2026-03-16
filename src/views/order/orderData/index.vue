@@ -302,14 +302,14 @@
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
-                                <strong>服务费：</strong>
-                                <span>{{item.serviceCharge}}元</span>
+                                <strong>时间段电费：</strong>
+                                <span>{{item.electricityFees}}元</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
-                                <strong>总金额：</strong>
-                                <span>{{item.chargePrice}}元</span>
+                                <strong>时间段服务费：</strong>
+                                <span>{{item.serviceCharge}}元</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
