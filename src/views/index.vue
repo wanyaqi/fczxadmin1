@@ -115,7 +115,7 @@
                   <strong class="t2">电量/度</strong>
                   <strong class="t3">占比</strong>
                 </div>
-                <div>
+                <div class="listscoll">
                   <div class="listboxinfo" v-for="(item, index) in sortlist" :key="index">
                     <span class="t4">{{index+1}}</span>
                     <span class="t1">{{ item.chargingMethod }}</span>
@@ -342,7 +342,7 @@ export default {
   },
   grid: {
     left: '3%',
-    right: '1%',
+    right: '30',
     bottom: '4%',
     containLabel: true
   },
@@ -381,7 +381,7 @@ export default {
 
 <style scoped lang="scss">
 .listboxinfo,.toptitle{
-  margin-bottom: 26px;
+  margin-bottom: 15px;
   width: 100%;
   display: flex;
   padding-left: 28px;
@@ -419,6 +419,11 @@ export default {
   padding-left: 0px;
   margin-bottom: 0px;
   margin: 8px 0px;
+}
+.listscoll{
+  width: 100%;
+  height: 240px;
+  overflow-y: scroll;
 }
 .home {
   background: #f5f5f5;
