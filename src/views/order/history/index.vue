@@ -169,11 +169,11 @@
             <div class="ordernum">
                 <span class="t1">订单列表</span>
                 <span class="t2">
-                    <span @click="queryParams.chargingMethod=null,queryParams.iscompany=null,toquery()">共{{dataNum.totalNum}}条信息</span>                    | 
-                    <span :class="queryParams.chargingMethod==1010?'active':''" @click="queryParams.chargingMethod=1010,toquery()">微信小程序 {{dataNum.minNum}}条</span> | 
-                    <span :class="queryParams.chargingMethod==1001?'active':''" @click="queryParams.chargingMethod=1001,toquery()">蜂潮智行APP {{dataNum.appNum}}条</span> | 
-                    <span :class="queryParams.iscompany==2?'active':''" @click="queryParams.iscompany=2,toquery()">会员订单 {{dataNum.vipNum}}条</span> | 
-                    <span :class="queryParams.iscompany==1?'active':''" @click="queryParams.iscompany=1,toquery()">机构订单 {{dataNum.companyNum}}条</span>
+                    <span @click="queryParams.chargingMethod=null,queryParams.isCompany=null,queryParams.isLevel=null,toquery()">共{{dataNum.totalNum}}条信息</span>                    | 
+                    <span :class="queryParams.chargingMethod==1010?'active':''" @click="queryParams.chargingMethod=1010,queryParams.isCompany=null,queryParams.isLevel=null,toquery()">微信小程序 {{dataNum.minNum}}条</span> | 
+                    <span :class="queryParams.chargingMethod==1001?'active':''" @click="queryParams.chargingMethod=1001,queryParams.isCompany=null,queryParams.isLevel=null,toquery()">蜂潮智行APP {{dataNum.appNum}}条</span> | 
+                    <span :class="queryParams.isLevel==2?'active':''" @click="queryParams.isLevel=1,queryParams.chargingMethod=null,queryParams.isCompany=null,toquery()">会员订单 {{dataNum.vipNum}}条</span> | 
+                    <span :class="queryParams.isCompany==2?'active':''" @click="queryParams.isCompany=2,queryParams.isLevel=null,queryParams.chargingMethod=null,toquery()">机构订单 {{dataNum.companyNum}}条</span>
                 </span>
             </div>
             <div>
@@ -229,6 +229,7 @@ export default {
             dataNum:{},
             timeType:null,
             queryParams: {
+                isLevel:null,
                 levelId:null,
                 timeType:null,
                 deviceType:null,
@@ -251,7 +252,7 @@ export default {
                 payStartTime: null,
                 payEndTime: null,
                 chargingMethod: null,
-                iscompany: null
+                isCompany: null
             }
         }
     },
@@ -287,6 +288,7 @@ export default {
                 orderNumber:null,
                 endReason:null,
                 vin:null,
+                isLevel:null,
                 companyId:null,
                 gunName:null,
                 carNumber:null,
@@ -300,7 +302,8 @@ export default {
                 endStartTime: null,
                 endEndTime: null,
                 payStartTime: null,
-                payEndTime: null
+                payEndTime: null,
+                isCompany: null
             }
             this.timeType = null
             this.getList()

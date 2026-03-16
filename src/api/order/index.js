@@ -461,3 +461,28 @@ export function monthchannelsort(data) {
     params: data
   })
 }
+//告警中心
+
+export function reportcentre(data) {
+  return request({
+    url: '/order/report/centre',
+    method: 'get',
+    params: data
+  })
+}
+//占用订单
+export function occupyorder(data) {
+  return request({
+    url: '/order/occupy/order',
+    method: 'get',
+    params: data
+  })
+}
+//占用订单
+export function occupystatistics(data) {
+  return request({
+    url: '/order/today/occupy/statistics',
+    method: 'get',
+    params: data
+  })
+}

@@ -1,43 +1,49 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
-        <el-table :data="tableData"  :height="tableAotoHeight"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+        <el-table  v-loading="loadingtype" :data.sync="tabledata"  :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <el-table-column label="电站信息" min-width="260">
                 <template slot-scope="scope">
-                    <span>乐聪即刻行充电站(星瑞众创)</span>
+                    <span>{{scope.row.stationName}}</span>
                     <div v-if="openshow" style="height: 155px;"></div>
                 </template>
             </el-table-column>
             <el-table-column label="占位信息" min-width="120">
                 <template slot-scope="scope">
-                    <span>XRZC006-B</span>
+                    <span>{{scope.row.gunName}}</span>
                     <div v-if="openshow" style="height: 155px;"></div>
                 </template>
             </el-table-column>
             <el-table-column label="用户昵称" min-width="200">
-                <span style="margin-right: 5px;display: inline-block;">蜂潮智行_hVnGT</span>
-                <strong style="color: #F56D1C;">VIP1</strong>
-                <div v-if="openshow" style="height: 155px;"></div>
+                <template slot-scope="scope">
+                    <span style="margin-right: 5px;display: inline-block;">{{scope.row.nickName}}</span>
+                    <!-- <strong style="color: #F56D1C;">{{scope.row.gunName}}</strong> -->
+                    <div v-if="openshow" style="height: 155px;"></div>
+                </template>
             </el-table-column>
             <el-table-column label="插枪时间" min-width="180">
-                <span>2025-11-14 09:38</span>
-                
-                <div v-if="openshow" style="height: 155px;"></div>
+                <template slot-scope="scope">
+                    <span>{{scope.row.beginTime}}</span>
+                    <div v-if="openshow" style="height: 155px;"></div>
+                </template>
             </el-table-column>
             <el-table-column label="交易信息" min-width="200">
-                <span>充电时长：104 分钟</span>
-                
-                <div v-if="openshow" style="height: 155px;"></div>
+                <template slot-scope="scope">
+                    <span>{{scope.row.rechargeDuration}}</span>
+                    <div v-if="openshow" style="height: 155px;"></div>
+                </template>
             </el-table-column>
             <el-table-column label="占位时长" min-width="200">
-                <div>
-                    <span style="color: #FF0101;">04</span>
-                    <span>:</span>
-                    <span style="color: #FF0101;">30</span>
-                    <span>:</span>
-                    <span style="color: #FF0101;">04</span>
-                </div>
-                
-                <div v-if="openshow" style="height: 155px;"></div>
+                <template slot-scope="scope">
+                    <div>
+                        <span style="color: #FF0101;">{{scope.row.placeholderDuration}}</span>
+                        <!-- <span>:</span>
+                        <span style="color: #FF0101;">30</span>
+                        <span>:</span>
+                        <span style="color: #FF0101;">04</span> -->
+                    </div>
+                    
+                    <div v-if="openshow" style="height: 155px;"></div>
+                </template>
             </el-table-column>
             <el-table-column fixed="right" label="操作" width="300">
                 <template slot-scope="scope">
@@ -54,12 +60,13 @@
                                             </div>
                                             
                                             <div class="openinfo">
-                                                <span>充电时长：52分钟</span>
-                                                <span>充电电量：14.27度</span>
-                                                <span>开始充电：2025-11-14 14:08:27</span>
-                                                <span>结束充电：2025-11-14 15:00:00</span>
-                                                <span>充电单号：102511141</span>
-                                                <span>挪车电话：15523562584</span>
+                                                <!-- 充电时长： -->
+                                                <span>{{scope.row.rechargeDuration}}</span>
+                                                <span>充电电量：{{scope.row.rechargeQuantity}}度</span>
+                                                <span>开始充电：{{scope.row.beginRechargeTime}}</span>
+                                                <span>结束充电：{{scope.row.endRechargeTime}}</span>
+                                                <span>充电单号：{{scope.row.orderSn}}</span>
+                                                <span>挪车电话：{{scope.row.tel}}</span>
                                             </div>
                                         </template>
                                     </div>
@@ -99,17 +106,32 @@ export default {
     computed: {
 
     },
+    props: {
+        loadingtype: {
+            type: Boolean,
+            default: false
+        },
+        type: {
+            type: String,
+            default: '2'
+        },
+        tabledata: {
+            default: []
+        }
+    },
     mounted() {
+        
         this.$nextTick(() => {
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-                
-                this.tableAotoHeight = windowHeight - 206
-        })
+            this.tableAotoHeight = windowHeight - 206
+        },100)
+       
     },
     methods: {
         
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};
+        
         rowBackground.background = "#f5f5f5";
         if(columnIndex != 5){
             rowBackground.borderRight = "1px solid #EBEEF5";

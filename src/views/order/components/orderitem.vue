@@ -123,7 +123,7 @@
                     <div class="listflexbox">
                         <div>
                             <strong>订单金额：</strong>
-                            <span>{{scope.row.chargePrice}}</span>
+                            <span>{{scope.row.chargePrice}}元</span>
                         </div>
                         <div>
                             <strong>订单折扣：</strong>

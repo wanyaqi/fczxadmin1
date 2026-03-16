@@ -1,35 +1,38 @@
 <template>
     <div class="content tablestyle" style="width: 100%;">
-        <el-table :data="tableData" :height="tableAotoHeight"  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+        <el-table  v-loading="loadingtype" :data.sync="tabledata"  :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <el-table-column label="故障提醒" width="180">
                 <template slot-scope="scope">
                     <div class="leftcode textd">
                         <img src="../../../assets/images/order/emergency3.png" alt="">
-                        <span>XRZC006-B</span>
+                        <span>{{scope.row.gunName}}</span>
                     </div>
                     <div v-if="openshow" style="height: 104px;"></div>
                 </template>
             </el-table-column>
             <el-table-column label="故障名称" min-width="220">
                 <template slot-scope="scope">
-                    <span>桩体内部环境温度过高故障-B</span>
+                    <span>{{scope.row.malfunctionName}}</span>
                     <div v-if="openshow" style="height: 104px;"></div>
                 </template>
             </el-table-column>
             <el-table-column label="故障时间" width="170">
-                <span>2025-11-14 09:38</span>
-                
-                <div v-if="openshow" style="height: 104px;"></div>
+                <template slot-scope="scope">
+                    <span>{{scope.row.time}}</span>
+                    <div v-if="openshow" style="height: 104px;"></div>
+                </template>
             </el-table-column>
             <el-table-column label="故障等级" width="120">
-                <span>高风险</span>
-                
-                <div v-if="openshow" style="height: 104px;"></div>
+                <template slot-scope="scope">
+                    <span>{{scope.row.malfunctionLevel}}</span>
+                    <div v-if="openshow" style="height: 104px;"></div>
+                </template>
             </el-table-column>
             <el-table-column label="所属电站" width="300">
-                <span>乐聪即刻行充电站(星瑞众创)</span>
-                
-                <div v-if="openshow" style="height: 104px;"></div>
+                <template slot-scope="scope">
+                    <span>{{scope.row.stationName}}</span>
+                    <div v-if="openshow" style="height: 104px;"></div>
+                </template>
             </el-table-column>
             <el-table-column fixed="right" label="详情" width="300">
                 <template slot-scope="scope">
@@ -52,14 +55,14 @@
                                         
                                         <template v-if="openshow">
                                             <div  @click="openshow = !openshow">
-                                            <span style="color: #7E7E7E;">已完成</span>
+                                            <span style="color: #7E7E7E;">{{scope.row.finish}}</span>
                                             <i class="el-icon-arrow-down" style="font-size: 16px;margin-left: 5px;"></i>
                                             </div>
                                             <div class="openinfo" >
-                                                <span>维修人：王师傅</span>
-                                                <span>电话：18335505085</span>
-                                                <span>工时：3小时</span>
-                                                <span>原因：有人按下急停按钮，已复位。</span>
+                                                <span>维修人：{{scope.row.maintenancePerson}}</span>
+                                                <span>电话：{{scope.row.phone}}</span>
+                                                <span>工时：{{scope.row.manHour}}</span>
+                                                <span>原因：{{scope.row.reason}}</span>
                                             </div>
                                         </template>
                                         
@@ -85,145 +88,158 @@ export default {
             tableAotoHeight:0,
             openshow:false,
             toopstyle: { color: 'red' },
-            tableData: [{
-                date: '2016-05-02',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1518 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }, {
-                date: '2016-05-04',
-                name: '王小虎',
-                province: '上海',
-                city: '普陀区',
-                address: '上海市普陀区金沙江路 1517 弄',
-                zip: 200333
-            }]
+            // tableData: [{
+            //     date: '2016-05-02',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1518 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }, {
+            //     date: '2016-05-04',
+            //     name: '王小虎',
+            //     province: '上海',
+            //     city: '普陀区',
+            //     address: '上海市普陀区金沙江路 1517 弄',
+            //     zip: 200333
+            // }]
         }
     },
     computed: {
 
     },
+    
+    props: {
+        loadingtype: {
+            type: Boolean,
+            default: false
+        },
+        type: {
+            type: String,
+            default: '2'
+        },
+        tabledata: {
+            default: []
+        }
+    },
     mounted() {
         
         this.$nextTick(() => {
             var windowHeight = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
-                
-                this.tableAotoHeight = windowHeight - 206
-        })
+            this.tableAotoHeight = windowHeight - 206
+        },100)
        
     },
     methods: {

@@ -75,7 +75,7 @@
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>支付方式</span>
-                                <el-select v-model="queryParams.paymode" placeholder="请选择" clearable>
+                                <el-select v-model="queryParams.payType" placeholder="请选择" clearable>
                                     <el-option v-for="dict in dict.type.pay_mode" :key="dict.value" :label="dict.label"
                                         :value="dict.value" />
                                 </el-select>
@@ -126,12 +126,12 @@
             <div class="ordernum">
                 <span class="t1">订单列表</span>
                <span class="t2">
-                    <span @click="queryParams.chargingMethod=null,queryParams.iscompany=null,toquery()">共{{dataNum.totalNum}}条信息</span>                    | 
-                    <span :class="queryParams.chargingMethod==1010?'active':''" @click="queryParams.chargingMethod=1010,toquery()">微信小程序 {{dataNum.minNum}}条</span> | 
-                    <span :class="queryParams.chargingMethod==1001?'active':''" @click="queryParams.chargingMethod=1001,toquery()">蜂潮智行APP {{dataNum.appNum}}条</span> | 
-                    <span :class="queryParams.iscompany==2?'active':''" @click="queryParams.iscompany=2,toquery()">会员订单 {{dataNum.vipNum}}条</span> | 
-                    <span :class="queryParams.iscompany==1?'active':''" @click="queryParams.iscompany=1,toquery()">机构订单 {{dataNum.companyNum}}条</span>
-                </span>
+                <span @click="queryParams.chargingMethod=null,queryParams.isCompany=null,queryParams.isLevel=null,toquery()">共{{dataNum.totalNum}}条信息</span>                    | 
+                    <span :class="queryParams.chargingMethod==1010?'active':''" @click="queryParams.chargingMethod=1010,queryParams.isCompany=null,queryParams.isLevel=null,toquery()">微信小程序 {{dataNum.minNum}}条</span> | 
+                    <span :class="queryParams.chargingMethod==1001?'active':''" @click="queryParams.chargingMethod=1001,queryParams.isCompany=null,queryParams.isLevel=null,toquery()">蜂潮智行APP {{dataNum.appNum}}条</span> | 
+                    <span :class="queryParams.isLevel==1?'active':''" @click="queryParams.isLevel=1,queryParams.chargingMethod=null,queryParams.isCompany=null,toquery()">会员订单 {{dataNum.vipNum}}条</span> | 
+                    <span :class="queryParams.isCompany==2?'active':''" @click="queryParams.isCompany=2,queryParams.isLevel=null,queryParams.chargingMethod=null,toquery()">机构订单 {{dataNum.companyNum}}条</span>
+         </span>
             </div>
             <div>
                 <div class="listboxstawm">
@@ -189,7 +189,8 @@ export default {
             total: 0,
             dataNum:{},
             queryParams: {
-                paymode:null,
+                payType:null,
+                isLevel:null,
                 levelId:null,
                 deviceType:null,
                 stationId:null,
@@ -203,7 +204,7 @@ export default {
                 pageNum: 1,
                 pageSize: 10,
                 chargingMethod:null,
-                iscompany:null,
+                isCompany:null,
             }
         }
     },
@@ -220,7 +221,8 @@ export default {
     methods: {
         reshdata(){
             this.queryParams = {
-                paymode:null,
+                payType:null,
+                isLevel:null,
                 levelId:null,
                 deviceType:null,
                 stationId:null,
@@ -233,6 +235,7 @@ export default {
                 user:null,
                 pageNum: 1,
                 pageSize: 10,
+                isCompany:null,
             }
             this.getList()
         },

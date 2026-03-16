@@ -23,10 +23,10 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>故障设备</span>
-                        <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                            <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
-                                :value="dict.value" />
-                        </el-select>
+                        <el-select v-model="queryParams.gunName" placeholder="请选择" clearable>
+                                    <el-option v-for="dict in gunlist" :key="dict.gunId" :label="dict.name"
+                                        :value="dict.name" />
+                                </el-select>
                     </div>
                 </el-col>
                 <el-col :span="8">
@@ -41,9 +41,9 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>所属电站</span>
-                        <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                            <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
-                                :value="dict.value" />
+                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                            <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
+                                :value="item.stationId" />
                         </el-select>
                     </div>
                 </el-col>
@@ -51,7 +51,7 @@
                     <div class="searchboxlist">
                         <span>维修状态</span>
                         <el-select v-model="queryParams.status" placeholder="请选择" clearable>
-                            <el-option v-for="dict in dict.type.charge_mode" :key="dict.value" :label="dict.label"
+                            <el-option v-for="dict in wxlist" :key="dict.value" :label="dict.name"
                                 :value="dict.value" />
                         </el-select>
                     </div>
@@ -70,17 +70,17 @@
            
             <div class="ordernum">
                 <span class="t1">订单列表</span>
-                <span class="t2">共300条信息</span>
+                <span class="t2">共{{total}}条信息</span>
             </div>
             <div>
                 <div class="sticktop0"></div>
-                <emergencyitem></emergencyitem>
+                <emergencyitem :loadingtype="loading" :tabledata="tabledata"></emergencyitem>
                
                 <div style="width: 100%;height: 10px;"></div>
-                <div class="pagination">
+                <!-- <div class="pagination">
                     <el-pagination background layout="prev, pager, next" :total="1000">
                     </el-pagination>
-                </div>
+                </div> -->
             </div>
         </div>
         <el-dialog :visible.sync="dialogTableVisible"  top="calc(50vh - 150px) !important" custom-class="dialogclass" width="300px">
@@ -117,6 +117,7 @@
 <script>
 
 import emergencyitem from '../components/emergencyitem'
+import { stationList,gunList,reportcentre } from "@/api/order/index"
 export default {
     
     name: 'emergency',
@@ -129,9 +130,26 @@ export default {
             show3: false,
             dialogTableVisible:false,
             dateRange: '',
+            gunlist:[],
+            tabledata:[],
+            total:0,
+            loading:false,
+            stationlist:[],
             input: '',
+            wxlist:[
+                {name:'待维修',value:'1'},
+                {name:'维修中',value:'2'},
+                {name:'已完成',value:'3'},
+            ],
+            gzlist:[
+                {name:'待维修',value:'1'},
+                {name:'维修中',value:'2'},
+                {name:'已完成',value:'3'},
+            ],
             queryParams: {
-                status: '1'
+                status: null,
+                gunName:null,
+                stationId:null,
             }
         }
     },
@@ -139,8 +157,40 @@ export default {
 
     },
     mounted() {
+        this.getgunList()
+        this.getstationList()
+        this.reportcentre()
     },
     methods: {
+        
+        //获取电枪列表
+        getgunList(){
+            let that = this
+            gunList().then(response => {
+                
+                that.gunlist = response.data
+            })
+        },
+        //获取电站列表
+        getstationList(){
+            let that = this
+            stationList().then(response => {
+                
+                that.stationlist = response.rows
+            })
+        },
+        
+        reportcentre() {
+            let that = this
+            this.loading = true
+            reportcentre(this.queryParams).then(response => {
+                that.tabledata=[]
+                
+                that.loading = false
+                that.total = response.total
+                that.tabledata = response.rows
+            })
+        },
     }
 }
 </script>

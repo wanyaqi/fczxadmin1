@@ -228,7 +228,8 @@
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>订单折扣：</strong>
-                                <span>{{orderdetail.discountRate}}</span>
+                                <span>{{ orderdetail.discountRate?orderdetail.discountRate==100?'无折扣':orderdetail.discountRate/10+'折':'-' }}</span>
+                                
                              </div>
                         </el-col>
                         <el-col :span="6">
