@@ -89,7 +89,7 @@
                         </div>
                         <div class="trendbox">
                             <span class="t1">分润方式</span>
-                            <span class="t2" style="color: #F56D1C;margin-left: 10px;">服务费分润</span>
+                            <span class="t2" style="color: #F56D1C;margin-left: 10px;">无</span>
                             <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
                             <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
                         </div>

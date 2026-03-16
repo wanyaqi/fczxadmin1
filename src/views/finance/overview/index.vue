@@ -111,15 +111,15 @@
                 <el-col :span="8">
                     <div class="searchboxlist1">
                         <!-- <span>支付时间</span> -->
-                        <el-date-picker v-model="dateRange" style="width: 100%;height: 32px;" value-format="yyyy-MM-dd"
+                        <el-date-picker v-model="dateRange1" style="width: 100%;height: 32px;" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期"></el-date-picker>
+                            end-placeholder="结束日期" @change="timeChange1"></el-date-picker>
                     </div>
                 </el-col>
                 <el-col :span="16">
                     <div class="filtratebox">
-                <el-button type="primary" size="small">查询</el-button>
-                <el-button size="small">重置</el-button>
+                <el-button type="primary" size="small" @click="getfinanceData1">查询</el-button>
+                <el-button size="small" @click="reshfun1">重置</el-button>
                 <!-- <el-button size="small">导出订单</el-button> -->
             </div>
                 </el-col>
@@ -144,7 +144,7 @@
                             </div>
                         </div>
                         <div class="bottomtotalcon">
-                            <div v-for="(item,index) in viewdata.stations" :key="index">
+                            <div v-for="(item,index) in viewdata1.stations" :key="index">
                                 <span>{{ item.name }}</span>
                                 <span>{{item.sharingRate}}</span>
                                 <span>{{item.sharingPrice}}</span>
@@ -156,7 +156,7 @@
                     <span class="nametitle">分润总和</span>
                     <div class="occupynamesh">
                         <span class="t1">分润总额度(元)</span>
-                        <span class="t1 t2">{{viewdata.sharingPrice}}</span>
+                        <span class="t1 t2">{{viewdata1.sharingPrice}}</span>
                         <span class="t1 t3">分润费：若是固定抽成，按每笔结算订单进行抽成（含卡券收入抽成） </span>
                         <span class="t1 t3">已在结算服务费中进行扣除，可点击查看具体明细。</span>
                     </div>
@@ -165,11 +165,11 @@
                 <el-col :xs="24" :sm="24" :md="12" :lg="8">
                     <span class="nametitle">开户信息</span>
                     <div class="occupynamesh">
-                        <span class="t1">运营商：{{viewdata.merchantName}}</span>
+                        <span class="t1">运营商：{{viewdata1.merchantName}}</span>
                         <span class="t1">商家性质：加盟商</span>
-                        <span class="t1">开户行名称：{{viewdata.merchantInfo.bankName}}</span>
-                        <span class="t1">收款卡号：{{viewdata.merchantInfo.bankCode}}</span>
-                        <span class="t1">预留手机号：{{viewdata.merchantInfo.legalMobile}}</span>
+                        <span class="t1">开户行名称：{{viewdata1.merchantInfo.bankName}}</span>
+                        <span class="t1">收款卡号：{{viewdata1.merchantInfo.bankCode}}</span>
+                        <span class="t1">预留手机号：{{viewdata1.merchantInfo.legalMobile}}</span>
                     </div>
                 </el-col>
             </el-row>
@@ -260,12 +260,21 @@ export default {
             radio:1,
             dialogTableVisible:false,
             dateRange: '',
+            dateRange1: '',
             input: '',
             viewdata:{
                 merchantInfo:{},
                 stations:[],
             },
+            viewdata1:{
+                merchantInfo:{},
+                stations:[],
+            },
             queryParams: {
+                endTime: null,
+                startTime: null,
+            },
+            queryParams1: {
                 endTime: null,
                 startTime: null,
             },
@@ -284,6 +293,7 @@ export default {
     },
     mounted() {
         this.getfinanceData()
+        this.getfinanceData1()
     },
     methods: {
         tokaihu(){
@@ -294,7 +304,13 @@ export default {
             this.queryParams.startTime = null
                 this.queryParams.endTime = null
                 this.getfinanceData()
-        },        
+        },  
+        reshfun1   (){
+            this.dateRange1 = null
+            this.queryParams1.startTime = null
+                this.queryParams1.endTime = null
+                this.getfinanceData1()
+        },   
         towithdrawsq(){
             let that = this
             if(this.tcquery.withdrawalAmount < 100 && this.tcquery.withdrawalType == 2){
@@ -326,9 +342,15 @@ export default {
         },
         getfinanceData(){
             let that = this
-            financeData(this.queryParams).then(response => {
-                
+            financeData(this.queryParams).then(response => {                
                 this.viewdata = response.data
+            })
+        },
+        getfinanceData1(){
+            let that = this
+            financeData(this.queryParams1).then(response => {
+                
+                this.viewdata1 = response.data
             })
         },
         timeChange(val) {
@@ -338,6 +360,16 @@ export default {
             }else {
                 this.queryParams.startTime = null
                 this.queryParams.endTime = null
+            }
+            
+        },
+        timeChange1(val) {
+            if (val) {
+                this.queryParams1.startTime = val[0]
+                this.queryParams1.endTime = val[1]
+            }else {
+                this.queryParams1.startTime = null
+                this.queryParams1.endTime = null
             }
             
         }

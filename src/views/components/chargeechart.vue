@@ -42,7 +42,7 @@
         </div>
         <div class="usernum">
           <span>本月充电用户数：{{homeData.monthChargeAccountNumber}}人</span>
-          <span>本月充电用户新增：{{homeData.yesterdayTotalAccountNumber}}人</span>
+          <span>本月充电用户新增：{{homeData.monthTotalAccountNumber}}人</span>
         </div>
       </div>
     </div>
