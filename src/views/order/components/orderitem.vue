@@ -188,7 +188,11 @@ export default {
     },
     methods: {
         topage(data){
-            this.$router.push({ path: "/order/order-data/detail/"+data.chargeOrderId });
+            if(this.type != 1){
+                this.$router.push({ path: "/order/order-data/detail/"+data.chargeOrderId });
+            }else{
+                this.$router.push({ path: "/order/order-realorder/detail/"+data.chargeOrderId });
+            }
         },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};

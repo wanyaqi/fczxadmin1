@@ -163,6 +163,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/order/order-realorder',
+    component: Layout,
+    hidden: true,
+    permissions: ['order:realorder:list'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/order/orderData/index'),
+        name: 'Data',
+        meta: { title: '订单详情', activeMenu: '/order/realorder' }
+      }
+    ]
+  },
+  {
     path: '/charging/price',
     component: Layout,
     hidden: true,

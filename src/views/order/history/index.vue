@@ -561,6 +561,9 @@ export default {
         span{
             cursor: pointer;
         }
+        span:hover {
+            color: #F56D1C;
+        }
         .active{
             color: #F56D1C;
         }
