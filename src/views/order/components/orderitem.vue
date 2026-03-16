@@ -108,7 +108,7 @@
                             <span>{{scope.row.startSoc}}%</span>
                         </div>
                         <div>
-                            <strong>结束SOC：</strong>
+                            <strong>{{ type != 1 ? '结束SOC：' : '当前SOC：'}}</strong>
                             <span>{{scope.row.endSoc}}%</span>
                         </div>
                         <div>
@@ -127,7 +127,7 @@
                         </div>
                         <div>
                             <strong>订单折扣：</strong>
-                            <span>{{ scope.row.rvalue?scope.row.rvalue==100?'无折扣':scope.row.rvalue+'%':'-' }}</span>
+                            <span>{{ scope.row.rvalue?scope.row.rvalue==100?'无折扣':scope.row.rvalue/10+'折':'-' }}</span>
                         </div>
                         <div>
                             <strong>支付时间：</strong>

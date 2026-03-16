@@ -65,38 +65,39 @@
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>企业名称：</strong>
-                                <span>{{orderdetail.companyName}}</span>
+                                <span>{{orderdetail.companyName||'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>用户昵称：</strong>
                                 <span>{{orderdetail.nickname}}</span>
-                                <i style="color: #F56D1C;">VIP 1  机构</i>
+                                <i style="color: #F56D1C;" v-if="orderdetail.companyId!=0">机构</i>
+                                <i style="color: #F56D1C;" v-if="orderdetail.level!=0">VIP {{orderdetail.level}}</i>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>启动方式：</strong>
-                                <span>{{orderdetail.qiDongType}}</span>
+                                <span>{{orderdetail.qiDongType?orderdetail.qiDongType=1010?'微信小程序':'APP':'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>车牌号：</strong>
-                                <span>{{orderdetail.licenseNumber}}</span>
+                                <span>{{orderdetail.licenseNumber||'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>VIN码：</strong>
-                                <span>{{orderdetail.vin}}</span>
+                                <span>{{orderdetail.vin||'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>车型：</strong>
-                                <span>{{orderdetail.cardType}}</span>
+                                <span>{{orderdetail.cardType||'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
@@ -239,7 +240,7 @@
                         <el-col :span="6">
                             <div class="grid-content">
                                 <strong>券抵扣金额：</strong>
-                                <span>{{orderdetail.couponPrice}}</span>
+                                <span>{{orderdetail.couponPrice||'-'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
