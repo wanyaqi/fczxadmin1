@@ -6,7 +6,10 @@
                     <div class="listflexbox">
                         <div>
                             <strong>提现状态：</strong>
-                            <span style="color: #F56D1C;margin-right: 5px;" class="actsta">提现中</span>
+                            <span style="color: #F56D1C;margin-right: 5px;" class="actsta" v-if="scope.row.status==3100">提现中</span>
+                            <span style="margin-right: 5px;" class="actsta" v-else-if="scope.row.status==3200">提现成功</span>
+                            <span style="margin-right: 5px;color: red;" class="actsta" v-else-if="scope.row.status==3300">提现失败</span>
+                            <span style="margin-right: 5px;" class="actsta" v-else>暂不打款</span>
 
                         </div>
                         <div>

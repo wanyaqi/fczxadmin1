@@ -75,7 +75,6 @@
             <div class="filtratebox">
                 <el-button type="primary" size="small" @click="getstatics">查询</el-button>
                 <el-button size="small" @click="reshdata()">重置</el-button>
-                <el-button size="small">导出订单</el-button>
             </div>
         </div>
         
@@ -111,7 +110,9 @@
                                 <div>
                                 <div>
                                     <span>{{ item.name }}</span>
-                                    <el-tooltip class="item"  effect="light" :content="item.remark" placement="top">
+                                    <el-tooltip class="item"  effect="light" placement="top">
+                                        <div slot="content" v-if="item.id!=3">{{item.remark}}</div>
+                                        <div slot="content" v-else>用户支付手续费费是由微信、银联、支付宝等支付通道收取，从每月应结算的充电费总额中扣除千分之6，<br>每笔结算必须扣除。结算总金额*千分之六。由第三方支付收取6‰ 的通道费用（通道费 = 结算金额 * 6‰） </div>
                                         <img src="../../../assets/images/order/ywicon.png" alt="">
                                     </el-tooltip>
                                    
@@ -249,16 +250,16 @@ export default {
             tabledata:[],
             input: '',
             itemlist:[
-                {name:'分润',remark:'分润',price:0,id:1},
-                {name:'sass费',remark:'sass费',price:0,id:2},
-                {name:'支付手续费',remark:'支付手续费',price:0,id:3},
-                {name:'引流抽成',remark:'引流抽成',price:0,id:4},
-                {name:'其他',remark:'其他',price:0,id:5},
+                {name:'分润',remark:'按合同约定方式及约定比例分润金额。',price:0,id:1},
+                {name:'sass费',remark:'当前平台优惠，不收取SaaS费。',price:0,id:2},
+                {name:'支付手续费',remark:'',price:0,id:3},
+                {name:'引流抽成',remark:'暂无',price:0,id:4},
+                {name:'其他',remark:'暂无',price:0,id:5},
             ],
             itemlist1:[
-                {name:'优惠券',remark:'优惠券',price:0,id:1},
-                {name:'米豆',remark:'米豆',price:0,id:2},
-                {name:'会员折扣',remark:'会员折扣',price:0,id:3}
+                {name:'优惠券',remark:'平台营销发放，用户抵扣消费。',price:0,id:1},
+                {name:'米豆',remark:'米豆是平台虚拟资产，可抵扣充电费用。',price:0,id:2},
+                {name:'会员折扣',remark:'平台星级用户可享受的充电服务费折扣。',price:0,id:3}
             ],
             queryParams: {
                 stationId:null,
@@ -295,7 +296,12 @@ export default {
         this.getplalist()
     },
     methods: {
-        
+        // exportfun(){
+        //     let that = this
+        //     this.download('/invoice/export', {
+        //         ...this.queryParams
+        //     }, `发票管理_${new Date().getTime()}.xlsx`)
+        // },
         getstatics(){
             let that = this
             plastatics(this.queryParams).then(response => {
@@ -333,6 +339,10 @@ export default {
         
         exportfun(){
             let that = this
+            this.$notify({
+                title: '提示',
+                message: '由于数据量过大，请耐心等待下载完成！'
+                });
             this.download('/platformSettlement/export', {
                 ...this.queryParams
             }, `结算账单_${new Date().getTime()}.xlsx`)
@@ -722,5 +732,9 @@ color: #333333;
     display: flex;
     justify-content: flex-end;
     z-index: 10;
+}
+.tooltipclass{
+    max-width: 300px;
+    width: 300px;
 }
 </style>

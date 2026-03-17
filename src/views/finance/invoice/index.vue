@@ -337,12 +337,13 @@ export default {
             })
         },
         handleSizeChange(val) {
-            this.querylistParams.pageSize = val
-            this.getplalist()
+            this.queryParams.pageNum =1
+            this.queryParams.pageSize = val
+            this.getinvoicelist()
         },
         handleCurrentChange(val) {
-            this.querylistParams.pageNum = val
-            this.getplalist()
+            this.queryParams.pageNum = val
+            this.getinvoicelist()
         },
         listtimefun(val){
             

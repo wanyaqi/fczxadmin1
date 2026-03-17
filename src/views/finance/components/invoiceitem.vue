@@ -26,17 +26,19 @@
                         </div>
                         <div>
                             <strong>申请账号：</strong>
-                            <span>{{ scope.row.user }}</span>
+                            <span>{{ scope.row.user || '-' }}</span>
                         </div>
                         <div>
-                            <strong>充电单号：</strong>
-                            <strong style="color: #333333;">{{ scope.row.serialNo }}</strong>
-                            <img @click="copyText(scope.row.serialNo)" src="../../../assets/images/order/codecopy.png" alt="">
+                            <strong>用户昵称：</strong>
+                            <strong style="color: #333333;">{{ scope.row.nickname|| '-' }}</strong>
+                            <!-- <img @click="copyText(scope.row.serialNo)" src="../../../assets/images/order/codecopy.png" alt=""> -->
                         </div>
-                        <div>
+                        <div style="height: 28px;">
+                        </div>
+                        <!-- <div>
                             <strong>电站名称：</strong>
                             <span>{{ scope.row.stationName }}</span>
-                        </div>
+                        </div> -->
                     </div>
                 </template>
             </el-table-column>
@@ -50,15 +52,17 @@
                         </div>
                         <div>
                             <strong>发票抬头：</strong>
-                            <span>{{ scope.row.titleName }}</span>
+                            <span>{{ scope.row.titleName  || '-'}}</span>
                         </div>
                         <div>
                             <strong>企业税号：</strong>
-                            <span>{{ scope.row.taxId }}</span>
+                            <span>{{ scope.row.taxId  || '-'}}</span>
                         </div>
                         <div>
                             <strong>开户行名称：</strong>
-                            <span>{{ scope.row.bank }}</span>
+                            <span>{{ scope.row.bank  || '-'}}</span>
+                        </div>
+                        <div style="height: 28px;">
                         </div>
                     </div>
                 </template> </el-table-column>
@@ -67,23 +71,23 @@
                     <div class="listflexbox">
                         <div>
                             <strong>开票电量(度)：</strong>
-                            <span>{{ scope.row.degree }}</span>
+                            <span>{{ scope.row.degree  || '-'}}</span>
                         </div>
                         <div>
                             <strong>电费(元)：</strong>
-                            <span>{{ scope.row.electricityAmount }}</span>
+                            <span>{{ scope.row.electricityAmount || '-' }}</span>
                         </div>
                         <div>
                             <strong>服务费(元)：</strong>
-                            <span>{{ scope.row.serviceAmount }}</span>
+                            <span>{{ scope.row.serviceAmount  || '-'}}</span>
                         </div>
                         <div>
                             <strong>开票总额(元)：</strong>
-                            <span>{{ scope.row.amount }}</span>
+                            <span>{{ scope.row.amount  || '-'}}</span>
                         </div>
                         <div>
                             <strong>税费(元)：</strong>
-                            <span>{{ scope.row.totalNumber }}</span>
+                            <span>{{ scope.row.totalNumber  || '-'}}</span>
                         </div>
                     </div>
                 </template> </el-table-column>
@@ -92,7 +96,7 @@
                     <div class="listflexbox">
                         <div>
                             <strong>开票主体：</strong>
-                            <span>{{ scope.row.merchantName }}</span>
+                            <span>{{ scope.row.merchantName  || '-'}}</span>
                         </div>
                         <div>
                             <strong>领取方式：</strong>
@@ -100,12 +104,14 @@
                         </div>
                         <div>
                             <strong>电子邮箱：</strong>
-                            <strong style="color: #333333;">{{ scope.row.email }}</strong>
+                            <strong style="color: #333333;">{{ scope.row.email  || '-'}}</strong>
                             <img @click="copyText(scope.row.email)" src="../../../assets/images/order/codecopy.png" alt="">
                         </div>
                         <div>
                             <strong>收件电话：</strong>
-                            <span>{{ scope.row.phone }}</span>
+                            <span>{{ scope.row.phone  || '-'}}</span>
+                        </div>
+                        <div style="height: 28px;">
                         </div>
                     </div>
                 </template> </el-table-column>
