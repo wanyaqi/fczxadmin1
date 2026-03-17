@@ -148,7 +148,7 @@
             </div>
         </div>
 
-        <el-dialog :visible.sync="dialogTableVisible"  top="calc(50vh - 230px) !important" custom-class="dialogclass" width="400px" :show-close="false">
+        <el-dialog :visible.sync="dialogTableVisible" @close="fullName = null"  top="calc(50vh - 230px) !important" custom-class="dialogclass" width="400px" :show-close="false">
             <div slot="title" style="padding-bottom: 20px;">
                 <div  class="diatitle">
                     <span class="t1">开具发票</span>
@@ -613,9 +613,7 @@ export default {
         cursor: pointer;
 
         // background-color: red;
-        >:nth-child(2n) {
-            // background: linear-gradient(180deg, #FFFFFF, #FFF9F7);
-        }
+       
 
         :hover {
             // background: red;

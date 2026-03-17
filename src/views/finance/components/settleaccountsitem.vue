@@ -27,7 +27,7 @@
                     <span v-else>未知</span>
                 </template> </el-table-column>
             <el-table-column prop="stationId" label="电站ID" width="80"> </el-table-column>
-            <el-table-column prop="stationName" label="充电场站" width="220"> </el-table-column>
+            <!-- <el-table-column prop="stationName" label="充电场站" width="220"> </el-table-column> -->
             <el-table-column prop="settleSource" label="订单来源" width="160">
                 <template slot-scope="scope">
                     <span v-if="scope.row.settleSource==6100">充电收入</span>
@@ -35,7 +35,10 @@
                 </template> </el-table-column>
             <el-table-column prop="merchantReceivableAmount" label="运营商应收金额（元）" width="170"> </el-table-column>
             <el-table-column prop="platformSubsidyAmount" label="平台营销补贴（元）" width="150"> </el-table-column>
-            <el-table-column  prop="sharingType" label="分润方式"  width="120"> </el-table-column>
+            <el-table-column  prop="sharingType" label="分润方式"  width="120">
+                <template>
+                    <span>-</span>
+                </template> </el-table-column>
             <el-table-column prop="shareAmount" label="分润" width="80"> </el-table-column>
             <el-table-column prop="percentageAmount" label="sass服务费" width="100"> </el-table-column>
             <el-table-column prop="commissionAmount" label="支付手续费" width="100"> </el-table-column>
