@@ -46,10 +46,10 @@
                     <span class="nametitle">税费列表</span>
                     <div class="occupynameleft leftblue">
                         <div>
-                        <span class="t1">开票总金额(元)</span><div class="t2"><span>{{viewdata.invoiceTotalPrice||0}}</span></div>
+                        <span class="t1">开票总金额(元)</span><div class="t2"><span>{{viewdata.invoiceTotalPrice}}</span></div>
                        </div>
                        <div>
-                        <span class="t1">税点总金额(元)</span><div class="t2"> <span>{{viewdata.tax||0}}</span></div>
+                        <span class="t1">税点总金额(元)</span><div class="t2"> <span>{{viewdata.tax}}</span></div>
                        </div>
                     </div>
                 </el-col>
@@ -279,9 +279,9 @@ export default {
                 startTime: null,
             },
             tcquery:{
-                commissionAmount:10,
+                commissionAmount:'10.00',
                 merchantId:null,
-                actualAmount:0,
+                actualAmount:'0.00',
                 remark:'提现',
                 withdrawalAmount:null,
                 withdrawalType:1,
@@ -336,8 +336,8 @@ export default {
                 this.$modal.msgWarning("提示：最低提现金额100！");
                 // this.tcquery.withdrawalAmount = 0
             }else{
-                this.tcquery.commissionAmount = 10
-                this.tcquery.actualAmount = this.tcquery.withdrawalAmount - this.tcquery.commissionAmount
+                this.tcquery.commissionAmount = '10.00'
+                this.tcquery.actualAmount = this.tcquery.withdrawalAmount - this.tcquery.commissionAmount>0?(this.tcquery.withdrawalAmount - this.tcquery.commissionAmount).toFixed(2):0.00
             }
         },
         getfinanceData(){

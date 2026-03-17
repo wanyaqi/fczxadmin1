@@ -137,7 +137,10 @@
                                 <div>
                                 <div>
                                     <span>{{ item.name }}</span>
-                                    <img src="../../../assets/images/order/ywicon.png" alt="">
+                                    <el-tooltip class="item"  effect="light" placement="top">
+                                        <div slot="content">{{item.remark}}</div>
+                                        <img src="../../../assets/images/order/ywicon.png" alt="">
+                                    </el-tooltip>
                                 </div>
                                 <span>{{item.price}}</span>
                             </div>
