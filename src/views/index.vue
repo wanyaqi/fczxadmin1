@@ -119,7 +119,7 @@
                   <div class="listboxinfo" v-for="(item, index) in sortlist" :key="index">
                     <span class="t4">{{index+1}}</span>
                     <span class="t1">{{ item.chargingMethod }}</span>
-                    <span class="t2">{{ item.quantity }}KW</span>
+                    <span class="t2">{{ item.quantity>1000 ? (item.quantity/1000).toFixed(2) + 'KW' : item.quantity}}</span>
                     <span class="t3">{{ (item.proportion*100).toFixed(2) }}%</span>
                   </div>
                 </div>
@@ -401,11 +401,11 @@ export default {
   }
   .t2{
     display: block;
-    width: 70px;
+    width: 80px;
   }
   .t3{
     display: block;
-    width: 60px;
+    width: 70px;
     text-align: right;
   }
   .t4{

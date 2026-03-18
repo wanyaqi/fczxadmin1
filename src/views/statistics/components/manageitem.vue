@@ -62,8 +62,8 @@
             <el-table-column label="单枪日均电量（度）" min-width="200">
                 <template slot-scope="scope">
                     <span>单枪日均：{{scope.row.singleSpearDayAverageNumber}}</span>
-                    <span>直流：{{scope.row.jiaoLiuSingleSpearDayAverage}}</span>
-                    <span>交流：{{scope.row.zhiLiuSingleSpearDayAverage}}</span>
+                    <span>直流：{{scope.row.zhiLiuSingleSpearDayAverage}}</span>
+                    <span>交流：{{scope.row.jiaoLiuSingleSpearDayAverage}}</span>
                     <span class="zwbox"></span>
                     <span class="zwbox"></span>
                 </template>

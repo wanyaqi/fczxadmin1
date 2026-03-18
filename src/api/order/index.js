@@ -494,3 +494,12 @@ export function occupystatistics(data) {
     params: data
   })
 }
+//图表
+
+export function getpowerStatistics(data) {
+  return request({
+    url: '/statistics/powerStatistics',
+    method: 'get',
+    params: data
+  })
+}
