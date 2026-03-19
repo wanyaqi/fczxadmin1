@@ -503,3 +503,13 @@ export function getpowerStatistics(data) {
     params: data
   })
 }
+//对比图
+
+
+export function overviewcompare(data) {
+  return request({
+    url: '/business/overview/compare',
+    method: 'post',
+    data: data
+  })
+}

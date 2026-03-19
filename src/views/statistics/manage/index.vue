@@ -83,7 +83,7 @@
                                 <img v-else-if="index1 == 1" src="../../../assets/images/order/ranking2.png" alt="">
                                 <img v-else src="../../../assets/images/order/ranking3.png" alt="">
                                 <div class="rankingname" :class="'rankingname' + (index1 + 1)">
-                                    <span v-if="item.id == 'channel'">{{ item1.type=='1010'?'小程序':'APP' }}</span>
+                                    <span v-if="item.id == 'channel'">{{ item1.type == '1010' ? '小程序' : 'APP' }}</span>
                                     <span v-else>{{ item1.type }}</span>
                                     <div class="rankingnum" v-if="item.id == 'channel'">
                                         <span>电量：{{ item1.object }} 度</span>
@@ -147,32 +147,26 @@
             </div>
             <div class="topsel">
                 <div>
-                    <el-radio-group v-model="qurechartdata.isCollapse" @input="dayduibi()">
-                        <el-radio-button label="day">日对比</el-radio-button>
-                        <el-radio-button label="month">周对比</el-radio-button>
-                        <el-radio-button label="Wednesday">月对比</el-radio-button>
+                    <el-radio-group v-model="qurechartdata.type" @input="dayduibi()">
+                        <el-radio-button :label="1">日对比</el-radio-button>
+                        <el-radio-button :label="2">周对比</el-radio-button>
+                        <el-radio-button :label="3">月对比</el-radio-button>
                     </el-radio-group>
                 </div>
                 <div>
                     <div class="">
                         <span style="font-size: 16px;color: #606266;margin-left: 20px;">目标周期：</span>
-                        <template v-if="qurechartdata.isCollapse == 'day'">
-                            <el-date-picker v-model="qurechartdata.sttime"
-                            value-format="yyyy-MM-dd" type="date" placeholder="选择天"></el-date-picker>
+                        <template v-if="qurechartdata.type == 1">
+                            <el-date-picker v-model="day1" value-format="yyyy-MM-dd" type="date"
+                                placeholder="选择天" @change="comparisonTargetsin"></el-date-picker>
                         </template>
-                        <template v-else-if="qurechartdata.isCollapse == 'month'">
-                            <el-date-picker
-                            v-model="qurechartdata.sttime"
-                            type="week"
-                            format="yyyy 第 WW 周"
-                            placeholder="选择周">
+                        <template v-else-if="qurechartdata.type == 2">
+                            <el-date-picker v-model="week1" type="week" format="yyyy 第 WW 周"
+                                placeholder="选择周" @change="comparisonTargetsin">
                             </el-date-picker>
                         </template>
-                        <template v-else-if="qurechartdata.isCollapse == 'Wednesday'">
-                            <el-date-picker
-                            v-model="qurechartdata.sttime"
-                            type="month"
-                            placeholder="选择月">
+                        <template v-else-if="qurechartdata.type == 3">
+                            <el-date-picker v-model="month1" type="month" placeholder="选择月" @change="comparisonTargetsin">
                             </el-date-picker>
                         </template>
                     </div>
@@ -180,30 +174,24 @@
                 <div>
                     <div class="">
                         <span style="font-size: 16px;color: #606266;margin-left: 20px;">对比周期：</span>
-                            <template v-if="qurechartdata.isCollapse == 'day'">
-                            <el-date-picker v-model="qurechartdata.entime"
-                            value-format="yyyy-MM-dd" type="date" placeholder="选择天"></el-date-picker>
+                        <template v-if="qurechartdata.type == 1">
+                            <el-date-picker v-model="day2" value-format="yyyy-MM-dd" type="date"
+                                placeholder="选择天" @change="comparisonTargetsin"></el-date-picker>
                         </template>
-                        <template v-else-if="qurechartdata.isCollapse == 'month'">
-                            <el-date-picker
-                            v-model="qurechartdata.entime"
-                            type="week"
-                            format="yyyy 第 WW 周"
-                            placeholder="选择周">
+                        <template v-else-if="qurechartdata.type == 2">
+                            <el-date-picker v-model="week2" type="week" format="yyyy 第 WW 周"
+                                placeholder="选择周" @change="comparisonTargetsin">
                             </el-date-picker>
                         </template>
-                        <template v-else-if="qurechartdata.isCollapse == 'Wednesday'">
-                            <el-date-picker
-                            v-model="qurechartdata.entime"
-                            type="month"
-                            placeholder="选择月">
+                        <template v-else-if="qurechartdata.type == 3">
+                            <el-date-picker v-model="month2" type="month" placeholder="选择月" @change="comparisonTargetsin">
                             </el-date-picker>
                         </template>
                     </div>
                 </div>
             </div>
             <div style="margin-top: 20px;margin-bottom: 20px;">
-                <el-radio-group v-model="qurechartdata.type" size="small">
+                <el-radio-group v-model="qurechartdata.comparisonTargets" size="small" @input="comparisonTargetsin()">
                     <el-radio-button :label="1">充电数</el-radio-button>
                     <el-radio-button :label="2">充电量</el-radio-button>
                     <el-radio-button :label="3">服务费原价总额</el-radio-button>
@@ -221,7 +209,7 @@
 </template>
 
 <script>
-import { stationList, busheader, bustop, buslist } from "@/api/order/index"
+import { stationList, busheader, bustop, buslist, overviewcompare } from "@/api/order/index"
 import manageitem from '../components/manageitem'
 import * as echarts from "echarts";
 export default {
@@ -234,12 +222,18 @@ export default {
         return {
             show3: false,
             myChartStyle: { float: "left", width: "100%", height: "400px" },
-            myChart:{},
+            myChart: {},
             qurechartdata: {
-                isCollapse: 'day',
                 type: 1,
-                sttime: null,
-                entime: null,
+                comparisonTargets: 1,
+                goal: null,
+                compare: null,
+                year:null,
+                week:null,
+                compareYear:null,
+                compareWeek:null,
+                goalMonth:null,
+                compareMonth:null,
             },
             stationlist: [],
             queryParams: {
@@ -262,175 +256,281 @@ export default {
             dialogTableVisible: false,
             dateRange: '',
             input: '',
-            dayarr:['目标-2026/03/18', '对比-2026/03/18'],
-            daytime:['00:00','01:00','02:00','03:00','04:00','05:00','06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00','23:00'],
-            daydata:[120, 132, 101, 334, 90, 230, 210,120, 132, 101, 334, 90, 230, 210,120, 132, 101, 334, 90, 230, 210, 90, 230, 210, 210],
-            daydata1:[220, 182, 191, 234, 290, 330, 310,220, 182, 191, 234, 290, 330, 310,220, 182, 191, 234, 290, 330, 310, 234, 290, 330, 310],
+            dayarr: [],
+            daytime: [],
+            daydata: [],
+            daydata1: [],
+            day1: '',
+            day2: '',
+            week1: '',
+            week2: '',
+            month1: '',
+            month2: '',
         }
     },
-    computed: {
+    watch: {
+       
+        // queryParams: {
+        //     handler(newVal, oldVal) {
+        //         this.getbusheader()
+        //         this.getbustop()
+        //     }
+        // },
+    },
+        computed: {
 
-    },
-    mounted() {
-        this.getstationList()
-        this.getbusheader()
-        this.getbustop()
-        this.getbuslist()
-        this.initEcharts()
-    },
-    methods: {
-        sendfun() {
+        },
+        mounted() {
+            if(!this.day1){
+                let today = new Date();
+                let yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                console.log(this.formatDate(yesterday)); // 输出昨天的日期和时间
+                this.day1=this.formatDate(today)
+                this.day2=this.formatDate(yesterday)
+
+            }
+            this.getstationList()
             this.getbusheader()
             this.getbustop()
             this.getbuslist()
+            this.getoverviewcompare()
         },
-        reshdata() {
-            this.queryParams = {
-                stationId: null,
-                endTime: null,
-                startTime: null,
-                time: null,
-                pageNum: 1,
-                pageSize: 20
-            }
-            this.getbusheader()
-            this.getbustop()
-            this.getbuslist()
-        },
-        //获取经营头部数据        
-        getbusheader() {
-            let that = this
-            busheader(this.queryParams).then(response => {
+        methods: {
+            sendfun() {
+                this.getbusheader()
+                this.getbustop()
+                this.getbuslist()
+            },
+            reshdata() {
+                this.queryParams = {
+                    stationId: null,
+                    endTime: null,
+                    startTime: null,
+                    time: null,
+                    pageNum: 1,
+                    pageSize: 20
+                }
+                this.getbusheader()
+                this.getbustop()
+                this.getbuslist()
+            },
+            //获取经营头部数据        
+            getbusheader() {
+                let that = this
+                busheader(this.queryParams).then(response => {
 
-                this.topview = response.data
-            })
-        },
-        getbustop() {
-            let that = this
-            bustop(this.queryParams).then(response => {
+                    this.topview = response.data
+                })
+            },
+            getbustop() {
+                let that = this
+                bustop(this.queryParams).then(response => {
 
-                this.list[0].listchil = response.data.channel
-                this.list[1].listchil = response.data.degreeCount
-                this.list[2].listchil = response.data.degreeRank
-                this.list[3].listchil = response.data.gunCount
-                this.list[4].listchil = response.data.water
-            })
-        },
-        getbuslist() {
-            this.loading = true
-            let that = this
-            buslist(this.queryParams).then(response => {
+                    this.list[0].listchil = response.data.channel
+                    this.list[1].listchil = response.data.degreeCount
+                    this.list[2].listchil = response.data.degreeRank
+                    this.list[3].listchil = response.data.gunCount
+                    this.list[4].listchil = response.data.water
+                })
+            },
+            getbuslist() {
+                this.loading = true
+                let that = this
+                buslist(this.queryParams).then(response => {
 
-                that.tabledata = []
+                    that.tabledata = []
 
-                that.loading = false
-                that.total = response.total
-                that.tabledata = response.rows
-            })
-        },
-        //获取电站列表
-        getstationList() {
-            let that = this
-            stationList().then(response => {
-
-                that.stationlist = response.rows
-            })
-        },
-
-        paytimefun(val) {
-
-            if (val) {
-                this.queryParams.startTime = val[0]
-                this.queryParams.endTime = val[1]
-            } else {
-                this.queryParams.startTime = null
-                this.queryParams.endTime = null
-            }
-        },
-
-        handleSizeChange(val) {
-            this.queryParams.pageSize = val
-            this.getbuslist()
-        },
-        handleCurrentChange(val) {
-            this.queryParams.pageNum = val
-            this.getbuslist()
-        },
-        dayduibi(){
-            console.log(this.qurechartdata)
-            this.qurechartdata.sttime=null,this.qurechartdata.entime=null
-            if(this.qurechartdata.isCollapse=='day'){
-                this.dayarr=['目标-2026/03/18', '对比-2026/03/18']
-                this.daytime=['00:00','01:00','02:00','03:00','04:00','05:00','06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00','23:00']
-                this.daydata=[120, 132, 101, 334, 90, 230, 210,120, 132, 101, 334, 90, 230, 210,120, 132, 101, 334, 90, 230, 210, 90, 230, 210, 210]
-                this.daydata1=[220, 182, 191, 234, 290, 330, 310,220, 182, 191, 234, 290, 330, 310,220, 182, 191, 234, 290, 330, 310, 234, 290, 330, 310]
-        
-            }else if(this.qurechartdata.isCollapse=='month'){
-                this.dayarr=['目标-2026第一周', '对比-2026第二周']
-                this.daytime=['周一', '周二', '周三', '周四', '周五', '周六', '周日']
-                this.daydata=[401, 255, 387, 444, 210, 333, 490]
-                this.daydata1=[349, 478, 211, 381, 476, 234, 367]
-        
-            }else{
-                this.dayarr=['目标-2026-01', '对比-2026-02']
-                this.daytime=['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31']
-                this.daydata=[345, 289, 456, 200, 500, 398, 277, 412, 305, 223, 488, 356, 299, 401, 255, 387, 444, 210, 333, 490, 267, 378, 421, 245, 310, 476, 234, 367, 432, 288, 399]
-                this.daydata1=[287, 419, 355, 208, 492, 331, 264, 457, 388, 229, 471, 303, 245, 406, 372, 298, 444, 215, 366, 483, 275, 328, 469, 251, 397, 422, 238, 349, 478, 211, 381]
-           }
-           this.initEcharts()
-        },
-        initEcharts() {
-            let that = this
-            // 饼图
-            const option = {
-                title: {
-                    text: ''
-                },
-                tooltip: {
-                    trigger: 'axis'
-                },
-                legend: {
-                    data: this.dayarr,
-                    right:'30px'
-                },
-                grid: {
-                    left: '10px',
-                    right: '20px',
-                    bottom: '50px',
-                    containLabel: true
-                },
-                xAxis: {
-                    type: 'category',
-                    boundaryGap: false,
-                    data: this.daytime
-                },
-                yAxis: {
-                    type: 'value'
-                },
-                series: [
-                    {
-                        name: this.dayarr[0],
-                        type: 'line',symbol: 'circle',
-                        smooth: true,
-                        data: this.daydata
-                    },
-                    {
-                        name: this.dayarr[1],
-                        type: 'line',symbol: 'circle',
-                        smooth: true,
-                        data: this.daydata1
+                    that.loading = false
+                    that.total = response.total
+                    that.tabledata = response.rows
+                })
+            },
+            //数据
+            getoverviewcompare() {
+                if(this.qurechartdata.type == 1){
+                    this.qurechartdata.goal = this.formatDate(this.day1)
+                    this.qurechartdata.compare = this.formatDate(this.day2)
+                }else if(this.qurechartdata.type == 2){
+                    this.qurechartdata.year = this.getWeekInfo(this.week1).year
+                    this.qurechartdata.week = this.getWeekInfo(this.week1).weekNumber
+                    this.qurechartdata.compareYear = this.getWeekInfo(this.week2).year
+                    this.qurechartdata.compareWeek = this.getWeekInfo(this.week2).weekNumber
+                }else if(this.qurechartdata.type == 3){
+                    this.qurechartdata.goalMonth = this.formatDate(this.month1).substring(0,7)
+                    this.qurechartdata.compareMonth = this.formatDate(this.month2).substring(0,7)
+                }
+                console.log(this.qurechartdata)
+                // return
+                overviewcompare(this.qurechartdata).then(response => {
+                    // console.log(response.data.data)
+                    if (this.qurechartdata.type == 1) {
+                        this.dayarr = ['目标-'+response.data.data.diffList[0], '对比-'+response.data.data.diffList[1]]
+                    }else if (this.qurechartdata.type == 2) {
+                        this.dayarr = ['目标-'+this.qurechartdata.year+'年 第'+response.data.data.diffList[0]+'周', '对比-'+this.qurechartdata.compareYear+'年 第'+response.data.data.diffList[1]+'周']
+                    }else {
+                        this.dayarr = ['目标-'+response.data.data.diffList[0], '对比-'+response.data.data.diffList[1]]
                     }
-                ]
-            };
+                    
+                    this.daytime = response.data.data.dateList
+                    this.daydata = response.data.data.goalList
+                    this.daydata1 = response.data.data.compareList
+                    this.initEcharts()
+                })
+            },
+            //获取电站列表
+            getstationList() {
+                let that = this
+                stationList().then(response => {
 
-            this.myChart = echarts.init(document.getElementById("mychart12"));
-            this.myChart.setOption(option);
-            //随着屏幕大小调节图表
-            window.addEventListener("resize", () => {
-                this.myChart.resize();
-            });
-        },
-    }
+                    that.stationlist = response.rows
+                })
+            },
+
+            paytimefun(val) {
+
+                if (val) {
+                    this.queryParams.startTime = val[0]
+                    this.queryParams.endTime = val[1]
+                } else {
+                    this.queryParams.startTime = null
+                    this.queryParams.endTime = null
+                }
+            },
+
+            handleSizeChange(val) {
+                this.queryParams.pageSize = val
+                this.getbuslist()
+            },
+            handleCurrentChange(val) {
+                this.queryParams.pageNum = val
+                this.getbuslist()
+            },
+            comparisonTargetsin(){
+                this.getoverviewcompare()
+            },
+            dayduibi() {
+                console.log(this.qurechartdata)
+                if (this.qurechartdata.type == 1) {
+                   
+
+                } else if (this.qurechartdata.type == 2) {
+                    if(!this.week1){
+                        this.week1 = new Date()
+                        var currentDate = new Date();
+                        currentDate.setDate(currentDate.getDate() - 7);
+                        this.week2 = currentDate
+                    }
+
+                } else {
+                    if(!this.month1){
+                        let today = new Date();
+                        const lastMonthToday = new Date(today.getFullYear(), today.getMonth() - 1, today.getDate());
+                        this.month1 = this.formatDate(lastMonthToday).substring(0, 7)
+                        this.month2 = this.formatDate(today).substring(0, 7)
+                    }
+                    // this.dayarr = ['目标-2026-01', '对比-2026-02']
+                    // this.daytime = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']
+                    // this.daydata = [345, 289, 456, 200, 500, 398, 277, 412, 305, 223, 488, 356, 299, 401, 255, 387, 444, 210, 333, 490, 267, 378, 421, 245, 310, 476, 234, 367, 432, 288, 399]
+                    // this.daydata1 = [287, 419, 355, 208, 492, 331, 264, 457, 388, 229, 471, 303, 245, 406, 372, 298, 444, 215, 366, 483, 275, 328, 469, 251, 397, 422, 238, 349, 478, 211, 381]
+                }
+                this.getoverviewcompare()
+            },
+            initEcharts() {
+                let that = this
+                // 饼图
+                const option = {
+                    title: {
+                        text: ''
+                    },
+                    tooltip: {
+                        trigger: 'axis'
+                    },
+                    legend: {
+                        data: this.dayarr,
+                        right: '30px'
+                    },
+                    grid: {
+                        left: '10px',
+                        right: '20px',
+                        bottom: '50px',
+                        containLabel: true
+                    },
+                    xAxis: {
+                        type: 'category',
+                        boundaryGap: false,
+                        data: this.daytime
+                    },
+                    yAxis: {
+                        type: 'value'
+                    },
+                    series: [
+                        {
+                            name: this.dayarr[0],
+                            type: 'line', symbol: 'circle',
+                            smooth: true,
+                            data: this.daydata
+                        },
+                        {
+                            name: this.dayarr[1],
+                            type: 'line', symbol: 'circle',
+                            smooth: true,
+                            data: this.daydata1
+                        }
+                    ]
+                };
+
+                this.myChart = echarts.init(document.getElementById("mychart12"));
+                this.myChart.setOption(option);
+                //随着屏幕大小调节图表
+                window.addEventListener("resize", () => {
+                    this.myChart.resize();
+                });
+            },
+            //时间格式
+            formatDate(date) {
+                let d = new Date(date),
+                    month = '' + (d.getMonth() + 1),
+                    day = '' + d.getDate(),
+                    year = d.getFullYear();
+
+                if (month.length < 2) 
+                    month = '0' + month;
+                if (day.length < 2) 
+                    day = '0' + day;
+
+                return [year, month, day].join('-');
+            },
+            //今天是第几周
+            getWeekInfo(date) {
+                const now = new Date(date);
+                const startOfYear = new Date(now.getFullYear(), 0, 1); // 获取年初
+                const diffDays = Math.floor((now - startOfYear) / (24 * 60 * 60 * 1000)); // 计算从年初到现在的天数差
+                const weekNumber = Math.ceil((diffDays + startOfYear.getDay() + 1) / 7); // 计算周数
+                let year = now.getFullYear();
+
+               
+
+                return {year,weekNumber};
+
+                // const now = new Date();
+                // const startOfYear = new Date(now.getFullYear(), 0, 1); // 获取年初
+                // const diffDays = Math.floor((now - startOfYear) / (24 * 60 * 60 * 1000)); // 计算从年初到现在的天数差
+                // const weekNumber = Math.ceil((diffDays + startOfYear.getDay() + 1) / 7); // 计算周数
+                // let year = now.getFullYear()+' 第'+weekNumber+'周';
+
+                // const lastWeek = new Date(now);
+                // lastWeek.setDate(now.getDate() - 7); // 减去7天得到上一周的日期
+
+                // const startOfYear1 = new Date(lastWeek.getFullYear(), 0, 1); // 获取年初
+                
+                // const diffDays1 = Math.floor((lastWeek - startOfYear1) / (24 * 60 * 60 * 1000)); // 计算从年初到现在的天数差
+                // const weekNumber1 = Math.ceil((diffDays1 + startOfYear1.getDay() + 1) / 7); // 计算周数
+                // let year1 = lastWeek.getFullYear()+' 第 '+weekNumber1+' 周';
+
+                // return { year, year1 };
+            }
+        }
 }
 </script>
 

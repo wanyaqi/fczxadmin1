@@ -15,9 +15,9 @@
                     <div class="searchboxlist searchboxlist2">
                         <span>日期查询</span>
                         <div class="searchbox">
-                            <el-select v-model="seldayId" placeholder="请选择" width="60">
+                            <el-select v-model="seldayId" placeholder="请选择" width="60" @change="timetype" >
                                 <el-option v-for="(item, index) in selday" :key="index" :label="item.label"
-                                    :value="item.value" @change="timetype" />
+                                    :value="item.value"/>
                             </el-select>
                         </div>
                         <template v-if="seldayId != 'year'">
@@ -26,7 +26,7 @@
                                 end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
                         </template>
                         <template v-if="seldayId == 'year'">
-                            <el-date-picker v-model="dateRange1" style="width: 100%;" value-format="yyyy-MM-dd"
+                            <el-date-picker v-model="queryParams.year" style="width: 100%;" value-format="yyyy-MM-dd"
                                 :type="seldayId" placeholder="请选择查询年份"></el-date-picker>
                         </template>
                     </div>
@@ -58,7 +58,7 @@
                         <div class="toplisttitle">
                             <span class="t1">充电量</span>
                             <div class="t2">
-                                <span class="t3">102,992.85</span>
+                                <span class="t3">{{totalPrice1}}</span>
                                 <span class="t4">度</span>
                             </div>
                             <div class="echart" id="mychart13" :style="myChartStyle"></div>
@@ -128,6 +128,7 @@ export default {
     data() {
         return {
             stationlist: [],
+            totalPrice1:0,
             echartsData:[],
             myChartStyle: { float: "left", width: "99%", height: "200px" },
             myChart: {},
@@ -136,7 +137,6 @@ export default {
             selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
             seldayId: 'daterange',
             dateRange: '',
-            dateRange1: '',
             totalPrice: null,
             tabledata: [],
             total: 0,
@@ -147,6 +147,8 @@ export default {
                 startTime: null,
                 time: null,
                 pageNum: 1,
+                year:null,
+                periodId:1,
                 pageSize: 20
             }
         }
@@ -162,7 +164,7 @@ export default {
     methods: {
         timetype() {
             this.dateRange = null
-            this.dateRange1 = null
+            this.queryParams.year = null
         },
         reshdata() {
             this.queryParams = {
@@ -173,7 +175,7 @@ export default {
                 pageNum: 1,
                 pageSize: 20
             }
-            this.dateRange1 = null
+            this.queryParams.year = null
             this.dateRange = null
             this.getstatistics()
         },
@@ -192,6 +194,13 @@ export default {
         getstatistics() {
             this.loading = true
             let that = this
+            if(this.seldayId=='daterange'){
+                this.queryParams.periodId = 1
+            }else if(this.seldayId=='monthrange'){
+                this.queryParams.periodId = 2
+            }else if(this.seldayId=='year'){
+                this.queryParams.periodId = 3
+            }
             getpowerStatistics(this.queryParams).then(response => {
                 console.log(response.rows)
                 response.rows.forEach((item, index) => {
@@ -199,6 +208,7 @@ export default {
                     item.name=item.typeName
                 })
                 this.echartsData = response.rows
+                this.totalPrice1 = response.totalPrice
                 console.log(response.rows)
                 this.initEcharts()
             })
