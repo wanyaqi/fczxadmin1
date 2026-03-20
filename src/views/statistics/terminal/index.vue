@@ -34,7 +34,7 @@
                         <span>终端名称</span>
                         <el-select v-model="queryParams.gunId" placeholder="请选择" clearable>
                             <el-option v-for="dict in gunlist" :key="dict.gunId" :label="dict.name"
-                                        :value="dict.name" />
+                                        :value="dict.gunId" />
                         </el-select>
                     </div>
                 </el-col>

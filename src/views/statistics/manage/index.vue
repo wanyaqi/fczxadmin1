@@ -118,8 +118,7 @@
                 <span class="t1">经营总览</span>
                 <span class="t2">共{{ total }}条信息</span>
                 <div style="margin-left: auto;">
-                    <!-- @click="historyexportfun" -->
-                    <el-button size="small" type="primary">导出订单</el-button>
+                    <el-button size="small" type="primary" @click="historyexportfun">导出订单</el-button>
                 </div>
             </div>
             <div>
@@ -301,6 +300,11 @@ export default {
                 this.getbusheader()
                 this.getbustop()
                 this.getbuslist()
+            },            
+            //订单导出
+            historyexportfun(){
+                let that = this
+                this.download('/business/overview/export', {}, `经营总览_${new Date().getTime()}.xlsx`)
             },
             reshdata() {
                 this.queryParams = {

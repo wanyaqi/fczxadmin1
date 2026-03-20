@@ -51,9 +51,42 @@
             </el-row>
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
-        <div style="padding: 20px;box-sizing: border-box;padding-bottom: 0px;">
+        <!-- <div style="padding: 20px;box-sizing: border-box;padding-bottom: 0px;">
             <div style="width: 100%;"><img style="width: 100%;" src="../../../assets/images/order/orderback2.png" alt=""></div>
+        </div> -->
+        <div style="padding: 20px;box-sizing: border-box;padding-top: 6px;">
+            <el-row :gutter="14">
+                <el-col :xs="12" :sm="8" :md="8" :lg="8">
+                    <div class="stanamebox">
+                        <div class="titletop"><span>电桩数量（个）</span></div>
+                        <div class="contentnum">
+                            <img src="../../../assets/images/order/men01.png" alt="">
+                            <span>{{ topview.pileNumber }}</span>
+                        </div>
+                    </div>
+                </el-col>
+                <el-col :xs="12" :sm="8" :md="8" :lg="8">
+                    <div class="stanamebox">
+                        <div class="titletop"><span>电枪数量（个）</span><span>直流：{{ topview.zhiLiuPileNumber }}</span><span
+                                style="margin-left: 8px;">交流：{{ topview.jiaoLiuPileNumber }}</span></div>
+                        <div class="contentnum">
+                            <img src="../../../assets/images/order/men02.png" alt="">
+                            <span>{{ topview.gunNumber }}</span>
+                        </div>
+                    </div>
+                </el-col>
+                <el-col :xs="12" :sm="8" :md="8" :lg="8">
+                    <div class="stanamebox">
+                        <div class="titletop"><span>总充电金额（元 ）</span></div>
+                        <div class="contentnum">
+                            <img src="../../../assets/images/order/men03.png" alt="">
+                            <span>{{ topview.price }}</span>
+                        </div>
+                    </div>
+                </el-col>
+            </el-row>
         </div>
+        <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">订单结算记录</span>
@@ -84,7 +117,7 @@
 </template>
 
 <script>
-import { stationList,statistics_stationStatistics} from "@/api/order/index"
+import { stationList,statistics_stationStatistics,busheader} from "@/api/order/index"
 import powerstationitem from '../components/powerstationitem'
 export default {
     name: 'period',
@@ -103,9 +136,11 @@ export default {
             totalPrice:null,
             loading:false,
             total:0,
+            topview:{},
             queryParams: {
                 stationId:null,
                 endTime:null,
+                periodId:null,
                 startTime:null,
                 time:null,
                 pageNum:1,
@@ -119,8 +154,24 @@ export default {
     mounted() {
         this.getstationList()
         this.getstatistics()
+        this.getbusheader()
     },
     methods: {
+        //获取经营头部数据        
+        getbusheader() {
+                let that = this
+                if(this.seldayId=='daterange'){
+                    this.queryParams.periodId = 1
+                }else if(this.seldayId=='monthrange'){
+                    this.queryParams.periodId = 2
+                }else if(this.seldayId=='year'){
+                    this.queryParams.periodId = 3
+                }
+                busheader(this.queryParams).then(response => {
+
+                    this.topview = response.data
+                })
+            },
         timetype(){
             this.dateRange = null
             this.dateRange1 = null
@@ -151,6 +202,13 @@ export default {
         getstatistics(){
             this.loading = true
             let that = this
+            if(this.seldayId=='daterange'){
+                this.queryParams.periodId = 1
+            }else if(this.seldayId=='monthrange'){
+                this.queryParams.periodId = 2
+            }else if(this.seldayId=='year'){
+                this.queryParams.periodId = 3
+            }
             statistics_stationStatistics(this.queryParams).then(response => {
                 
                 that.tabledata=[]
@@ -340,5 +398,51 @@ export default {
   display: flex;
   justify-content: flex-end;
   z-index: 10;
+}
+.stanamebox {
+    width: 100%;
+    background: rgba(251, 245, 233, 0.99);
+    border-radius: 4px;
+    border: 1px solid #EEEEEE;
+    padding-bottom: 18px;
+    margin-top: 14px;
+
+    .titletop {
+        display: flex;
+        align-items: center;
+        height: 40px;
+        padding: 0px 20px;
+        box-sizing: border-box;
+
+        span {
+            font-weight: 500;
+            font-size: 14px;
+            color: #7E7E7E;
+        }
+
+        span:nth-child(1) {
+            font-weight: 500;
+            font-size: 14px;
+            color: #333333;
+        }
+    }
+
+    .contentnum {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 19px;
+            height: 20px;
+        }
+
+        span {
+            font-weight: 500;
+            font-size: 24px;
+            color: #333333;
+            margin-left: 14px;
+        }
+    }
 }
 </style>
