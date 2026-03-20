@@ -193,9 +193,11 @@ export default {
                 pageSize:10
             }
             this.getstatistics()
+            this.getbusheader()
         },
         sendtime(){
-            this.getstatistics()
+            this.getstatistics()            
+            this.getbusheader()
         },
         //获取数据
         
