@@ -142,6 +142,8 @@ export default {
                 pageNum:1,
                 pageSize:20
             }
+            this.dateRange = null
+            this.dateRange1 = null
             this.getstatistics()
         },
         sendtime(){

@@ -122,7 +122,7 @@ export default {
     methods: {
         exportfun(){
             let that = this
-            this.download('/statistics/compareStatisticsDate/export', {
+            this.download('/statistics/stationCompareStatistics/export', {
                 ...this.queryParams
             }, `站点对比_${new Date().getTime()}.xlsx`)
         },
@@ -140,6 +140,8 @@ export default {
                 pageNum:1,
                 pageSize:10
             }
+            this.dateRange = null
+            this.dateRange1 = null
             this.getstatistics()
         },
         sendtime(){

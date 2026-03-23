@@ -192,6 +192,8 @@ export default {
                 pageNum:1,
                 pageSize:10
             }
+            this.dateRange = null
+            this.dateRange1 = null
             this.getstatistics()
             this.getbusheader()
         },

@@ -44,15 +44,52 @@
                 <span>设备总数</span>
                 <strong>54</strong>
             </div> -->
-            <el-row :gutter="10">
+            <div class="numboxlistbox">
+                <div  class="listboxm" v-for="(item,index) in monitordatalist" :key="index" :class="item.operateState == queryParams.operateState?'active':''" @click="operateStatefun(item.operateState)">
+                    <span>{{item.operateStateName}}</span>
+                    <strong>{{item.quantity}}</strong>
+                   </div>
+                   <div style="width: 1px;height: 74px;background: #D4D9D7;padding: 0px;border: 0px;margin: 0px 1%;"></div>
+                   <div  class="listboxm">
+                    <span>即将充满</span>
+                    <strong>0</strong>
+                   </div>
+                   <div  class="listboxm" >
+                    <span>插枪未充</span>
+                    <strong>0</strong>
+                   </div>
+                   <div  class="listboxm">
+                    <span>充后占用</span>
+                    <strong>0</strong>
+                   </div>
+            </div>
+            <!-- <el-row :gutter="20">
                 <el-col   :xs="6" :sm="4" :md="4" :lg="3" :xl="2" v-for="(item,index) in monitordatalist" :key="index">
                    <div  class="listboxm" :class="item.operateState == queryParams.operateState?'active':''" @click="operateStatefun(item.operateState)">
                     <span>{{item.operateStateName}}</span>
                     <strong>{{item.quantity}}</strong>
                    </div>
                 </el-col>
-                
-            </el-row>
+                <el-col   :xs="6" :sm="4" :md="4" :lg="3" :xl="2" style="border-left: 1px solid #D4D9D7;">
+                    
+                   <div  class="listboxm">
+                    <span>即将充满</span>
+                    <strong>0</strong>
+                   </div>
+                </el-col>
+                <el-col   :xs="6" :sm="4" :md="4" :lg="3" :xl="2">
+                   <div  class="listboxm" >
+                    <span>插枪未充</span>
+                    <strong>0</strong>
+                   </div>
+                </el-col>
+                <el-col   :xs="6" :sm="4" :md="4" :lg="3" :xl="2">
+                   <div  class="listboxm">
+                    <span>充后占用</span>
+                    <strong>0</strong>
+                   </div>
+                </el-col>
+            </el-row> -->
             <!-- <el-row :gutter="1">
                 <el-col >
                     <span>{{item.operateStateName}}</span>
@@ -649,9 +686,14 @@ white-space: nowrap;  // 默认不换行；
     // display: flex;
     // overflow: hidden;
     box-sizing: border-box;
-    padding: 5px 20px 15px 20px;
+    padding: 15px 10px 15px 10px;
     // justify-content: space-between;
+    .numboxlistbox{
+        display: flex;
+    }
     .listboxm {
+        flex-grow: 1; /* 使每个item等分容器空间 */
+        margin-top: 15px;
         cursor: pointer;
         height: 74px;
         background: #FFFFFF;
@@ -659,7 +701,7 @@ white-space: nowrap;  // 默认不换行；
         border: 1px solid #D4D9D7;
         box-sizing: border-box;
         padding-left: 12px;
-        margin-top: 10px;
+        margin: 0px 0.5%;
         span{
             display: block;
             line-height: 36px;

@@ -79,31 +79,31 @@
                         </div>
                         <div class="contentnum" v-if="item.listchil" :class="'contentnum' + (index + 1)">
                             <div class="rankinglist" v-for="(item1, index1) in item.listchil" :key="index1">
-                                <img v-if="index1 == 0" src="../../../assets/images/order/ranking1.png" alt="">
+                                <!-- <img v-if="index1 == 0" src="../../../assets/images/order/ranking1.png" alt="">
                                 <img v-else-if="index1 == 1" src="../../../assets/images/order/ranking2.png" alt="">
-                                <img v-else src="../../../assets/images/order/ranking3.png" alt="">
+                                <img v-else src="../../../assets/images/order/ranking3.png" alt=""> -->
                                 <div class="rankingname" :class="'rankingname' + (index1 + 1)">
-                                    <span v-if="item.id == 'channel'">{{ item1.type == '1010' ? '小程序' : 'APP' }}</span>
-                                    <span v-else>{{ item1.type }}</span>
+                                    <span v-if="item.id == 'channel'">{{index1+1}}.{{ item1.type == '1010' ? '小程序' : 'APP' }}</span>
+                                    <span v-else>{{index1+1}}.{{ item1.type }}</span>
                                     <div class="rankingnum" v-if="item.id == 'channel'">
-                                        <span>电量：{{ item1.object }} 度</span>
-                                        <span>占比：{{ item1.number }}</span>
+                                        <span style="padding-right: 5px;">电量：{{ item1.object }} 度</span>
+                                        <span>占比：{{ item1.number }}%</span>
                                     </div>
                                     <div class="rankingnum" v-else-if="item.id == 'degreeCount'">
-                                        <span>电量：{{ item1.object }} 度</span>
-                                        <span>占比：{{ item1.number }}</span>
+                                        <span style="padding-right: 5px;">电量：{{ item1.object }} 度</span>
+                                        <span>占比：{{ item1.number }}%</span>
                                     </div>
                                     <div class="rankingnum" v-else-if="item.id == 'degreeRank'">
-                                        <span>次数：{{ item1.object }} 度</span>
-                                        <span>占比：{{ item1.number }}</span>
+                                        <span style="padding-right: 5px;">次数：{{ item1.object }} 度</span>
+                                        <span>占比：{{ item1.number }}%</span>
                                     </div>
                                     <div class="rankingnum" v-else-if="item.id == 'gunCount'">
-                                        <span>终端：{{ item1.object }} 度</span>
-                                        <span>次数：{{ item1.number }}</span>
+                                        <span style="padding-right: 5px;">终端：{{ item1.object }} 度</span>
+                                        <span>次数：{{ item1.number }}%</span>
                                     </div>
                                     <div class="rankingnum" v-else-if="item.id == 'water'">
-                                        <span>总流水：{{ item1.object }} 度</span>
-                                        <span>占比：{{ item1.number }}</span>
+                                        <span style="padding-right: 5px;">总流水：{{ item1.object }} 度</span>
+                                        <span>占比：{{ item1.number }}%</span>
                                     </div>
                                 </div>
                             </div>
@@ -752,8 +752,9 @@ export default {
             .rankingname {
                 width: 100%;
                 background: #FBF5E9;
-                border-radius: 0px 20px 4px 0px;
-                padding-left: 70px;
+                border-radius: 20px 20px 0px 0px;
+                // padding-left: 70px;
+                padding: 0px 10px;
                 box-sizing: border-box;
                 padding-bottom: 3px;
 
@@ -773,7 +774,7 @@ export default {
 
                 .rankingnum {
                     display: flex;
-
+                    padding-left: 10px;
                     width: 100%;
                     overflow: hidden;
                     white-space: nowrap;
