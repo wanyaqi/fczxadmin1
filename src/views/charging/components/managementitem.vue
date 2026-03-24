@@ -13,10 +13,10 @@
                
             <el-table-column label="设备信息" min-width="140">
                 <template>
-                    <span>终端总数：45641</span>
-                    <span>120kw :123</span>
-                    <span>直流：523</span>
-                    <span>交流：498</span>
+                    <span>终端总数：20</span>
+                    <span>120kw :20</span>
+                    <span>直流：0</span>
+                    <span>交流：20</span>
                 </template>
             </el-table-column>
             <el-table-column label="APP展示" min-width="200">

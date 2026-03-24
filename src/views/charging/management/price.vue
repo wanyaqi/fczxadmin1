@@ -81,8 +81,22 @@ export default {
         getcharge_list() {
             let that = this
             charge_list({stationId:this.stationId,pageNum: 1,pageSize: 30}).then(response => {
+                let pricelist = {
+                    typeName:'-',
+                    periodTime:'-',
+                    costElectricity:'-',
+                    costService:'-',
+                    chargePrice:'-'
+                }
+                if(response.rows.length>0){
+                    that.pricelist = response.rows
+                }else{
+                    that.pricelist.push(pricelist)
+                }
                 
-                that.pricelist = response.rows
+
+
+                
             })
         },
         getstationList() {

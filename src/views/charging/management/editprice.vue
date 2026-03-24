@@ -59,7 +59,7 @@
             </div>
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
-
+        
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">价格设置</span>
@@ -190,8 +190,13 @@ export default {
         },
         getcharge_list() {
             let that = this
-            charge_list({ stationId: this.stationId, pageNum: 1, pageSize: 30 }).then(response => {
-                
+            charge_list({ stationId: this.stationId, pageNum: 1, pageSize: 300 }).then(response => {
+                response.rows.forEach(e => {
+                    if(e.endTime=='00:00'){
+                        e.endTime='24:00'
+                        e.periodTime    = e.startTime + '-' + e.endTime
+                    }
+                });
                 that.timedata = response.rows
             })
         },
@@ -274,18 +279,40 @@ export default {
         },
         editpricefun() {
             // timedata
-
+            if(this.queryParams.pricename==''){
+                this.$message({
+                    message: '请输入电价名称',
+                    type: 'warning'
+                });
+                return
+            }
+            if(this.queryParams.date==''){
+                this.$message({
+                    message: '请选择生效时间',
+                    type: 'warning'
+                });
+                return
+            }
+            if(this.checkList.length==0){
+                this.$message({
+                    message: '请勾选设置站点',
+                    type: 'warning'
+                });
+                return
+            }
             let that = this
-            let pricelist = this.pricelist.map(f => {
+            let pricelist = this.pricelist.map((f,index) => {
                 return {
                     ...f,
+                    stationIds:this.checkList.join(','),
                     chargePrice:f.chargePrice?f.chargePrice:f.costElectricity+f.costService,
+                    sort:index+1
                 }
             })
             // pricelist
-            charge_priceedit(this.pricelist ).then(response => {
+            charge_priceedit(pricelist).then(response => {
             })
-            let timedata = this.timedata.map(f => {
+            let timedata = this.timedata.map((f,index) => {
                 let priceArr = this.pricelist.filter(d => d.type == f.type)
                 return {
                     ...f,
@@ -295,7 +322,10 @@ export default {
                     addtime:new Date().getTime(),
                     typeName:this.queryParams.pricename,
                     validtime:this.queryParams.date,
-                    stationId:this.checkList.join(','),
+                    stationIds:this.checkList.join(','),
+                    startTime:f.startTime,
+                    endTime:f.endTime,
+                    sort:index+1
                 }
             })
             charge_standardedit(timedata ).then(response => {
