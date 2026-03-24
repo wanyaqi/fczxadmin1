@@ -305,7 +305,7 @@
                 <div class="ops-section">
                     <div class="ops-header">
                         <strong>经营数据</strong>
-                        <span class="ops-detail-link">查看详情</span>
+                        <span class="ops-detail-link" style="cursor: pointer;" @click="tomanage">查看详情</span>
                     </div>
                     <div class="ops-energy">
                         <span class="ops-energy-label">充电电量</span>
@@ -357,7 +357,7 @@
                 <div class="terminal-section">
                     <div class="terminal-header">
                         <strong>终端管理</strong>
-                        <span class="monitor-title">电站监控</span>
+                        <span class="monitor-title" style="cursor: pointer;" @click="tomonitoring">电站监控</span>
                     </div>
                     <div class="terminal-grid">
                         <div class="terminal-block">
@@ -965,6 +965,14 @@ export default {
                 this.longitude = c[0].toString()
                 this.latitude = c[1].toString()
             }
+        },
+        //跳转
+        tomanage(){
+            this.$router.push({path:'/statistics/manage', query:{id:this.station.stationId}})
+        },
+        //电站监控
+        tomonitoring(){
+            this.$router.push({path:'/charging/monitoring', query:{id:this.station.stationId}})
         },
         
         // 更新station中的地区信息
@@ -2767,7 +2775,7 @@ export default {
 
 .editboxleft {
     // padding: 0px 20px;
-
+    flex: 1;
     .toptitle {
         font-weight: 500;
         font-size: 16px;
@@ -3107,7 +3115,7 @@ export default {
 }
 
 .showleftbox {
-    flex: 1;
+    width: 400px;
     padding: 0px 20px;
 
     .showleftbox-content {

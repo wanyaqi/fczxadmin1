@@ -32,19 +32,23 @@
                     <el-checkbox v-model="checked" @change="getchange">只看未读</el-checkbox>
                 </div>
                 <div class="maglistdata">
-                    <div class="maglistdatach" v-for="(item,index) in tableData" :key="index">
+                    <div class="nopagebox">
+                    <img src="../../../assets/images/nopage.png" alt="">
+                    <span>暂无消息</span>
+                </div>
+                    <!-- <div class="maglistdatach" v-for="(item,index) in tableData" :key="index">
                         <div>
                             <strong v-if="item.isRead ==0"></strong>
                             <span>{{item.title}}</span>
                         </div>
                         <span>{{item.tag}}</span>
                         <span>{{ item.addtime?parseTime(item.addtime):'-' }}</span>
-                    </div>
+                    </div> -->
                 </div>
                 <div class="pagination">
                     <!-- <el-pagination background layout="prev, pager, next" :total="1000">
                     </el-pagination> -->
-                    <el-pagination
+                    <!-- <el-pagination
                     background
                         @size-change="handleSizeChange"
                         @current-change="handleCurrentChange"
@@ -54,7 +58,7 @@
                         :page-size="queryParams.pageSize"
                         layout="total, sizes, prev, pager, next, jumper"
                         :total="total">
-                    </el-pagination>
+                    </el-pagination> -->
                 </div>
             </div>
         </div>
@@ -146,6 +150,24 @@ export default {
     display: flex;
     justify-content: flex-end;
     z-index: 10;
+}
+.nopagebox{
+    width: 100%;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    img{
+        width: 100px;
+        height: 100px;
+    }
+    span{
+        font-weight: 500;
+        font-size: 14px;
+        color: #999999;
+        margin-top: 10px;
+    }
 }
 .msgcontent{
     width: calc(100% - 40px);

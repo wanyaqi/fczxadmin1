@@ -12,25 +12,33 @@
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding-left: 20px;overflow: hidden;">
             <div class="titlenames">平台使用攻略</div>
-            <div class="listbox"  v-for="(item,index) in tableData" :key="index" @click="topage">
+            <div class="nopagebox">
+                <img src="../../../assets/images/nopage.png" alt="">
+                <span>暂无数据</span>
+            </div>
+            <!-- <div class="listbox"  v-for="(item,index) in tableData" :key="index" @click="topage">
                 <div class="topimg">
                     <img src="../../../assets/images/syicon.png" alt="">
                     <span>使用指南</span>
                 </div>
                 <span class="t1">{{item.title}}</span>
                 <span class="t2">{{item.addtime?parseTime(item.addtime):'-'}}</span>
-            </div>
+            </div> -->
         </div>
         <div style="padding-left: 20px;overflow: hidden;">
             <div class="titlenames">电站活动推广</div>
-            <div class="listbox" v-for="item in 13" :key="item">
+            <div class="nopagebox">
+                <img src="../../../assets/images/nopage.png" alt="">
+                <span>暂无数据</span>
+            </div>
+            <!-- <div class="listbox" v-for="item in 13" :key="item">
                 <div class="topimg">
                     <img src="../../../assets/images/syicon.png" alt="">
                     <span>使用指南</span>
                 </div>
                 <span class="t1">订单管理使用攻略</span>
                 <span class="t2">2025-09-29 17:56:01</span>
-            </div>
+            </div> -->
         </div>
     </div>
 </template>
@@ -88,6 +96,24 @@ export default {
         font-size: 16px;
         color: #000000;
         line-height: 50px;
+}
+.nopagebox{
+    width: 100%;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    img{
+        width: 100px;
+        height: 100px;
+    }
+    span{
+        font-weight: 500;
+        font-size: 14px;
+        color: #999999;
+        margin-top: 10px;
+    }
 }
 .listbox{
     width: calc(20% - 20px);

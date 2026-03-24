@@ -44,11 +44,11 @@
                     </div>
                 </template>
             </el-table-column>
-            <el-table-column label="充电次数" min-width="180">
+            <el-table-column label="分润模式" min-width="180">
                 <template>                      
-                    <span>分润范围：全部</span>
-                    <span>分润模式：服务费分润</span>
-                    <span>分润比例：20%</span>
+                    <span>分润范围：-</span>
+                    <span>分润模式：-</span>
+                    <span>分润比例：-</span>
                 </template>
             </el-table-column>
             <el-table-column fixed="right" label="操作" width="100">

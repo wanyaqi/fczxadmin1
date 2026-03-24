@@ -20,7 +20,7 @@
                         </el-select>
                     </div>
                 </el-col>
-                <el-col :span="8">
+                <!-- <el-col :span="8">
                     <div class="searchboxlist">
                         <span>终端编号</span>
                         <el-select v-model="queryParams.gunId" placeholder="请选择" clearable>
@@ -28,7 +28,7 @@
                                 :value="item.stationId" />
                         </el-select>
                     </div>
-                </el-col>
+                </el-col> -->
                 <el-col :span="8">
                     <div class="filtratebox">
                         <el-button type="primary" size="small" @click="getstationList1">查询</el-button>

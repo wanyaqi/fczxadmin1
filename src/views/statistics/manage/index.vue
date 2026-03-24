@@ -15,7 +15,7 @@
                     <div class="searchboxlist1">
                         <!-- <span>支付时间</span> -->
                         <el-date-picker v-model="queryParams.tiem" style="width: 100%;height: 32px;"
-                            value-format="yyyy-MM-dd" type="daterange" range-separator="-" start-placeholder="开始日期"
+                            value-format="yyyy-MM-dd"  type="daterange" range-separator="-" start-placeholder="开始日期"
                             end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
                     </div>
                 </el-col>
@@ -280,6 +280,7 @@ export default {
 
         },
         mounted() {
+            console.log(this.$route.query.id)
             if(!this.day1){
                 let today = new Date();
                 let yesterday = new Date();
@@ -290,10 +291,7 @@ export default {
 
             }
             this.getstationList()
-            this.getbusheader()
-            this.getbustop()
-            this.getbuslist()
-            this.getoverviewcompare()
+            
         },
         methods: {
             sendfun() {
@@ -388,6 +386,14 @@ export default {
                 stationList().then(response => {
 
                     that.stationlist = response.rows
+                    
+                    if(this.$route.query.id){
+                        this.queryParams.stationId=Number(this.$route.query.id)
+                    }
+                    this.getbusheader()
+                    this.getbustop()
+                    this.getbuslist()
+                    this.getoverviewcompare()
                 })
             },
 

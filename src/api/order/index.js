@@ -503,6 +503,13 @@ export function getpowerStatistics(data) {
     params: data
   })
 }
+export function getpriceStatistics(data) {
+  return request({
+    url: '/statistics/priceStatistics',
+    method: 'get',
+    params: data
+  })
+}
 //对比图
 
 

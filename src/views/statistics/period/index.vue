@@ -70,7 +70,7 @@
                         <div class="toplisttitle">
                             <span class="t1" style="padding-left: 10px">充电费-原价</span>
                             <div class="t2" style="padding-left: 10px">
-                                <span class="t3">67,070.14</span>
+                                <span class="t3">{{pricedata[0].充电费原价}}</span>
                                 <span class="t4">元</span>
                             </div>
                             <div class="echart" id="mychart14" :style="myChartStyle"></div>
@@ -82,7 +82,7 @@
                         <div class="toplisttitle">
                             <span class="t1" style="padding-left: 10px">充电费-折后</span>
                             <div class="t2" style="padding-left: 10px">
-                                <span class="t3">66,958.69</span>
+                                <span class="t3">{{pricedata[0].充电费折后}}</span>
                                 <span class="t4">元</span>
                             </div>
                             <div class="echart" id="mychart15" :style="myChartStyle"></div>
@@ -116,7 +116,7 @@
 </template>
 
 <script>
-import { stationList, statistics_periodStatistics,getpowerStatistics } from "@/api/order/index"
+import { stationList, statistics_periodStatistics,getpowerStatistics,getpriceStatistics } from "@/api/order/index"
 import perioditem from '../components/perioditem'
 import * as echarts from "echarts";
 export default {
@@ -128,6 +128,7 @@ export default {
     data() {
         return {
             stationlist: [],
+            pricedata:[{}],
             totalPrice1:0,
             echartsData:[],
             myChartStyle: { float: "left", width: "99%", height: "200px" },
@@ -211,6 +212,20 @@ export default {
                 this.totalPrice1 = response.totalPrice
                 console.log(response.rows)
                 this.initEcharts()
+            })
+            getpriceStatistics(this.queryParams).then(response => {
+                console.log(response.rows)
+                this.pricedata = response.rows
+                this.initEcharts1()
+                this.initEcharts2()
+                // response.rows.forEach((item, index) => {
+                //     item.value=item.totalPower
+                //     item.name=item.typeName
+                // })
+                // this.echartsData = response.rows
+                // this.totalPrice1 = response.totalPrice
+                // console.log(response.rows)
+                // this.initEcharts()
             })
             statistics_periodStatistics(this.queryParams).then(response => {
 
@@ -385,19 +400,92 @@ export default {
                             show: false
                         },
                         data: [
-                            { value: 1048, name: '电费' },
-                            { value: 735, name: '服务费' }
+                            { value: this.pricedata[0].电费, name: '电费' },
+                            { value: this.pricedata[0].服务费, name: '服务费' }
                         ]
                     }
                 ]
             };
             this.myChart1 = echarts.init(document.getElementById("mychart14"));
             this.myChart1.setOption(option);
+            //随着屏幕大小调节图表
+            window.addEventListener("resize", () => {
+                this.myChart1.resize();
+            });
+        },
+        
+        initEcharts2() {
+            let that = this
+            // 饼图
+            const option = {
+                title: {
+                    text: ''
+                },
+                tooltip: {
+                    trigger: 'item'
+                },
+                legend: {
+                    orient: 'vertical',
+                    right: '12%',
+                    top: 'middle',
+                    bottom: 20,
+                    formatter: function(name) {
+                    let data = option.series[0].data;
+                    let total = 0;
+                    let tarValue;
+                    for (let i = 0; i < data.length; i++) {
+                        total += data[i].value;
+                        if (data[i].name === name) {
+                        tarValue = data[i].value;
+                        }
+                    }
+                    // 数量
+                    let v = tarValue;
+                    // 百分比
+                    let p = Math.round(((tarValue / total) * 100));
+                    // return `${name}  ${v}次(${p}%)`;
+                    return `${name}：${v}`;
+                },
+                },
+                
+
+                series: [
+                    {
+                        name: '充电费-原价',
+                        type: 'pie',
+                        radius: ['40%', '60%'],
+                        center: ['20%', '50%'],
+                        avoidLabelOverlap: true,
+                        label: {
+                            show: false,
+                            position: 'center'
+                        },
+                        itemStyle: {
+                            borderRadius: 2,
+                            borderColor: '#fff',
+                            borderWidth: 1
+                        },
+                        emphasis: {
+                            label: {
+                                show: false,
+                                fontSize: 40,
+                                fontWeight: 'bold'
+                            }
+                        },
+                        labelLine: {
+                            show: false
+                        },
+                        data: [
+                            { value: this.pricedata[0].实付电费, name: '电费' },
+                            { value: this.pricedata[0].实付服务费, name: '服务费' }
+                        ]
+                    }
+                ]
+            };
             this.myChart2 = echarts.init(document.getElementById("mychart15"));
             this.myChart2.setOption(option);
             //随着屏幕大小调节图表
             window.addEventListener("resize", () => {
-                this.myChart1.resize();
                 this.myChart2.resize();
             });
         },

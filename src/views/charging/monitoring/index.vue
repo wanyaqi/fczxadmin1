@@ -351,8 +351,6 @@ export default {
     },
     mounted() {
         this.getstationList()
-        this.getmonitor_list()
-        this.getgunList()
     },
     methods: {
         timetype() {
@@ -399,6 +397,12 @@ export default {
             stationList().then(response => {
                 
                 that.stationlist = response.rows
+                if(this.$route.query.id){
+                        this.queryParams.stationId=Number(this.$route.query.id)
+                    }
+                    
+        this.getmonitor_list()
+        this.getgunList()
             })
         },
         //获取电站列表
