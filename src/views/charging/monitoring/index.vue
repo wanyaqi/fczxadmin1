@@ -176,7 +176,7 @@
                                     </div>
                                     <div>
                                         <span>充电方式：</span>
-                                        <strong>{{item.chargingMethod}}</strong>
+                                        <strong>{{item.chargingMethod || '-'}}</strong>
                                     </div>
                                 </div>
                             </template>
