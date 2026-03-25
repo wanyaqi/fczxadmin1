@@ -45,7 +45,7 @@
                 <strong>54</strong>
             </div> -->
             <div class="numboxlistbox">
-                <div  class="listboxm" v-for="(item,index) in monitordatalist" :key="index" :class="item.operateState == queryParams.operateState?'active':''" @click="operateStatefun(item.operateState)">
+                <div  class="listboxm" v-for="(item,index) in monitordatalist" :key="index" :class="item.operateState == queryParams.state?'active':''" @click="operateStatefun(item.operateState)">
                     <span>{{item.operateStateName}}</span>
                     <strong>{{item.quantity}}</strong>
                    </div>
@@ -343,7 +343,7 @@ export default {
             queryParams: {
                 stationId:null,
                 gunId:null,
-                operateState:-1,
+                state:-1,
                 pageNum:1,
                 pageSize:24
             }
@@ -376,7 +376,7 @@ export default {
                 gunId:null,
                 pageNum:1,
                 pageSize:24,
-                operateState:-1,
+                state:-1,
             }
             this.getmonitor_list()
         },
@@ -386,8 +386,8 @@ export default {
             this.download('/gun/monitor/export', this.queryParams, `电站监控_${new Date().getTime()}.xlsx`)
         },
         operateStatefun(e){
-            if(e==this.queryParams.operateState) return
-            this.queryParams.operateState=e
+            if(e==this.queryParams.state) return
+            this.queryParams.state=e
             this.queryParams.pageNum=1
             this.getmonitor_list()
         },
@@ -422,7 +422,13 @@ export default {
         getmonitor_list() {
             let that = this
             this.loading=true
-            monitor_list(this.queryParams).then(response => {
+            let dataque = JSON.parse(JSON.stringify(this.queryParams));
+
+
+            if(dataque.state == -1){
+                dataque.state = null
+            }
+            monitor_list(dataque).then(response => {
                 this.loading=false
                 that.monitorlist = response.rows
                 that.total=response.total

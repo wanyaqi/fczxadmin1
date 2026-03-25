@@ -302,13 +302,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="ops-section">
+                <!-- <div class="ops-section">
                     <div class="ops-header">
                         <strong>经营数据</strong>
                         <span class="ops-detail-link" style="cursor: pointer;" @click="tomanage">查看详情</span>
                     </div>
                     <div class="ops-energy">
-                        <span class="ops-energy-label">充电电量</span>
+                        <span class="ops-energy-label" style="display: block;">充电电量</span>
                         <span class="ops-energy-value">{{ station.business ? station.business.degree : '0' }}</span>
                         <span class="ops-energy-unit">度</span>
                     </div>
@@ -316,21 +316,21 @@
                         <div class="ops-item">
                             <div class="ops-item-title">用户支付金额</div>
                             <div class="ops-item-value">
-                                {{ station.business ? station.business.chargePrice : '0' }} <div class="ops-item-sub"><span class="dot"></span>构成</div>
+                                {{ station.business ? station.business.chargePrice : '0' }} 
                             </div>
-                            <div class="ops-item-sub-gray">软甲日 持平</div>
+                            <div class="ops-item-sub-gray">软昨日 持平</div>
                         </div>
                         <div class="ops-item">
                             <div class="ops-item-title">成交订单数</div>
                             <div class="ops-item-value">
-                                {{ station.business ? station.business.chargeOrderId : '0' }}<div class="ops-item-sub"><span class="dot"></span>构成</div>
+                                {{ station.business ? station.business.chargeOrderId : '0' }}
                             </div>
-                            <div class="ops-item-sub-gray">软甲日 - 62.50%</div>
+                            <div class="ops-item-sub-gray">软昨日 - 62.50%</div>
                         </div>
                         <div class="ops-item">
                             <div class="ops-item-title">平均客单价</div>
                             <div class="ops-item-value">{{ station.business ? station.business.avgChargePrice : '0' }}</div>
-                            <div class="ops-item-sub-gray">软甲日 + 2.50%</div>
+                            <div class="ops-item-sub-gray">软昨日 + 2.50%</div>
                             <div class="ops-item-sub-gray">同比基准值 2.3</div>
                         </div>
                         <div class="ops-item">
@@ -341,7 +341,7 @@
                         <div class="ops-item">
                             <div class="ops-item-title">订单电费</div>
                             <div class="ops-item-value">{{ station.business ? station.business.costElectricity : '0' }}</div>
-                            <div class="ops-item-sub-gray">软甲日 + 2.50%</div>
+                            <div class="ops-item-sub-gray">软昨日 + 2.50%</div>
                         </div>
                         <div class="ops-item">
                             <div class="ops-item-title">订单服务费</div>
@@ -353,8 +353,8 @@
                             <div class="ops-item-value">{{ station.business ? station.business.perCostService : '0' }}</div>
                         </div>
                     </div>
-                </div>
-                <div class="terminal-section">
+                </div> -->
+                <!-- <div class="terminal-section">
                     <div class="terminal-header">
                         <strong>终端管理</strong>
                         <span class="monitor-title" style="cursor: pointer;" @click="tomonitoring">电站监控</span>
@@ -367,34 +367,22 @@
                             </div>
                             <div class="terminal-count-row">
                                 <span class="terminal-count" v-for="(item, index) in station.terminalList" :key="index" v-if="item.method == 0">{{ item.quantity }}</span>
-                                <!-- <span class="terminal-count">3</span>
-                                <span class="terminal-count">47</span>
-                                <span class="terminal-count">4</span>
-                                <span class="terminal-count">0</span>
-                                <span class="terminal-count">0</span> -->
+                               
                             </div>
                         </div>
                         <div class="terminal-block">
                             <div class="terminal-title">交流</div>
                             <div class="terminal-status-row">
                                 <span class="terminal-status-label" v-for="(item, index) in station.terminalList" :key="index" v-if="item.method == 1">{{ item.operateStateName }}中</span>
-                                <!-- <span class="terminal-status-label">充电中</span>
-                                <span class="terminal-status-label">空闲中</span>
-                                <span class="terminal-status-label">离线中</span>
-                                <span class="terminal-status-label">故障中</span>
-                                <span class="terminal-status-label">已插枪</span> -->
+                                
                             </div>
                             <div class="terminal-count-row">
                                 <span class="terminal-count" v-for="(item, index) in station.terminalList" :key="index" v-if="item.method == 1">{{ item.quantity }}</span>
-                                <!-- <span class="terminal-count">0</span>
-                                <span class="terminal-count">0</span>
-                                <span class="terminal-count">0</span>
-                                <span class="terminal-count">0</span>
-                                <span class="terminal-count">0</span> -->
+                               
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
             </div>
             <div class="showleftbox">
                 <span class="toptitle">信息展示示例</span>
@@ -651,10 +639,13 @@
 
 <script>
 import { stationList,stationDetail,chargeList,stationTerminalList,stationBusinessList,stationEdit,dictData } from "@/api/order/index"
+
+// import chargedata from '../../components/chargedata'
 export default {
     name: 'period',
     dicts: ['order_day_type'],
     components: {
+        // chargedata
     },
     data() {
         return {
@@ -2288,13 +2279,13 @@ export default {
             return '0 空闲/0总';
         },
         viewPriceDetail() {
-            this.$message.info('查看价格详情');
+            // this.$message.info('查看价格详情');
         },
         viewLicense() {
-            this.$message.info('查看营业执照');
+            // this.$message.info('查看营业执照');
         },
         scanToCharge() {
-            this.$message.success('扫码充电功能');
+            // this.$message.success('扫码充电功能');
         },
         updateTime() {
             const now = new Date();
@@ -2833,10 +2824,10 @@ export default {
         }
         .liststyle{
             display: flex;
-            margin-top: 6px;
+            margin-top: 8px;
             .t1{
                 font-weight: bold;
-                font-size: 12px;
+                font-size: 14px;
                 color: #7E7E7E;
                 width: 108px;
             }
@@ -2867,7 +2858,7 @@ export default {
             }
             .t2{
                 font-weight: 500;
-                font-size: 12px;
+                font-size: 14px;
                 color: #333333;
             }
         }
