@@ -492,16 +492,6 @@ export default {
         // padding: 15px 20px;
         box-sizing: border-box;
         cursor: pointer;
-
-        // background-color: red;
-        >:nth-child(2n) {
-            // background: linear-gradient(180deg, #FFFFFF, #FFF9F7);
-        }
-
-        :hover {
-            // background: red;
-            // background: linear-gradient(0deg, #FFFFFF, #FFF9F7);
-        }
     }
 }
 

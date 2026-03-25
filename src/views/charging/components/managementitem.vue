@@ -12,11 +12,11 @@
             </el-table-column>
                
             <el-table-column label="设备信息" min-width="140">
-                <template>
-                    <span>终端总数：20</span>
-                    <span>120kw :20</span>
-                    <span>直流：0</span>
-                    <span>交流：20</span>
+                <template slot-scope="scope">
+                    <span>终端总数：{{scope.row.gunCount}}</span>
+                    <span>120kw :-</span>
+                    <span>直流：{{scope.row.gunCountZhiLiu}}</span>
+                    <span>交流：{{scope.row.gunCountJiaoLiu}}</span>
                 </template>
             </el-table-column>
             <el-table-column label="APP展示" min-width="200">

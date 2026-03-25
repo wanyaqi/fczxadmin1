@@ -24,7 +24,7 @@
                     <div class="searchboxlist">
                         <span>终端编号</span>
                         <el-select v-model="queryParams.gunId" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in gunlist" :key="index" :label="item.code"
+                            <el-option v-for="(item, index) in gunlist" :key="index" :label="item.name"
                                 :value="item.gunId" />
                         </el-select>
                     </div>
@@ -135,16 +135,17 @@
             <div class="ordernum">
                 <span class="t1">设备列表</span>
             </div>
-            <div class="indexlist">
+            <div class="indexlist" v-loading="loading" style="min-height: 300px;">
                 <el-row :gutter="10">
-                    <el-col  :xs="12" :sm="8" :md="6" :lg="4" :xl="4" v-for="(item,index) in monitorlist" :key="index">
+                    <!-- 0 离线   1故障   2空闲   3充电   4已插枪 -->
+                    <el-col  :xs="12" :sm="8" :md="6" :lg="6" :xl="4" v-for="(item,index) in monitorlist" :key="index">
                         <div class="charlist">
                             <span class="title" :class="index%2==0?'titleactive':''">终端编号:{{item.code}}</span>
-                            <template   v-if="item.soc != 0">
+                            <template   v-if="item.state == 3">
                                 <div class="typebox">
                                     <span class="t1">{{index<9?"0"+(index+1):index+1}}</span>
-                                    <span class="t2">{{item.state}}</span>
-                                    <div class="t3">
+                                    <span class="t2">充电中</span>
+                                    <div class="t3" v-if="item.soc!=0">
                                         <span>{{item.soc}}%</span>
                                         <div class="jindu">
                                             <span :style="{width:item.soc+`%`}"></span>
@@ -152,7 +153,7 @@
                                     </div>
                                 </div>
                                 <div class="boxinfo">
-                                    <span class="caname">{{item.institution||'-'}}</span>
+                                    <span class="caname">{{item.name||'-'}}</span>
                                     <div>
                                         <span>登录账号：</span>                                         
                                         <strong>{{item.account}}</strong>
@@ -163,15 +164,15 @@
                                     </div>
                                     <div>
                                         <span>需求功率：</span>
-                                        <strong>{{item.demandCurrent}}kw</strong>
+                                        <strong>{{item.demandCurrent|| '-'}}kw</strong>
                                     </div>
                                     <div>
                                         <span>实时功率：</span>
-                                        <strong>{{item.actualCurrent}}kw</strong>
+                                        <strong>{{item.actualCurrent|| '-'}}kw</strong>
                                     </div>
                                     <div>
                                         <span>充电电量：</span>
-                                        <strong>{{item.electricityNumber}}度</strong>
+                                        <strong>{{item.electricityNumber|| '-'}}度</strong>
                                     </div>
                                     <div>
                                         <span>充电方式：</span>
@@ -180,25 +181,25 @@
                                 </div>
                             </template>
                             
-                            <template  v-else-if="item.state == '空闲'||item.state == '离线'||item.state == '停用'">
-                                <div class="typebox"  v-if="item.state == '空闲'">
+                            <template  v-else-if="item.state == 0||item.state == 1||item.state == 2">
+                                <div class="typebox"  v-if="item.state == 2">
                                     <span class="t1" style="background: #67C23A;">{{index<9?"0"+(index+1):index+1}}</span>
                                     <span class="t2" style="color: #67C23A;">空闲中</span>
                                 
                                 </div>
-                                <div class="typebox"  v-else-if="item.state == '离线'">
+                                <div class="typebox"  v-else-if="item.state == 0">
                                     <span class="t1" style="background: #76747C;">{{index<9?"0"+(index+1):index+1}}</span>
                                     <span class="t2" style="color: #76747C;">离线中</span>
                                     
                                 </div>
                                 
-                                <div class="typebox"  v-else-if="item.state == '停用'">
+                                <div class="typebox"  v-else-if="item.state == 1">
                                     <span class="t1" style="background: #0090FF;">{{index<9?"0"+(index+1):index+1}}</span>
                                     <span class="t2" style="color: #0090FF;">停用中</span>
                                 
                                 </div>
                                 <div class="boxinfo">
-                                    <span class="caname">{{item.institution||'-'}}</span>                                
+                                    <span class="caname">{{item.name||'-'}}</span>                                
                                     <div>
                                         <span>上次充电：</span>
                                         <strong>{{ item.addtime?parseTime(item.addtime):'-' }}</strong>
@@ -209,11 +210,11 @@
                                     </div>
                                     <div>
                                         <span>持续时长：</span>
-                                        <strong>500天</strong>
+                                        <strong>-</strong>
                                 </div>
                             </div>
                             </template>
-                            <template  v-else-if="item.state == '故障'">
+                            <!-- <template  v-else-if="item.state == '故障'">
                                 <div class="typebox">
                                     <span class="t1" style="background: #E55240;">{{index<9?"0"+(index+1):index+1}}</span>
                                     <span class="t2" style="color: #E55240;">故障中</span>
@@ -238,9 +239,9 @@
                                         <strong style="color: #03BF8F;">维修中</strong>
                                     </div>
                                 </div>
-                            </template>
+                            </template> -->
                             
-                            <template  v-else-if="item.state == '已插枪'">
+                            <template  v-else-if="item.state == 4">
                                 <div class="typebox">
                                     <span class="t1">{{index<9?"0"+(index+1):index+1}}</span>
                                     <span class="t2">插枪未充</span>
@@ -254,22 +255,22 @@
                                 </div>
                                 
                                 <div class="boxinfo">
-                                    <span class="caname">{{item.institution||'-'}}</span>                                
+                                    <span class="caname">{{item.name||'-'}}</span>                                
                                     <div>
                                         <span>登录账号：</span>                                         
-                                        <strong>{{item.account}}</strong>
+                                        <strong>{{item.account||'-'}}</strong>
                                     </div>
                                     <div>
                                         <span>用户昵称：</span>
-                                        <strong>{{item.nickName}}</strong>
+                                        <strong>{{item.nickName||'-'}}</strong>
                                     </div>
                                     <div>
                                         <span>充电时长：</span>
-                                        <strong>100分钟</strong>
+                                        <strong>-分钟</strong>
                                     </div>
                                     <div>
                                         <span>充电电量：</span>
-                                        <strong>{{item.electricityNumber}}度</strong>
+                                        <strong>{{item.electricityNumber||'-'}}度</strong>
                                     </div>
                                     <div>
                                         <span>充电单号</span>
@@ -277,12 +278,13 @@
                                     </div>
                                     <div>
                                         <span>占位时长</span>
-                                        <strong>10小时</strong>
+                                        <strong>-</strong>
                                     </div>
                                 </div>
                             </template>                          
                             
-                            <div class="bottombtn">查看详情</div>
+                            <div class="bottombtn" v-if="item.state == 3" @click="topage(item)">查看详情</div>
+                            <div class="bottombtn" v-else @click="deleteRow(item)">历史订单</div>
                         </div>
                     </el-col>
                 </el-row>
@@ -302,7 +304,7 @@
                         @current-change="handleCurrentChange"
                         :hide-on-single-page="true"
                         :current-page="queryParams.pageNum"
-                        :page-sizes="[10, 20, 50, 100]"
+                        :page-sizes="[24, 48, 96, 200]"
                         :page-size="queryParams.pageSize"
                         layout="total, sizes, prev, pager, next, jumper"
                         :total="total">
@@ -325,6 +327,7 @@ export default {
         return {
             show3: false,
             stationlist: [],
+            loading:true,
             monitordatalist:[],
             monitorlist:[],
             selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
@@ -340,9 +343,9 @@ export default {
             queryParams: {
                 stationId:null,
                 gunId:null,
-                operateState:0,
+                operateState:-1,
                 pageNum:1,
-                pageSize:20
+                pageSize:24
             }
         }
     },
@@ -357,13 +360,23 @@ export default {
             this.dateRange = null
             this.dateRange1 = null
         },
+
+        //去历史订单
+        deleteRow(rows) {
+            this.$router.push({ path: "/order/history", query: {stationId: rows.stationId, stationName: rows.name, gunName: rows.code} });
+        },
+        //查看详情
+        
+        topage(data){
+            this.$router.push({ path: "/order/order-realorder/detail/"+data.orderId });
+        },
         rushfun() {
             this.queryParams={
                 stationId:null,
                 gunId:null,
                 pageNum:1,
-                pageSize:20,
-                operateState:0,
+                pageSize:24,
+                operateState:-1,
             }
             this.getmonitor_list()
         },
@@ -408,13 +421,16 @@ export default {
         //获取电站列表
         getmonitor_list() {
             let that = this
+            this.loading=true
             monitor_list(this.queryParams).then(response => {
-                
+                this.loading=false
                 that.monitorlist = response.rows
                 that.total=response.total
             })
             terminaldata(this.queryParams).then(response => {
-                
+                let lastElement = response.data.pop(); // 移除数组的最后一个元素
+                response.data.unshift(lastElement); // 将这个元素添加到数组的开头
+
                 that.monitordatalist = response.data
             })
         },
@@ -547,9 +563,10 @@ color: #F56D1C;
         .caname{
             font-weight: 600;
             font-size: 14px;
+            display: block;
             color: #333333;
             line-height: 32px;
-            
+            width: 100%;
             overflow: hidden; //超出的文本隐藏
 text-overflow: ellipsis; //溢出用省略号显示
 white-space: nowrap;  // 默认不换行；

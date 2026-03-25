@@ -305,19 +305,19 @@ export default {
                 return {
                     ...f,
                     stationIds:this.checkList.join(','),
-                    chargePrice:f.chargePrice?f.chargePrice:f.costElectricity+f.costService,
+                    // chargePrice:f.chargePrice?f.chargePrice:f.costElectricity+f.costService,
                     sort:index+1
                 }
             })
             // pricelist
-            charge_priceedit(pricelist).then(response => {
-            })
+            // charge_priceedit(pricelist).then(response => {
+            // })
             let timedata = this.timedata.map((f,index) => {
                 let priceArr = this.pricelist.filter(d => d.type == f.type)
                 return {
                     ...f,
                     ...priceArr[0],
-                    chargePrice:f.chargePrice?f.chargePrice:f.costElectricity+f.costService,
+                    // chargePrice:f.chargePrice?f.chargePrice:f.costElectricity+f.costService,
                     periodTime:f.startTime+'-' + f.endTime,
                     addtime:new Date().getTime(),
                     typeName:this.queryParams.pricename,
@@ -328,7 +328,7 @@ export default {
                     sort:index+1
                 }
             })
-            charge_standardedit(timedata ).then(response => {
+            charge_standardedit({chargeStandardList:timedata,chargePriceList:pricelist} ).then(response => {
               
                 that.$message({
                     message: '保存成功',
