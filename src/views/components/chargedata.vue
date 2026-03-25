@@ -1,6 +1,6 @@
 <template>
     <div class="content">
-        <div class="topbox">
+        <div class="topbox" v-if="type != 1">
             <!-- {{ homeData }} -->
             <span class="title">经营数据</span>
             <span class="lable">7日蜂潮智行充电商家</span>
@@ -161,6 +161,9 @@ export default {
     props:{
         homeData:{
             default:{}
+        },
+        type:{
+            
         }
     },
     mounted() {

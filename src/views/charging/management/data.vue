@@ -302,6 +302,58 @@
                         </div>
                     </div>
                 </div>
+                <div  class="ops-section" style="padding: 15px 5px;">
+                    <div class="titleboxlist" style="padding-bottom: 0px;">
+            <span class="t1">经营数据</span>
+            <span class="t2" @click="tomanage" style="cursor: pointer;">查看详情</span>
+          </div>
+                    <chargedata :homeData="homeindex" @getdateFun="getdateFun" ref="chargedata" type="1"></chargedata>
+                </div>
+                <div class="ops-section" style="padding: 15px 5px;">
+        <div class="boxlist">
+          <div class="titleboxlist">
+            <span class="t1">终端状态</span>
+            <span class="t2" @click="tomonitoring" style="cursor: pointer;">电站监控</span>
+          </div>
+         <div style="display: flex;">
+          <div class="datalistbox">
+            <div class="datalistlable">直流</div>
+            <el-row :gutter="20">
+              <el-col :span="5" v-for="(item, index) in chargedata1" :key="index">
+                <div class="datalistnum">
+                  <span class="t1">{{item.name}}</span>
+                  <span class="t2">{{item.number}}</span>
+                </div>
+              </el-col>
+              <el-col :span="4">
+                <div class="datalistnum">
+                  <span class="t1">已插枪</span>
+                  <span class="t2">{{homeindex.zhiLiuList && homeindex.zhiLiuList.chaGunNumber ? homeindex.zhiLiuList.chaGunNumber : '0'}}</span>
+                </div>
+              </el-col>
+            </el-row>
+          </div>
+          
+          <div class="datalistbox">
+            <div class="datalistlable">交流</div>
+            <el-row :gutter="10">
+              <el-col :span="5" v-for="(item, index) in chargedata2" :key="index">
+                <div class="datalistnum">
+                  <span class="t1">{{item.name}}</span>
+                  <span class="t2">{{item.number}}</span>
+                </div>
+              </el-col>
+              <el-col :span="4">
+                <div class="datalistnum">
+                  <span class="t1">已插枪</span>
+                  <span class="t2">{{homeindex.jiaoLiuList && homeindex.jiaoLiuList.chaGunNumber ? homeindex.jiaoLiuList.chaGunNumber : '0'}}</span>
+                </div>
+              </el-col>
+            </el-row>
+          </div>
+         </div>
+        </div>
+                </div>
                 <!-- <div class="ops-section">
                     <div class="ops-header">
                         <strong>经营数据</strong>
@@ -638,17 +690,21 @@
 </template>
 
 <script>
-import { stationList,stationDetail,chargeList,stationTerminalList,stationBusinessList,stationEdit,dictData } from "@/api/order/index"
+import { stationList,stationDetail,chargeList,stationTerminalList,stationBusinessList,stationEdit,dictData,home_index } from "@/api/order/index"
 
-// import chargedata from '../../components/chargedata'
+import chargedata from '../../components/chargedata'
 export default {
     name: 'period',
     dicts: ['order_day_type'],
     components: {
-        // chargedata
+        chargedata
     },
     data() {
         return {
+            homeindex:{},
+            
+      chargedata1: [{name:'充电中',number:0,},{name:'空闲中',number:0,},{name:'离线中',number:0,},{name:'故障中',number:0,}],
+      chargedata2: [{name:'充电中',number:0,},{name:'空闲中',number:0,},{name:'离线中',number:0,},{name:'故障中',number:0,}],
             // 高德地图API配置
             mapConfig: {
                 displayKey: '28209b20f10a921b9b40116f242d5f7e',  // 地理位置显示专用key
@@ -779,6 +835,7 @@ export default {
         }
     },
         mounted() {
+            this.getindex()
         // 设置级联选择器的懒加载方法
         this.cascaderProps.lazyLoad = this.handleCascaderLazyLoad
         
@@ -928,6 +985,26 @@ export default {
         }
     },
     methods: {
+        //获取首页数据
+        getindex(){
+            // {stationId: this.$route.params.id,timeType:1}
+            home_index({stationId: null,timeType:1}).then(response => {
+                this.homeindex = response.data
+                this.$refs.chargedata.initEcharts(response.data)
+                this.$refs.chargedata.initEcharts1(response.data)
+                this.chargedata1[0].number = this.homeindex.zhiLiuList.chargingGunNumber
+                this.chargedata1[1].number = this.homeindex.zhiLiuList.idleGunNumber
+                this.chargedata1[2].number = this.homeindex.zhiLiuList.offlineGunNumber
+                this.chargedata1[3].number = this.homeindex.zhiLiuList.faultGunNumber
+                this.chargedata2[0].number = this.homeindex.jiaoLiuList.chargingGunNumber
+                this.chargedata2[1].number = this.homeindex.jiaoLiuList.idleGunNumber
+                this.chargedata2[2].number = this.homeindex.jiaoLiuList.offlineGunNumber
+                this.chargedata2[3].number = this.homeindex.jiaoLiuList.faultGunNumber
+            })
+        },
+        getdateFun(){
+
+        },
         handleChange(value) {
             console.log('地区选择变化:', value)
             
@@ -3608,6 +3685,61 @@ export default {
     }
 }
 
+.boxlist{
+  height: 222px;
+  margin-top: 10px;
+background: #FFFFFF;
+border-radius: 4px;
+
+}
+.titleboxlist{
+  width: 100%;
+        padding: 0px 20px 25px 20px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        .t1{
+            font-weight: 500;
+            font-size: 18px;
+            color: #000000;
+        }
+        .t2{
+          font-size: 14px;
+          color: #F56D1C;
+            margin-left: auto;
+        }
+        }
+.datalistbox{
+  width: 50%;
+  height: 130px;
+  padding-left: 20px;
+  box-sizing: border-box;
+  border-right: 1px solid #f5f5f5;
+  .datalistlable{
+    width: 100%;
+    font-weight: 500;
+    font-size: 16px;
+    color: #F56D1C;
+  }
+  .datalistnum{
+    span{
+      display: block;
+    }
+    .t1{
+      font-weight: 500;
+font-size: 14px;
+color: #7E7E7E;
+margin-top: 30px;
+    }
+    .t2{
+      font-family: FZZhengHeiS-DB-GB;
+font-weight: 400;
+font-size: 28px;
+margin-top: 10px;
+color: #333333;
+    }
+    }
+}
 ::v-deep .el-dialog__body {
     padding: 20px;
 }
