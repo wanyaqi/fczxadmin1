@@ -131,19 +131,25 @@
       </el-table-column>
       <el-table-column
         prop="address"
-        label="所属部门">
+        label="所属部门">        
+        <template slot-scope="scope">
+            {{ scope.row.dept?scope.row.dept.deptName:'-' }}
+        </template>
       </el-table-column>
       <el-table-column
-        prop="address"
+        prop="createTime"
         label="创建时间">
       </el-table-column>
       <el-table-column
-        prop="address"
+        prop="createBy"
         label="创建人">
       </el-table-column>
       <el-table-column
-        prop="address"
+        prop="status"
         label="状态">
+        <template slot-scope="scope">
+            {{ scope.row.status?scope.row.status == 0?'正常':'停用':'-' }}
+        </template>
       </el-table-column>
       <el-table-column
         prop="address"
@@ -151,19 +157,19 @@
         label="操作">
         <template slot-scope="scope">
         <el-button
-          @click.native.prevent="opendetail(scope.row)"
+          @click.native.prevent="opendetail(scope.row),disabled=true"
           type="text"
           size="small">
           详情
         </el-button>
         <el-button
-          @click.native.prevent="opendetail(scope.row)"
+          @click.native.prevent="opendetail(scope.row),disabled=false"
           type="text"
           size="small">
           编辑
         </el-button>
         <el-button
-          @click.native.prevent="opendetail(scope.row)"
+          @click.native.prevent="opendetail(scope.row),disabled=false"
           type="text"
           size="small">
           修改资料
@@ -260,7 +266,7 @@
                             <span>员工账号</span>
                         </div>
                         <div class="inforight">
-                            <el-input v-model="ygdata.userName" type="text" placeholder="请输入员工账号">
+                            <el-input v-model="ygdata.userName" :disabled="disabled" type="text" placeholder="请输入员工账号">
                                
                             </el-input>
                             <!-- <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span> -->
@@ -272,7 +278,7 @@
                             <span>员工姓名</span>
                         </div>
                         <div class="inforight">
-                            <el-input v-model="ygdata.nickName" type="text" placeholder="请输入员工姓名">
+                            <el-input v-model="ygdata.nickName" :disabled="disabled" type="text" placeholder="请输入员工姓名">
                                 
                             </el-input>
                             <!-- <span class="infotx">预计后天24点前到账，可在提现记录查看到账情况</span> -->
@@ -285,9 +291,13 @@
                         </div>
                         
                         <div class="inforight">
-                            <el-input v-model="ygdata.status" type="text" placeholder="请输入账号状态">
+                            <el-select v-model="ygdata.status" :disabled="disabled" placeholder="请选择账号状态" style="width: 100%;">
+                                <el-option key="0" label="正常" value="0"></el-option>
+                                <el-option key="1" label="禁用" value="1"></el-option>
+                            </el-select>
+                            <!-- <el-input v-model="ygdata.status" type="text" placeholder="请输入账号状态">
                                
-                            </el-input>
+                            </el-input> -->
                         </div>
                     </div>
                 </div>
@@ -310,6 +320,7 @@ export default {
     data() {
         return {
             dialogTableVisible:false,
+            disabled:false,
             dialogTableVisible1:false,
             form: {
                 desc: '',
