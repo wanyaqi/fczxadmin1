@@ -7,7 +7,7 @@
                     <span>电站名称：{{scope.row.name}}</span>
                     <span>电站ID：{{scope.row.stationId}}</span>
                     <span>电站地址：{{scope.row.address}}</span>
-                    <span>运营商：{{scope.row.serviceProvider}}</span>
+                    <span>运营商：{{scope.row.merchantName}}</span>
                 </template>
             </el-table-column>
                
