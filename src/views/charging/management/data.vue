@@ -521,7 +521,7 @@
                                 <div class="current-period">当前计费时段 {{ chargePrice && chargePrice.length > 0 ? chargePrice[0].periodTime : '暂无' }}</div>
                                 <div style="display: flex; align-items: center;margin-bottom: 6px;">
                                     <div class="price-row">
-                                        <span class="price-main">{{ chargePrice && chargePrice.length > 0 ? chargePrice[0].chargePrice : '0' }}<span style="font-size: 11px;color: rgb(145,145,146);margin: 0px 8px;">元/度</span></span>
+                                        <span class="price-main">{{ chargePrice && chargePrice.length > 0 ? chargePrice[0].chargePrice.toFixed(2) : '0' }}<span style="font-size: 11px;color: rgb(145,145,146);margin: 0px 8px;">元/度</span></span>
                                     </div>
                                     <div class="vip-info">
                                         <span class="vip-badge">VIP</span>
@@ -608,9 +608,9 @@
                                     <span class="service-text-small">客服</span>
                                 </div>
                                 <div class="price-info">
-                                    <span class="current-price">{{ chargePrice && chargePrice.length > 0 ? chargePrice[0].chargePrice : '0' }}
+                                    <span class="current-price">{{ chargePrice && chargePrice.length > 0 ? chargePrice[0].chargePrice.toFixed(2) : '0' }}
                                         <span style="font-size: 12px;color: #515151;">元/度 </span>
-                                        <span class="original-price" style="text-decoration: line-through;">优惠前{{ chargePrice && chargePrice.length > 0 ? chargePrice[0].chargePrice : '0' }}元/度</span>
+                                        <span class="original-price" style="text-decoration: line-through;">优惠前{{ chargePrice && chargePrice.length > 0 ? chargePrice[0].chargePrice.toFixed(2) : '0' }}元/度</span>
                                     </span>
                                 </div>
                             </div>

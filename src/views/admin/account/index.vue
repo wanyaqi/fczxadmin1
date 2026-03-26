@@ -114,6 +114,9 @@
             <div class="ordernum">
                 <span class="t1">员工管理</span>
                 <span class="t2">共{{total}}条信息</span>
+                   <div style="margin-left: auto;">
+                    <el-button type="primary"   size="small" @click="handleAdd">新增员工</el-button>
+                   </div>
             </div>
             <div>
                 <el-table
@@ -133,7 +136,7 @@
         prop="address"
         label="所属部门">        
         <template slot-scope="scope">
-            {{ scope.row.dept?scope.row.dept.deptName:'-' }}
+            {{ scope.row.dept?scope.row.dept.deptName?scope.row.dept.deptName:'-':'-' }}
         </template>
       </el-table-column>
       <el-table-column
@@ -307,14 +310,61 @@
                 </div>
             </div>
 </el-dialog>
+<el-dialog :title="title" :visible.sync="open" width="600px" append-to-body>
+      <el-form ref="form" :model="form" label-width="80px">
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="用户昵称" prop="nickName">
+              <el-input v-model="form.nickName" placeholder="请输入用户昵称" maxlength="30" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="手机号码" prop="phonenumber">
+              <el-input v-model="form.phonenumber" placeholder="请输入手机号码" maxlength="11" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="邮箱" prop="email">
+              <el-input v-model="form.email" placeholder="请输入邮箱" maxlength="50" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item v-if="form.userId == undefined" label="用户账号" prop="userName">
+              <el-input v-model="form.userName" placeholder="请输入用户登录账号" maxlength="30" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item v-if="form.userId == undefined" label="用户密码" prop="password">
+              <el-input v-model="form.password" placeholder="请输入用户密码" type="password" maxlength="20" show-password />
+            </el-form-item>
+          </el-col><el-col :span="12">
+            <el-form-item label="状态">
+              <el-radio-group v-model="form.status">
+                <el-radio v-for="dict in dict.type.sys_normal_disable" :key="dict.value" :label="dict.value">{{ dict.label }}</el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">取 消</el-button>
+      </div>
+    </el-dialog>
     </div>
 </template>
 
 <script>
     
-import { account_index,account_userlist,accountuserdel,accountedit,accountdelete } from "@/api/order/index"
+import { account_index,account_userlist,accountuserdel,accountedit,accountdelete,accountuseradd } from "@/api/order/index"
+import { listUser, getUser, delUser, addUser, updateUser, resetUserPwd, changeUserStatus, deptTreeSelect } from "@/api/system/user"
 export default {
     name: 'astrict',
+    dicts: ['sys_normal_disable', 'sys_user_sex'],
     components: {
     },
     data() {
@@ -323,15 +373,30 @@ export default {
             disabled:false,
             dialogTableVisible1:false,
             form: {
-                desc: '',
-                
+                userId: undefined,
+                deptId: undefined,
+                userName: undefined,
+                nickName: undefined,
+                password: undefined,
+                phonenumber: undefined,
+                email: undefined,
+                sex: undefined,
+                status: "0",
+                remark: undefined,
+                postIds: []
             },
             total:0,
             qudata:{
                 bankName:'',
                 bankCode:'',
                 legalMobile:'',
-            },
+            },            
+            open:false,
+            title:null,
+            // 岗位选项
+            postOptions: [],
+            // 角色选项
+            roleOptions: [],
             ygdata:{},
             tcquery:{},
             viewdata:{
@@ -353,6 +418,52 @@ export default {
                 
                 this.viewdata = response.data
             })
+        },
+        // 表单重置
+        reset() {
+        this.form = {
+            userId: undefined,
+            deptId: undefined,
+            userName: undefined,
+            nickName: undefined,
+            password: undefined,
+            phonenumber: undefined,
+            email: undefined,
+            sex: undefined,
+            status: "0",
+            remark: undefined,
+            postIds: []
+        }
+        this.resetForm("form")
+        },
+        handleAdd() {
+            this.reset()
+            // getUser().then(response => {
+            //     this.postOptions = response.posts
+            //     this.roleOptions = response.roles
+                this.open = true
+                this.title = "添加用户"
+                // this.form.password = this.initPassword
+            // })
+        },
+        cancel(){
+            this.open = false
+            this.reset()
+        },
+        submitForm(){
+            if(this.form.nickName&&this.form.userName&&this.form.password&&this.form.phonenumber){
+                accountuseradd(this.form).then(response => {
+                this.$modal.msgSuccess("新增成功")
+                this.open = false
+                this.getaccount_userlist()
+            })
+            }else{
+                this.$message({
+                    message: '请填写完整信息',
+                    type: 'error'
+                });
+            }
+           
         },
         getaccount_userlist(){
             let that = this
@@ -476,7 +587,7 @@ export default {
     height: 48px;
     margin-top: 10px;
     line-height: 48px;
-
+    display: flex;
     .t1 {
         font-weight: 500;
         font-size: 16px;

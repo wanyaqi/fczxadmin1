@@ -146,7 +146,8 @@
                         <div class="bottomtotalcon">
                             <div v-for="(item,index) in viewdata1.stations" :key="index">
                                 <span>{{ item.name }}</span>
-                                <span>{{item.sharingRate}}</span>
+                                <span>-</span>
+                                <!-- <span>{{item.sharingRate}}</span> -->
                                 <span>{{item.sharingPrice}}</span>
                             </div>
                         </div>

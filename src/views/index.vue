@@ -157,8 +157,12 @@
         <el-table-column  prop="averageDegree"  label="日均电量（度）"> </el-table-column>
         <el-table-column  prop="singleAverageDegree"  label="单枪日均电量（度）"> </el-table-column>
         <el-table-column  prop="gunNumber"  label="终端数量（个）"> </el-table-column>
-        <el-table-column  prop="utilizationRate"  label="充电利用率（%）"> </el-table-column>
-        <el-table-column  prop="power"  label="功率（kw）"> </el-table-column>
+        <el-table-column  prop="utilizationRate"  label="充电利用率（%）">
+          <template  slot-scope="scope">{{ scope.row.utilizationRate ? scope.row.utilizationRate+'%': '-' }}</template>  
+        </el-table-column>
+        <el-table-column  prop="power"  label="功率（kw）"> 
+          <template  slot-scope="scope">{{ scope.row.power ? scope.row.power: '120' }}KW</template>  
+        </el-table-column>
       </el-table>
     </div>
           </div>

@@ -520,3 +520,12 @@ export function overviewcompare(data) {
     data: data
   })
 }
+//新增用户
+export function accountuseradd(data) {
+  return request({
+    url: '/account/user/add',
+    method: 'post',
+    data: data
+  })
+}
+
