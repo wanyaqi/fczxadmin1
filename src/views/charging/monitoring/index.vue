@@ -45,7 +45,7 @@
                 <strong>54</strong>
             </div> -->
             <div class="numboxlistbox">
-                <div  class="listboxm" v-for="(item,index) in monitordatalist" :key="index" :class="item.operateState == queryParams.state?'active':''" @click="operateStatefun(item.operateState)">
+                <div  class="listboxm" v-for="(item,index) in monitordatalist" :key="index" :class="item.operateState == stateactive?'active':''" @click="operateStatefun(item.operateState)">
                     <span>{{item.operateStateName}}</span>
                     <strong>{{item.quantity}}</strong>
                    </div>
@@ -210,7 +210,7 @@
                                     </div>
                                     <div>
                                         <span>持续时长：</span>
-                                        <strong>-</strong>
+                                        <strong>{{item.chargeMinutes||'-'}}分钟</strong>
                                 </div>
                             </div>
                             </template>
@@ -266,7 +266,7 @@
                                     </div>
                                     <div>
                                         <span>充电时长：</span>
-                                        <strong>-分钟</strong>
+                                        <strong>{{item.chargeMinutes||'-'}}分钟</strong>
                                     </div>
                                     <div>
                                         <span>充电电量：</span>
@@ -340,10 +340,12 @@ export default {
             dateRange: '',
             dateRange1: '',
             input: '',
+            stateactive:-1,
             queryParams: {
                 stationId:null,
                 gunId:null,
                 state:-1,
+                spearCha:null,
                 pageNum:1,
                 pageSize:24
             }
@@ -378,6 +380,7 @@ export default {
                 pageSize:24,
                 state:-1,
             }
+            this.stateactive=-1
             this.getmonitor_list()
         },
          //订单导出
@@ -388,7 +391,14 @@ export default {
         operateStatefun(e){
             if(e==this.queryParams.state) return
             this.queryParams.state=e
+            this.stateactive=e
             this.queryParams.pageNum=1
+            if(e!=99){
+                this.queryParams.spearCha=null
+            }else{
+                this.queryParams.spearCha='01'
+                this.queryParams.state=null
+            }
             this.getmonitor_list()
         },
         stationIdfun(e){
