@@ -210,7 +210,7 @@
                                     </div>
                                     <div>
                                         <span>持续时长：</span>
-                                        <strong>{{item.chargeMinutes||'-'}}分钟</strong>
+                                        <strong>{{item.freeMinutes||'-'}}分钟</strong>
                                 </div>
                             </div>
                             </template>
