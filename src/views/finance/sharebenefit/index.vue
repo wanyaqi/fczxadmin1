@@ -5,98 +5,208 @@
         <div class="topflextitle">
             <div class="titlename">分润账单</div>
             <span class="toplable"></span>
-            <div class="sybox">
-                <img src="../../../assets/images/syicon.png" alt="">
-                <span>使用指南</span>
+            <div class="sybox" @click="dialogTableVisible = true">
+                <img src="../../../assets/images/order/addicon01.png" alt="">
+                <span style="color: #F56D1C;font-weight: 500;">新增分润</span>
             </div>
         </div>
         
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
-        <div style="padding: 20px;">
-            <div class="inputbox">
-            <span class="toptitle">分润账单功能开发需求</span>
-            <div class="t1">
-                <span class="t2">功能反馈</span>
-                <span class="t3">功能被采纳者平台会奖励500元商城好物抵扣券</span>
+        <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-bottom: 0rem;">
+            <el-row :gutter="10">
+                <el-col :span="8">
+                    <div class="searchboxlist">
+                        <span>选择时间</span>
+                        <el-date-picker v-model="queryParams.time" style="width: 100%" value-format="yyyy-MM-dd"
+                            type="daterange" range-separator="-" start-placeholder="开始日期"
+                            end-placeholder="结束日期" @change="jstimefun"></el-date-picker>
+                    </div>
+                </el-col>
+                <el-col :span="8">
+                    <div class="searchboxlist">
+                        <span>电站名称</span>
+                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                                    <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
+                                        :value="item.stationId" />
+                                </el-select>
+                    </div>
+                </el-col>
+                <el-col :span="8">
+                    <div class="filtratebox">
+                <el-button type="primary" size="small" @click="getplalist">查询</el-button>
+                <el-button size="small" @click="reshdata()">重置</el-button>
+                <el-button size="small">导出订单</el-button>
             </div>
-            <div class="t4">
-                <span class="t5">Hi，请输入您对 <strong style="color: #F56D1C;">分润账单</strong> 的功能反馈或建议吧～</span>
-            </div>
-            <div class="t6">
-                <el-input  type="textarea" v-model="form.feedback" :rows="6" placeholder="请输入您的功能反馈或建议"></el-input>
-            </div>
-            <div class="t4">
-                <span class="t5">上传“其他平台此功能后台截图”，可以让<strong style="color: #F56D1C;">功能优先被发现</strong> 哦!</span>
-                <span class="t3">最多可以上传5张截图</span>
-            </div>
-            <div class="uploadfile">
-                <div>
-                    <el-upload
-                        class="upload-demo"
-                        drag
-                        :limit="5"
-                        :headers="headers"
-                        :action="uploadUrl"
-                        :on-success="handleUploadSuccess"
-                        :file-list="fileList"
-                        :on-error="handleUploadError"
-                        :before-upload="handleBeforeUpload"
-                        :on-remove="handleRemove"
-                        multiple>
-                        <i class="el-icon-upload"></i>
-                        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-                        <!-- <div class="el-upload__tip" slot="tip">只能上传jpg/png文件，且不超过500kb</div> -->
-                    </el-upload>
+                </el-col>
+            </el-row>
+        </div>
+        <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
+        <div class="listbox">
+            <div class="listboxtitle">
+                <span class="t1">电站电量（度） </span>
+                <div class="t2">
+                    <span class="t3">2.12</span>
+                    <strong class="t4">万</strong>
                 </div>
             </div>
-            
-            <div class="t4">
-                <span class="t5">希望此功能还体现在页面位置</span>
+            <div class="listboxtitle">
+                <span class="t1">支付金额（元） </span>
+                <div class="t2">
+                    <span class="t3">2.12</span>
+                    <strong class="t4">万</strong>
+                </div>
             </div>
-            <div class="sellist">
-                <span :class="form.type == 1?'active':''" @click="form.type = 1">后台</span>
-                <span :class="form.type == 2?'active':''" @click="form.type = 2">APP</span>
-                <span :class="form.type == 3?'active':''" @click="form.type = 3">小程序</span>
-                <span :class="form.type == 4?'active':''" @click="form.type = 4">充电页面</span>
+            <div class="listboxtitle">
+                <span class="t1">订单服务费（元） </span>
+                <div class="t2">
+                    <span class="t3">2.12</span>
+                    <strong class="t4">元</strong>
+                </div>
             </div>
-            
-            <div class="t1">
-                <span class="t2">联系电话</span>
-                <span class="t3">方便我们更好的与您沟通需求</span>
+            <div class="listboxtitle">
+                <span class="t1">股东个数（元） </span>
+                <div class="t2">
+                    <span class="t3">5</span>
+                    <strong class="t4">个</strong>
+                </div>
             </div>
-            <div style="max-width: 500px;margin-top: 15px;">
+            <div class="listboxtitle" style="border-right: 0px;">
+                <span class="t1">分润占比 </span>
+                <div class="t2" style="display: flex;align-items: center">
+                    <strong class="t5">公司分红：</strong>
+                    <span class="t6">2000.00</span>
+                    <strong class="t5" style="margin: 0px 5px;">占</strong>
+                    <span class="t6">20%</span>
+                </div>
+                <div class="t2" style="display: flex;align-items: center">
+                    <strong class="t5">股东分红：</strong>
+                    <span class="t6">2000.00</span>
+                    <strong class="t5" style="margin: 0px 5px;">占</strong>
+                    <span class="t6">80%</span>
+                </div>
+            </div>
+        </div>
+        <div class="occupyname" style="padding-top: 10px;">
+            <div class="ordernum">
+                <span class="t1">分润配置表</span>
+                <span class="t2">共{{total}}条信息</span>
+            </div>
+            <div>
+                <sharebenefititem :loadingtype="loading" :tabledata="tabledata" @editRow="editRow"></sharebenefititem>
+            </div>
+            <div style="width: 100%;height: 15px;"></div>
+                <div class="pagination">
+                    <!-- <el-pagination background layout="prev, pager, next" :total="1000">
+                    </el-pagination> -->
+                    <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
+                    </el-pagination>
+                </div>
+        </div>
 
-                <el-input  v-model="form.phone" placeholder="请输入联系电话"></el-input>
-            </div>      
-            <div style="display: flex;align-items: center;justify-content: center;margin-top: 40px;">
+        
+        <el-dialog :visible.sync="dialogTableVisible"  top="calc(50vh - 310px) !important" custom-class="dialogclass" width="700px" :show-close="false">
+            <div slot="title" style="padding-bottom: 20px;">
+                <div  class="diatitle">
+                    <span class="t1">新增分润</span>
+                    <span class="t2">分润明细需要保证所有分润方比例之和为100%</span>
+                    <img @click="dialogTableVisible = false" src="../../../assets/images/order/disclose.png" alt="">
+                </div>
+                <div class="infolist">
+                    <div class="selecttype" style="height: 40px;margin-bottom: 10px;">
+                        <div class="infoleft">
+                            <img src="../../../assets/images/order/tx1.png" alt="">
+                            <span>分润电站</span>
+                        </div>
+                        <div class="inforight">
+                            <el-select v-model="queryParams.stationId" placeholder="请选择" clearable style="width: 100%;">
+                                    <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
+                                        :value="item.stationId" />
+                                </el-select>
+                        </div>
+                    </div>
+                    <div class="selecttype">
+                        <div class="infoleft">
+                            <img src="../../../assets/images/order/tx2.png" alt="">
+                            <span>分润明细</span>
+                        </div>
+                        <div class="inforight">
+                           <div class="infotable">
+                                <div class="infotableitem" v-for="(item,index) in frlist" :key="index">
+                                    <img v-if="index == 0" src="../../../assets/images/fr01.png" alt="">
+                                    <img v-else src="../../../assets/images/fr02.png" alt="" @click="deletelist(index)">
+                                    <div class="infotableitemright">
+                                        <el-input placeholder="请输入分润姓名" v-model="item.name">
+                                            <template slot="prepend">分润方{{index + 1}}</template>
+                                        </el-input>
+                                    </div>
+                                    <div class="infotableitemright">
+                                        <el-input placeholder="请输入分润方比例" v-model="item.value">
+                                            <template slot="append">%</template>
+                                        </el-input>
+                                    </div>
+                                </div>
+                           </div>
+                           <div class="infotable">
+                                <div class="infotableitem" @click="addlist">
+                                    <img src="../../../assets/images/fy03.png" alt="">
+                                    <span class="addname">添加明细</span>
+                                </div>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="infobankname">
+                    <span>即订单扣除抽成、活动成本等费用后，分账给您的结算金额。 </span>
+                    <span>结算金额≠实际提现到账金额。</span>
+                    <span>充电结算订单 = 已支付外部订单；（按T+1更新数据）</span>
+                </div>
                 
-                <el-button type="primary" @click="getcharge_limitadd">提交</el-button>
-            </div>      
-        </div>
-        </div>
+                <div class="btn">
+                    <el-button type="primary" size="small">确定</el-button>
+                    <el-button size="small"  @click="dialogTableVisible = false">取消</el-button>
+                </div>
+            </div>
+</el-dialog>
     </div>
 </template>
 
 <script>
     
-import { charge_limitadd } from "@/api/order/index"
-import { getToken } from "@/utils/auth"
+import { stationList,plalist } from "@/api/order/index"
+import sharebenefititem from '../components/sharebenefititem'
 export default {
     name: 'astrict',
     components: {
+        sharebenefititem
     },
     data() {
         return {
-            uploadUrl: process.env.VUE_APP_BASE_API + "/upload/uploadFile", // 上传的图片服务器地址
-            headers: {
-                Authorization: "Bearer " + getToken()
-            },
-            fileList:[],
-            form:{
-                feedback: '',
-                phone:null,
-                type:1,
-                url:null
+            stationlist:[],
+            dialogTableVisible:false,
+            tabledata:[],
+            frlist:[
+                {name:'',value:'70'},
+                {name:'',value:'30'},
+            ],
+            input1:null,
+            loading:true,
+            total:100,
+            queryParams:{
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                pageNum: 1,
+                pageSize: 20,
             }
         }
     },
@@ -104,64 +214,66 @@ export default {
 
     },
     mounted() {
+        this.getstationList()
+        this.getplalist()
     },
     methods: {
-         // 上传前校检格式和大小
-    handleBeforeUpload(file) {
-    //   const type = ["image/jpeg", "image/jpg", "image/png", "image/svg"]
-    //   const isJPG = type.includes(file.type)
-    //   // 检验文件格式
-    //   if (!isJPG) {
-    //     this.$message.error(`图片格式错误!`)
-    //     return false
-    //   }
-      // 校检文件大小
-      if (this.fileSize) {
-        const isLt = file.size / 1024 / 1024 < 10
-        if (!isLt) {
-          this.$message.error(`上传文件大小不能超过10MB!`)
-          return false
-        }
-      }
-      return true
-    },
-    handleUploadSuccess(res, file, fileList) {
+        //编辑
+        editRow(row){
+            this.dialogTableVisible = true
+        },
+        //获取电站列表
+        getstationList(){
+            let that = this
+            stationList().then(response => {
+                                
+                that.stationlist = response.rows
+            })
+        },
         
-        this.fileList = fileList
-      // 如果上传成功
-      if (res.code == 200) {
-        // this.fullName = [...this.fullName,res.data.fullName]
-      } else {
-        this.$message.error("图片上传失败")
-      }
-    },
-    handleRemove(file, fileList) {
-        this.fileList = fileList
-      
-    },
-    handleUploadError(err, file, fileList) {
-        this.fileList = fileList
-      this.$message.error("图片上传失败")
-    },
-        getcharge_limitadd() {
-            if(!this.form.feedback){
-                this.$message.error("请输入建议")
-                return
+        //重置
+        reshdata(){
+            this.queryParams = {
+                stationId:null,
+                endTime:null,
+                startTime:null,
+                time:null,
+                pageNum: 1,
+                pageSize: 20,
             }
-            let imglist = this.fileList.map(item => {
-                let a= null
-                if(item.response.code == 200){
-                    a = item.response.data.fullName
-                }
-                return a
+        },
+        deletelist(index){
+            this.frlist.splice(index,1)
+        },
+        addlist(){
+            this.frlist.push({name:'',value:''})
+        },
+        getplalist(){
+            let that = this
+            plalist(this.queryParams).then(response => {
+                that.tabledata=[]
+                that.loading = false
+                that.total = response.total
+                that.tabledata = response.rows
             })
-            this.form.url = imglist.join(',')
-            charge_limitadd(this.form).then(response => {
-                if (response.code == 200) {
-                    this.$message.success("提交成功")
-                    this.$router.push({ path: '/index' })
-                }
-            })
+        },
+        jstimefun(val){
+            
+            if(val){
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
+            }else{
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
+            }
+        },
+        handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.getplalist()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.getplalist()
         },
     }
 }
@@ -171,85 +283,113 @@ export default {
 .content {
     width: 100%;
 }
-.inputbox{
+::v-deep .infotableitemright .el-input-group__prepend{
+    padding: 0px 8px;
+}
+.infotableitem{
     width: 100%;
-    max-width: 860px;
-    background: #FAFAFA;
-    border-radius: 4px;
-    padding: 0px 30px;
-    box-sizing: border-box;
-    padding-bottom: 30px;
-    margin: 0 auto;
-    .toptitle{
-        width: 100%;
-        font-weight: 500;
-        font-size: 20px;
-        color: #333333;
-        line-height: 50px;
-        text-align: center;
-        display: block;
-        border-bottom: 1px solid #D4D9D7;
-    }
-    .t1{
-        display: flex;
-        margin-top: 20px;
-        align-items: flex-end;
-        .t2{
-            font-weight: 500;
-            font-size: 16px;
-            color: #000000;
-        }
-        .t3{
-            margin-left: 8px;
-            font-weight: 500;
-            font-size: 12px;
-            color: #8D8F92;
-        }
-    }
-    .t4{
-        display: flex;
-        margin-top: 20px;
-        margin-bottom: 20px;
-        .t5{
-            font-weight: 500;
-font-size: 14px;
-color: #000000;
-        }
-    }
-    .t6{
-
-    }
-}
-.uploadfile{
     display: flex;
+    align-items: center;
+    margin-bottom: 10px;
     img{
-        height: 180px;
-        margin-left: 10px;
+        cursor: pointer;
+        width: 20px;
     }
-}
-.sellist{
-    display: flex;
-    span{
+    .addname{
         display: block;
-        height: 32px;
-background: #FFFFFF;
-border-radius: 4px;
-padding: 0px 10px;
-font-weight: 500;
-font-size: 14px;
-line-height: 32px;
+        margin-left: 10px;
+        font-weight: 500;
+font-size: 16px;
 cursor: pointer;
-margin-right: 12px;
-border: 1px solid #606266;
-color: #606266;
+color: #333333;
     }
-    .active{
-        
-border: 1px solid #F56D1C;
-color: #F56D1C;
+    .infotableitemright{
+        margin-left: 10px;
+        width: calc(50% - 20px);
     }
 }
+.listbox{
+    width: calc(100% - 40px);
+    margin-top: 20px;
+    margin-left: 20px;
+    padding:10px 0px;
+    box-sizing: border-box;
+    background: #FEFAF4;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    .listboxtitle{
+        width: 20%;
+        box-sizing: border-box;
+        border-right: 1px solid #f1f1f1;
+        padding: 10px 0px;
+        padding-left: 20px;
+        .t1{
+            font-weight: 500;
+            font-size: 14px;
+            color: #333333;
+        }
+        .t2{
+            margin-top: 10px;
+            .t3{
+                font-size: 24px;
+                color: #F56D1C;
+            }
+            .t4{
+                font-size: 14px;
+                font-weight: 500;
+                margin-left: 10px;
+                color: #333333;
+            }
+            .t5{
+                font-weight: 500;
+font-size: 14px;
+color: #333333;
+            }
+            .t6{
+                font-weight: 500;
+font-size: 24px;
+color: #F56D1C;
+            }
+        }
+    }
+}
+.occupyname{
+    width: 100%;
+    padding: 15px 19px;
+    padding-top: 0px;
+    box-sizing: border-box;
+}
+.ordernum {
+    width: 100%;
+    height: 48px;
+    line-height: 48px;
 
+    .t1 {
+        font-weight: 500;
+        font-size: 16px;
+        color: #000000;
+    }
+
+    .t2 {
+        font-weight: 500;
+        font-size: 14px;
+        color: #7E7E7E;
+        margin-left: 12px;
+    }
+}
+.pagination {
+    width: 100%;
+    position: fixed;
+    right: 50px;
+    bottom: 36px;
+    background-color: #ffffff;
+    height: 40px;
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 10;
+}
 .topflextitle {
     height: 50px;
     background: #FFFFFF;
@@ -259,7 +399,6 @@ color: #F56D1C;
     display: flex;
     align-items: center;
     width: 100%;
-
     .toplable {
         font-weight: 500;
         font-size: 12px;
@@ -288,8 +427,8 @@ color: #F56D1C;
         background: #ffffff;
 
         img {
-            width: 14px;
-            height: 14px;
+            width: 16px;
+            // height: 14px;
         }
 
         span {
@@ -300,4 +439,158 @@ color: #F56D1C;
         }
     }
 }
+
+.searchboxlist {
+    display: flex;
+    height: 34px;
+    position: relative;
+    margin-bottom: 16px;
+
+    span {
+        display: inline-block;
+        line-height: 34px;
+        position: absolute;
+        left: 12px;
+        top: 0px;
+        z-index: 1;
+        font-weight: 500;
+        font-size: 14px;
+        color: #8D8F92;
+    }
+
+}
+
+.searchboxlist1 {
+    display: flex;
+    height: 34px;
+    position: relative;
+    // margin-bottom: 16px;
+
+    span {
+        display: inline-block;
+        line-height: 34px;
+        position: absolute;
+        left: 12px;
+        top: 0px;
+        z-index: 1;
+        font-weight: 500;
+        font-size: 14px;
+        color: #8D8F92;
+    }
+
+}
+
+.diatitle{
+    width: 100%;
+    height: 60px;
+    display: flex;
+    background: #F5F5F5;
+border: 1px solid #F1F1F1;
+align-items: center;
+padding:0px 16px;
+box-sizing: border-box;
+    .t1{
+        font-weight: 600;
+font-size: 16px;
+color: #333333;
+    }
+    .t2{
+        margin-left: 13px;
+        font-weight: 500;
+font-size: 14px;
+color: #F56D1C;
+    }
+    img{
+        margin-left: auto;
+        width: 12px;
+        cursor: pointer;
+    }
+}
+.infolist{
+    width: 667px;
+    background: #FFFFFF;
+    border-radius: 4px;
+    padding: 10px 17px;
+    margin-left: 16px;
+    margin-top: 13px;
+    box-sizing: border-box;
+    border: 1px solid #F1F1F1;
+    max-height: 300px;
+    overflow-y: scroll;
+        .selecttype{
+            width: 100%;
+            display: flex;
+            // height: 40px;
+            align-items: center;
+            align-items: flex-start;
+            .infoleft{
+                width: 94px;
+                display: flex;
+                align-items: center;
+                height: 36px;
+                img{
+                    width: 14px;
+                    height: 14px;
+                }
+                span{
+                    font-weight: 500;
+                    font-size: 14px;
+                    margin-left: 5px;
+                    color: #7E7E7E;
+                }
+            }
+            .inforight{
+                flex: 1;
+                .infotx{
+                    font-weight: 500;
+                    font-size: 12px;
+                    color: #7E7E7E;
+                    line-height: 26px;
+                }
+                .pricesty{
+                    font-weight: 500;
+                    font-size: 14px;
+                    color: #333333;
+                    line-height: 26px;
+                }
+            }
+        }
+    }
+    .infobankname{
+        width: 667px;
+        // height: 64px;
+        background: #F5F5F5;
+        border-radius: 4px;
+        margin: 8px 16px;
+        padding: 8px 0px;
+        border: 1px solid #F1F1F1;
+        span{
+            font-weight: 500;
+            font-size: 14px;
+            padding-left: 17px;
+            display: block;
+            color: #7E7E7E;
+            line-height: 29px;
+        }
+    }
+    .banknamebg{
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 17px;
+        span{
+            font-weight: 500;
+font-size: 12px;
+color: #7E7E7E;
+        }
+        .t1{
+            color: #F56D1C;
+            cursor: pointer;
+        }
+    }
+    .btn{
+        padding-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 17px;
+    }
 </style>

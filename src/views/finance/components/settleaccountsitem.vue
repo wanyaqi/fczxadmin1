@@ -54,7 +54,7 @@
                     <span>{{ scope.row.expectSettlementTime?parseTime(scope.row.expectSettlementTime):'-' }}</span>
                 </template> 
             </el-table-column>
-            <el-table-column prop="businessOrderSn" label="关联清分单号" width="200"> </el-table-column>
+            <el-table-column prop="chargeOrderSn" label="关联清分单号" width="200"> </el-table-column>
             <el-table-column prop="expectSettlementTime" label="清分时间"  width="180"> 
                 <template slot-scope="scope">
                     <span>{{ scope.row.expectSettlementTime?parseTime(scope.row.expectSettlementTime):'-' }}</span>

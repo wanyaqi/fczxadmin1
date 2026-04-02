@@ -163,6 +163,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/finance/sharebenefitdata',
+    component: Layout,
+    hidden: true,
+    permissions: ['finance:sharebenefit:list'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/finance/sharebenefit/detail'),
+        name: 'Data',
+        meta: { title: '订单详情', activeMenu: '/finance/sharebenefit' }
+      }
+    ]
+  },
+  {
     path: '/order/order-realorder',
     component: Layout,
     hidden: true,

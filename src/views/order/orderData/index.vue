@@ -221,6 +221,12 @@
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
+                                <strong>Sass服务费：</strong>
+                                <span>（服务费的6%算）</span>
+                             </div>
+                        </el-col>
+                        <el-col :span="6">
+                            <div class="grid-content">
                                 <strong>优惠前总价：</strong>
                                 <span>{{orderdetail.totalPrice}}</span>
                              </div>
