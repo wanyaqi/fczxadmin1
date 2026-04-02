@@ -76,7 +76,11 @@
         <div style="width: 100%; height: 15px; background-color: #f5f5f5"></div>
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
-                <span class="t1">分润明细</span>
+                <span class="t1">分润明细</span><el-tooltip 
+                                 placement="top">
+                                <div slot="content">分润明细说明规则</div>
+                                <i class="el-icon-question" style="color: #F56D1C;"></i>
+                            </el-tooltip>
                 <span class="t2">
                     共计3条 订单<span>电费共计600.00元</span> 订单<span>服务费共计 300.00元 王总分红共计：210.00元 李总分红共计：90.00元</span>
                 </span>
@@ -128,6 +132,7 @@ import detailitem from '../components/detailitem'
                 data10:'30.00',
             }
         ],
+        total:1,
         dateRange:'',        
         selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
             seldayId: 'daterange',

@@ -254,7 +254,7 @@ export default {
             input: '',
             itemlist:[
                 {name:'分润',remark:'按合同约定方式及约定比例分润金额。',price:0,id:1},
-                {name:'sass费',remark:'订单服务费的6%',price:0,id:2},
+                {name:'sass费',remark:'充电订单服务费的6%',price:0,id:2},
                 {name:'支付手续费',remark:'',price:0,id:3},
                 {name:'引流抽成',remark:'暂无',price:0,id:4},
                 {name:'其他',remark:'暂无',price:0,id:5},

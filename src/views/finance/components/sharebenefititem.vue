@@ -7,7 +7,7 @@
                     <span style="color: #F56D1C;">蜂潮智行-即刻行【掌合天下】</span>
                 </template>
             </el-table-column>
-            <el-table-column prop="businessOrderSn" label="归属运营商" width="220"> </el-table-column>
+            <el-table-column prop="sta" label="归属运营商" width="220"> </el-table-column>
             <el-table-column prop="status" label="分润方1">
                 <template slot-scope="scope">
                     <span>王总 70%</span>
@@ -98,9 +98,9 @@ export default {
         editRow(row) {
             this.$emit('editRow', row)
         },
-        //去相亲
+        //去详情
         deleteRow(row) {
-            this.$router.push({ path: "/finance/sharebenefitdata/detail/"+row.settlementId });
+            this.$router.push({ path: "/finance/sharebenefitdata/detail/20" });
         },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};

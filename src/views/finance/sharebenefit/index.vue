@@ -5,7 +5,7 @@
         <div class="topflextitle">
             <div class="titlename">分润账单</div>
             <span class="toplable"></span>
-            <div class="sybox" @click="dialogTableVisible = true">
+            <div class="sybox" @click="addfenrun">
                 <img src="../../../assets/images/order/addicon01.png" alt="">
                 <span style="color: #F56D1C;font-weight: 500;">新增分润</span>
             </div>
@@ -127,7 +127,7 @@
                             <span>分润电站</span>
                         </div>
                         <div class="inforight">
-                            <el-select v-model="queryParams.stationId" placeholder="请选择" clearable style="width: 100%;">
+                            <el-select v-model="stationId" placeholder="请选择" clearable style="width: 100%;">
                                     <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
                                         :value="item.stationId" />
                                 </el-select>
@@ -192,14 +192,18 @@ export default {
         return {
             stationlist:[],
             dialogTableVisible:false,
-            tabledata:[],
+            tabledata:[
+                {name:'蜂潮智行-即刻行【掌合天下】',sta:'山西即刻行新能源科技有限公司',data1:'王总 70%',data2:'李总 30%',data3:'-',data4:'-',data5:'-'},
+            ],
             frlist:[
-                {name:'',value:'70'},
-                {name:'',value:'30'},
+                {name:'',value:''},
+                {name:'',value:''},
             ],
             input1:null,
+            disablebool:false,
             loading:true,
-            total:100,
+            total:1,
+            stationId:null,
             queryParams:{
                 stationId:null,
                 endTime:null,
@@ -220,7 +224,16 @@ export default {
     methods: {
         //编辑
         editRow(row){
+            this.stationId = 19
+            this.frlist=[{name:'王总',value:'70'},{name:'李总',value:'30'}]
             this.dialogTableVisible = true
+            this.disablebool = true
+        },
+        addfenrun(){
+            this.stationId = null
+            this.frlist=[{name:'',value:''},{name:'',value:''}]
+            this.dialogTableVisible = true
+            this.disablebool = false
         },
         //获取电站列表
         getstationList(){
@@ -250,12 +263,13 @@ export default {
         },
         getplalist(){
             let that = this
-            plalist(this.queryParams).then(response => {
-                that.tabledata=[]
-                that.loading = false
-                that.total = response.total
-                that.tabledata = response.rows
-            })
+            that.loading = false
+            // plalist(this.queryParams).then(response => {
+            //     that.tabledata=[]
+            //     that.loading = false
+            //     that.total = response.total
+            //     that.tabledata = response.rows
+            // })
         },
         jstimefun(val){
             
@@ -299,7 +313,7 @@ export default {
         display: block;
         margin-left: 10px;
         font-weight: 500;
-font-size: 16px;
+font-size: 14px;
 cursor: pointer;
 color: #333333;
     }
