@@ -40,7 +40,16 @@
                     <span>-</span>
                 </template> </el-table-column>
             <el-table-column prop="shareAmount" label="分润" width="80"> </el-table-column>
-            <el-table-column prop="percentageAmount" label="sass服务费" width="100"> </el-table-column>
+            <el-table-column prop="percentageAmount" label="sass服务费" width="100">
+                <template slot="header" slot-scope="scope">
+       <span>sass服务费</span>
+       <el-tooltip 
+                                 placement="top">
+                                <div slot="content">充电订单服务费的6%</div>
+                                <i class="el-icon-question" style="color: #F56D1C;"></i>
+                            </el-tooltip>
+      </template>
+     </el-table-column>
             <el-table-column prop="commissionAmount" label="支付手续费" width="100"> </el-table-column>
             <el-table-column prop="chargeReferralAmount" label="引流抽成（元）" width="120"> </el-table-column>
             <el-table-column prop="name16" label="其他"><template>
