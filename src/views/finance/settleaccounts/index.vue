@@ -119,7 +119,7 @@
                                 </div>
                                 <span>{{item.price}}</span>
                             </div>
-                            <img v-if="index != 4" src="../../../assets/images/order/addicon.png" alt="">
+                            <img v-if="index != 5" src="../../../assets/images/order/addicon.png" alt="">
                             </div>
                            
                         </div>
@@ -155,12 +155,31 @@
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-bottom: 0rem;">
             <el-row :gutter="10">
-                <el-col :span="8">
+                <!-- <el-col :span="8">
                     <div class="searchboxlist1">
-                        <!-- <span>支付时间</span> -->
                         <el-date-picker v-model="querylistParams.time" style="width: 100%;height: 32px;" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
                             end-placeholder="结束日期" @change="listtimefun"></el-date-picker>
+                    </div>
+                </el-col> -->
+                <el-col :span="8">
+                    <div class="searchboxlist searchboxlist2">
+                        <span>日期查询</span>
+                        <div class="searchbox">
+                            <el-select v-model="seldayId" placeholder="请选择" width="60" @change="timetype" >
+                                <el-option v-for="(item, index) in selday" :key="index" :label="item.label"
+                                    :value="item.value"/>
+                            </el-select>
+                        </div>
+                        <template v-if="seldayId != 'year'">
+                            <el-date-picker v-model="dateRange" style="width: 100%;" value-format="yyyy-MM-dd"
+                                :type="seldayId" range-separator="-" start-placeholder="开始日期" placeholder="请选择"
+                                end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
+                        </template>
+                        <template v-if="seldayId == 'year'">
+                            <el-date-picker v-model="querylistParams.year" style="width: 100%;" value-format="yyyy-MM-dd"
+                                :type="seldayId" placeholder="请选择查询年份"></el-date-picker>
+                        </template>
                     </div>
                 </el-col>
                 <el-col :span="16">
@@ -251,6 +270,8 @@ export default {
             stationlist:[],
             staticsData:{},
             tabledata:[],
+            selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
+            seldayId: 'daterange',
             input: '',
             itemlist:[
                 {name:'分润',remark:'按合同约定方式及约定比例分润金额。',price:0,id:1},
@@ -258,6 +279,7 @@ export default {
                 {name:'支付手续费',remark:'',price:0,id:3},
                 {name:'引流抽成',remark:'暂无',price:0,id:4},
                 {name:'其他',remark:'暂无',price:0,id:5},
+                {name:'税费',remark:'用户开票所收税费',price:0,id:6},
             ],
             itemlist1:[
                 {name:'优惠券',remark:'平台营销发放，用户抵扣消费。',price:0,id:1},
@@ -269,14 +291,17 @@ export default {
                 endTime:null,
                 startTime:null,
                 orderNumber:null,
-                time:null
+                time:null,                
+                year:null,
             },
             querylistParams: {
                 endTime:null,
                 startTime:null,
                 time:null,
                 pageNum: 1,
-                pageSize: 20,
+                pageSize: 20,                
+                year:null,
+                periodId:1,
             },
             tableData: [],
         }
@@ -299,6 +324,10 @@ export default {
         this.getplalist()
     },
     methods: {
+        timetype() {
+            this.dateRange = null
+            this.queryParams.year = null
+        },
         // exportfun(){
         //     let that = this
         //     this.download('/invoice/export', {
@@ -327,6 +356,15 @@ export default {
                 }
                
             })
+        },
+        paytimefun(val) {
+            if (val) {
+                this.querylistParams.startTime = val[0]
+                this.querylistParams.endTime = val[1]
+            } else {
+                this.querylistParams.startTime = null
+                this.querylistParams.endTime = null
+            }
         },
         //重置
         reshdata(){
@@ -357,7 +395,9 @@ export default {
                 startTime:null,
                 time:null,
                 pageNum: 1,
-                pageSize: 20,
+                pageSize: 20,            
+                year:null,
+                periodId:1
             }
             this.getplalist()
         },
@@ -371,6 +411,13 @@ export default {
         },
         
         getplalist(){
+            if(this.seldayId=='daterange'){
+                this.querylistParams.periodId = 1
+            }else if(this.seldayId=='monthrange'){
+                this.querylistParams.periodId = 2
+            }else if(this.seldayId=='year'){
+                this.querylistParams.periodId = 3
+            }
             let that = this
             plalist(this.querylistParams).then(response => {
                 that.tabledata=[]
@@ -487,7 +534,13 @@ export default {
         font-size: 14px;
         color: #8D8F92;
     }
-
+    .searchbox {
+        position: absolute;
+        top: 0px;
+        left: 80px;
+        z-index: 10;
+        width: 60px;
+    }
 }
 
 .searchboxlist1 {

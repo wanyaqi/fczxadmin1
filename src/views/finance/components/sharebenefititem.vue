@@ -4,33 +4,38 @@
         <el-table  v-loading="loadingtype" :data.sync="tabledata" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <el-table-column  prop="addtime" label="电站名称"  width="230"> 
                 <template slot-scope="scope">
-                    <span style="color: #F56D1C;">蜂潮智行-即刻行【掌合天下】</span>
+                    <span style="color: #F56D1C;">{{scope.row.stationName}}</span>
                 </template>
             </el-table-column>
-            <el-table-column prop="sta" label="归属运营商" width="220"> </el-table-column>
-            <el-table-column prop="status" label="分润方1">
+            <el-table-column prop="operatorName" label="归属运营商" width="220"> </el-table-column>
+            <el-table-column prop="sharingPart1" label="分润方1">
                 <template slot-scope="scope">
-                    <span>王总 70%</span>
+                    <span v-if="scope.row.sharingPart1">{{scope.row.sharingPart1}} {{scope.row.sharingRate1}}%</span>
+                    <span v-else>-</span>
                 </template> 
             </el-table-column>
-            <el-table-column prop="status" label="分润方2" >
+            <el-table-column prop="sharingPart2" label="分润方2" >
                 <template slot-scope="scope">
-                    <span>李总 30%</span>
+                    <span v-if="scope.row.sharingPart2">{{scope.row.sharingPart2}} {{scope.row.sharingRate2}}%</span>
+                    <span v-else>-</span>
                 </template> 
             </el-table-column>
-            <el-table-column prop="status" label="分润方3" >
+            <el-table-column prop="sharingPart3" label="分润方3" >
                 <template slot-scope="scope">
-                    <span>-</span>
+                    <span v-if="scope.row.sharingPart3">{{scope.row.sharingPart3}} {{scope.row.sharingRate3}}%</span>
+                    <span v-else>-</span>
                 </template> 
             </el-table-column>
-            <el-table-column prop="status" label="分润方4" >
+            <el-table-column prop="sharingPart4" label="分润方4" >
                 <template slot-scope="scope">
-                    <span>-</span>
+                    <span v-if="scope.row.sharingPart4">{{scope.row.sharingPart4}} {{scope.row.sharingRate4}}%</span>
+                    <span v-else>-</span>
                 </template> 
             </el-table-column>
-            <el-table-column prop="status" label="分润方5">
+            <el-table-column prop="sharingPart5" label="分润方5">
                 <template slot-scope="scope">
-                    <span>-</span>
+                    <span v-if="scope.row.sharingPart5">{{scope.row.sharingPart5}} {{scope.row.sharingRate5}}%</span>
+                    <span v-else>-</span>
                 </template> 
             </el-table-column>
             
@@ -44,6 +49,7 @@
                     </el-button>
                     <el-popconfirm
   title="确认删除该电站分润方式吗？"
+  @confirm="profitdel(scope.row)"
 >
   <el-button slot="reference" type="text" size="small" style="margin-left: 10px;">删除</el-button>
 </el-popconfirm>
@@ -98,9 +104,12 @@ export default {
         editRow(row) {
             this.$emit('editRow', row)
         },
+        profitdel(row) {
+            this.$emit('profitdel', row.id)
+        },
         //去详情
         deleteRow(row) {
-            this.$router.push({ path: "/finance/sharebenefitdata/detail/20" });
+            this.$router.push({ path: "/finance/sharebenefitdata/detail/"+row.id });
         },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};

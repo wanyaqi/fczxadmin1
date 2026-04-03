@@ -92,7 +92,7 @@
                 <span class="t2">共{{total}}条信息</span>
             </div>
             <div>
-                <sharebenefititem :loadingtype="loading" :tabledata="tabledata" @editRow="editRow"></sharebenefititem>
+                <sharebenefititem :loadingtype="loading" :tabledata="tabledata" @editRow="editRow" @profitdel="profitdel"></sharebenefititem>
             </div>
             <div style="width: 100%;height: 15px;"></div>
                 <div class="pagination">
@@ -127,7 +127,7 @@
                             <span>分润电站</span>
                         </div>
                         <div class="inforight">
-                            <el-select v-model="stationId" placeholder="请选择" clearable style="width: 100%;">
+                            <el-select v-model="frlist.stationId" placeholder="请选择" clearable style="width: 100%;">
                                     <el-option v-for="(item,index) in stationlist" :key="index" :label="item.name"
                                         :value="item.stationId" />
                                 </el-select>
@@ -140,7 +140,7 @@
                         </div>
                         <div class="inforight">
                            <div class="infotable">
-                                <div class="infotableitem" v-for="(item,index) in frlist" :key="index">
+                                <div class="infotableitem" v-for="(item,index) in frlist.sharingList" :key="index">
                                     <img v-if="index == 0" src="../../../assets/images/fr01.png" alt="">
                                     <img v-else src="../../../assets/images/fr02.png" alt="" @click="deletelist(index)">
                                     <div class="infotableitemright">
@@ -149,13 +149,13 @@
                                         </el-input>
                                     </div>
                                     <div class="infotableitemright">
-                                        <el-input placeholder="请输入分润方比例" v-model="item.value">
+                                        <el-input placeholder="请输入分润方比例" v-model="item.rate">
                                             <template slot="append">%</template>
                                         </el-input>
                                     </div>
                                 </div>
                            </div>
-                           <div class="infotable">
+                           <div class="infotable" v-if="frlist.sharingList.length < 5">
                                 <div class="infotableitem" @click="addlist">
                                     <img src="../../../assets/images/fy03.png" alt="">
                                     <span class="addname">添加明细</span>
@@ -171,7 +171,7 @@
                 </div>
                 
                 <div class="btn">
-                    <el-button type="primary" size="small">确定</el-button>
+                    <el-button type="primary" size="small" @click="btnclick">{{frlist.id?'修改':'新增'}}</el-button>
                     <el-button size="small"  @click="dialogTableVisible = false">取消</el-button>
                 </div>
             </div>
@@ -181,7 +181,7 @@
 
 <script>
     
-import { stationList,plalist } from "@/api/order/index"
+import { stationList,profitSharinglist,profitSharingupdate,profitSharingadd,profitSharingdelete } from "@/api/order/index"
 import sharebenefititem from '../components/sharebenefititem'
 export default {
     name: 'astrict',
@@ -193,12 +193,22 @@ export default {
             stationlist:[],
             dialogTableVisible:false,
             tabledata:[
-                {name:'蜂潮智行-即刻行【掌合天下】',sta:'山西即刻行新能源科技有限公司',data1:'王总 70%',data2:'李总 30%',data3:'-',data4:'-',data5:'-'},
+                // {name:'蜂潮智行-即刻行【掌合天下】',sta:'山西即刻行新能源科技有限公司',data1:'王总 70%',data2:'李总 30%',data3:'-',data4:'-',data5:'-'},
             ],
-            frlist:[
-                {name:'',value:''},
-                {name:'',value:''},
-            ],
+            frlist:{
+                operatorName:null,
+                stationId:null,
+                sharingList:[
+                    {
+                        name:null,
+                        rate:null
+                    },
+                    {
+                        name:null,
+                        rate:null
+                    }
+                ]
+            },
             input1:null,
             disablebool:false,
             loading:true,
@@ -222,16 +232,108 @@ export default {
         this.getplalist()
     },
     methods: {
+        //完成编辑
+        btnclick(){
+            let numbetDa = 0
+            this.frlist.sharingList.forEach(item => {
+                numbetDa += Number(item.rate)
+            })
+            if(numbetDa != 100){
+                this.$message({
+                    message: '分润比例之和必须为100%',
+                    type: 'warning'
+                });
+                return
+            }
+            if(this.frlist.stationId == null){
+                this.$message({
+                    message: '请选择电站',
+                    type: 'warning'
+                });
+                return
+            }
+            if(this.frlist.sharingList.length == 0){
+                this.$message({
+                    message: '请添加分润明细',
+            })
+            }
+            const originalFormat = this.convertSharingList(this.frlist);
+            if(!this.frlist.id){
+                profitSharingadd(originalFormat).then(response => {
+                    this.$message({
+                        message: '修改成功',
+                        type: 'success'
+                    });
+                    this.dialogTableVisible = false
+                    this.getplalist()
+                })
+            }else{
+                profitSharingupdate(originalFormat).then(response => {
+                    this.$message({
+                        message: '新增成功',
+                        type: 'success'
+                    })
+                    this.dialogTableVisible = false
+                    this.getplalist()
+                })
+            }
+        },
+        //删除·
+        profitdel(id){
+            profitSharingdelete({id:id}).then(response => {
+                    this.$message({
+                        message: '删除成功',
+                        type: 'success'
+                    })
+                    this.getplalist()
+            })
+        },
         //编辑
-        editRow(row){
+        editRow(item){
             this.stationId = 19
-            this.frlist=[{name:'王总',value:'70'},{name:'李总',value:'30'}]
+            // 提取有效分润数据
+                const sharingList = [];
+                // 遍历 1-5 个分润项
+                for (let i = 1; i <= 10; i++) {
+                    const name = item[`sharingPart${i}`];
+                    const rate = item[`sharingRate${i}`];
+                    // 只保留 name 不为 null/undefined 的项
+                    if (name != null) {
+                        sharingList.push({
+                            name: name,
+                            rate: rate
+                        });
+                    }
+                }
+                // 返回包含站点信息 + 干净分润数组
+                let result = {
+                    operatorName: item.operatorName,
+                    stationId: item.stationId,
+                    id:item.id,
+                    sharingList: sharingList
+                };
+            console.log(result);
+
+            this.frlist=result
             this.dialogTableVisible = true
             this.disablebool = true
         },
         addfenrun(){
             this.stationId = null
-            this.frlist=[{name:'',value:''},{name:'',value:''}]
+            this.frlist={
+                operatorName:null,
+                stationId:null,
+                sharingList:[
+                    {
+                        name:null,
+                        rate:null
+                    },
+                    {
+                        name:null,
+                        rate:null
+                    }
+                ]
+            }
             this.dialogTableVisible = true
             this.disablebool = false
         },
@@ -256,20 +358,23 @@ export default {
             }
         },
         deletelist(index){
-            this.frlist.splice(index,1)
+            this.frlist.sharingList.splice(index,1)
         },
         addlist(){
-            this.frlist.push({name:'',value:''})
+            this.frlist.sharingList.push({name: null,rate: null })
         },
         getplalist(){
             let that = this
             that.loading = false
-            // plalist(this.queryParams).then(response => {
-            //     that.tabledata=[]
-            //     that.loading = false
-            //     that.total = response.total
-            //     that.tabledata = response.rows
-            // })
+            profitSharinglist(this.queryParams).then(response => {
+                
+                if(response.rows.length != 0){
+                    that.tabledata=[]
+                    that.loading = false
+                    that.total = response.total
+                    that.tabledata = response.rows
+                }
+            })
         },
         jstimefun(val){
             
@@ -289,6 +394,31 @@ export default {
             this.queryParams.pageNum = val
             this.getplalist()
         },
+        //格式转换
+        // 转换为 sharingPart1~5 + sharingRate1~5 格式
+        convertSharingList(obj) {
+            // 复制基础字段
+            const result = {
+                operatorName: obj.operatorName,
+                stationId: obj.stationId,
+                id: obj.id
+            };
+
+            // 遍历 sharingList，最多支持 5 个
+            const list = obj.sharingList || [];
+            for (let i = 1; i <= 5; i++) {
+                const item = list[i - 1]; // 数组从 0 开始
+                if (item) {
+                    result[`sharingPart${i}`] = item.name;
+                    result[`sharingRate${i}`] = item.rate;
+                } else {
+                    // 没有数据则设为 null
+                    result[`sharingPart${i}`] = null;
+                    result[`sharingRate${i}`] = null;
+                }
+            }
+            return result;
+        }
     }
 }
 </script>
@@ -529,8 +659,8 @@ color: #F56D1C;
     margin-top: 13px;
     box-sizing: border-box;
     border: 1px solid #F1F1F1;
-    max-height: 300px;
-    overflow-y: scroll;
+    // max-height: 300px;
+    // overflow-y: scroll;
         .selecttype{
             width: 100%;
             display: flex;

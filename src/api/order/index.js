@@ -528,4 +528,42 @@ export function accountuseradd(data) {
     data: data
   })
 }
+//分润接口
+export function profitSharinglist(data) {
+  return request({
+    url: '/profitSharing/list',
+    method: 'get',
+    params: data
+  })
+}
 
+export function profitSharingadd(data) {
+  return request({
+    url: '/profitSharing/add',
+    method: 'put',
+    data: data
+  })
+}
+
+export function profitSharingupdate(data) {
+  return request({
+    url: '/profitSharing/update',
+    method: 'put',
+    data: data
+  })
+}
+
+//删除
+export function profitSharingdelete(data) {
+  return request({
+    url: '/profitSharing/delete/'+ parseStrEmpty(data.id),
+    method: 'DELETE'
+  })
+}
+//详情
+export function profitdetail(data) {
+  return request({
+    url: '/profitSharing/info/'+ parseStrEmpty(data.id),
+    method: 'get',
+  })
+}

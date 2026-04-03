@@ -4,7 +4,7 @@
         <el-table  v-loading="loadingtype" :data.sync="tabledata" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <el-table-column  prop="addtime" label="流水生成时间"  width="180"> 
                 <template slot-scope="scope">
-                    <span>{{ scope.row.addtime?parseTime(scope.row.addtime):'-' }}</span>
+                    <span>{{ scope.row.settlementTime?parseTime(scope.row.settlementTime):'-' }}</span>
                 </template>
             </el-table-column>
             <el-table-column prop="businessOrderSn" label="订单单号" width="220"> </el-table-column>
@@ -26,7 +26,7 @@
                     <span v-else-if="scope.row.orderType==3200">充电结算</span>
                     <span v-else>未知</span>
                 </template> </el-table-column>
-            <el-table-column prop="stationId" label="电站ID" width="80"> </el-table-column>
+            <el-table-column prop="stationName" label="电站名称" width="220"> </el-table-column>
             <!-- <el-table-column prop="stationName" label="充电场站" width="220"> </el-table-column> -->
             <el-table-column prop="settleSource" label="订单来源" width="160">
                 <template slot-scope="scope">
@@ -41,7 +41,7 @@
                 </template> </el-table-column>
             <el-table-column prop="shareAmount" label="分润" width="80"> </el-table-column>
             <el-table-column prop="percentageAmount" label="sass服务费" width="100">
-                <template slot="header" slot-scope="scope">
+                <template slot="header">
        <span>sass服务费</span>
        <el-tooltip 
                                  placement="top">
@@ -118,7 +118,7 @@ export default {
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};
         rowBackground.background = "#f5f5f5";
-        if(columnIndex != 5){
+        if(columnIndex != 20){
             rowBackground.borderRight = "1px solid #EBEEF5";
         }
         return rowBackground;

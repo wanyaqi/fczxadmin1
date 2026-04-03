@@ -104,7 +104,7 @@
   </template>
   
   <script>
-import { chargeOrderDetail } from "@/api/order/index"
+import { profitdetail } from "@/api/order/index"
 import detailitem from '../components/detailitem'
 
   export default {
@@ -151,7 +151,7 @@ import detailitem from '../components/detailitem'
     computed: {},
     mounted() {
         let id = this.$route.params&&this.$route.params.id
-        // this.getoderdetail(id)
+        this.getoderdetail(id)
         // chargeOrderDetail
     },
     methods: {
@@ -211,16 +211,8 @@ import detailitem from '../components/detailitem'
         },
         getoderdetail(e){
             let that = this
-            chargeOrderDetail({chargeOrderId:e}).then(response => {
-                
+            profitdetail({id:e}).then(response => {
                 this.orderdetail = response.data
-                this.datatime = response.data.time
-                this.data1 = response.data.xuQiuVoltage
-                this.data2 = response.data.shiJiVoltage
-                this.data3 = response.data.xuQiuCurrent
-                this.data4 = response.data.shiJiCurrent
-                this.data5 = response.data.temperature
-                this.data6 = response.data.soc
             })
         },
     },
