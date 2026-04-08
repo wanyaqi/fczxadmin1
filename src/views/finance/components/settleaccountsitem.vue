@@ -10,14 +10,14 @@
             <el-table-column prop="businessOrderSn" label="订单单号" width="220"> </el-table-column>
             <el-table-column prop="businessOrderSn" label="支付方式">
                 <template slot-scope="scope">
-                    <span>米豆</span>
+                    <dict-tag :options="dict.type.pay_mode" :value="scope.row.payMode"/>
                 </template> 
             </el-table-column>
             <el-table-column prop="status" label="结算状态" width="130">
                 <template slot-scope="scope">
                     <span v-if="scope.row.status==4100">待结算</span>
                     <span v-else-if="scope.row.status==4110">结算中</span>
-                    <span v-else-if="scope.row.status==4120">结算完成</span>
+                    <span v-else-if="scope.row.status==4120">已完成</span>
                     <span v-else-if="scope.row.status==4150">结算异常</span>
                     <span v-else>未知</span>
                 </template> </el-table-column>
@@ -32,55 +32,43 @@
                     <span v-else>未知</span>
                 </template> </el-table-column> -->
             <el-table-column prop="stationName" label="电站名称" width="220"> </el-table-column>
-            <el-table-column prop="stationName" label="枪编号" width="220"> </el-table-column>
-            <el-table-column label="订单原价">
-                <el-table-column prop="stationName" label="订单总额" width="220"> 
-                    <template>
-                        <span>20.00</span>
-                    </template>
-                </el-table-column>
-                <el-table-column prop="stationName" label="电费原价" width="220"> 
-                    <template>
-                        <span>10.00</span>
-                    </template>
-                </el-table-column>
-                <el-table-column prop="stationName" label="服务费原价" width="220"> 
-                    <template>
-                        <span>10.00</span>
-                    </template>
+            <el-table-column prop="gunCode" label="枪编号" width="240"> </el-table-column>
+            <el-table-column label="订单原价" style="text-align: center;" align="center">
+                <el-table-column prop="chargeTotalPrice" label="订单总额" width="80"> </el-table-column>
+                <el-table-column prop="originalCostElectricity" label="电费原价" width="80"> </el-table-column>
+                <el-table-column prop="originalCostService" label="服务费原价" width="100"></el-table-column>
+            </el-table-column>
+            <el-table-column label="蜂潮智行平台活动优惠" align="center">
+                <el-table-column prop="platDiscountAmount" label="平台卡券" width="80"> </el-table-column>
+                <el-table-column prop="integralAmount" label="米豆支付" width="80"> </el-table-column>
+                <el-table-column prop="levelRateAmount" label="会员折扣" width="80"> </el-table-column>
+            </el-table-column>
+            <el-table-column label="运营商活动" align="center">
+                <el-table-column prop="merchantDeductionAmount" label="运营商卡券" width="120">  </el-table-column>
+                <el-table-column prop="merchantDiscountAmount" label="运营商折扣" width="120"> 
+                  
                 </el-table-column>
             </el-table-column>
-            <el-table-column label="蜂潮智行平台活动优惠">
-                <el-table-column prop="stationName" label="平台卡券" width="220"> 
-                    <template>
-                        <span>20.00</span>
-                    </template>
+            <el-table-column label="运营商应收" align="center">
+                <el-table-column prop="merchantReceivableAmount" label="应收金额" width="80"> 
                 </el-table-column>
-                <el-table-column prop="stationName" label="米豆支付" width="220"> 
-                    <template>
-                        <span>10.00</span>
-                    </template>
-                </el-table-column>
-                <el-table-column prop="stationName" label="会员折扣" width="220"> 
-                    <template>
-                        <span>10.00</span>
-                    </template>
-                </el-table-column>
+                <el-table-column prop="merchantReceivableElectricitvAmount" label="应收电费" width="80"> </el-table-column>
+                <el-table-column prop="merchantReceivableServiceAmount" label="应收服务费" width="100"> </el-table-column>
             </el-table-column>
             <!-- <el-table-column prop="stationName" label="充电场站" width="220"> </el-table-column> -->
-            <el-table-column prop="settleSource" label="订单来源" width="160">
+            <!-- <el-table-column prop="settleSource" label="订单来源" width="160">
                 <template slot-scope="scope">
                     <span v-if="scope.row.settleSource==6100">充电收入</span>
                     <span v-else>其他</span>
-                </template> </el-table-column>
-            <el-table-column prop="merchantReceivableAmount" label="运营商应收金额（元）" width="170"> </el-table-column>
+                </template> </el-table-column> -->
+            <!-- <el-table-column prop="merchantReceivableAmount" label="运营商应收金额（元）" width="170"> </el-table-column>
             <el-table-column prop="platformSubsidyAmount" label="平台营销补贴（元）" width="150"> </el-table-column>
             <el-table-column  prop="sharingType" label="分润方式"  width="120">
                 <template>
                     <span>-</span>
-                </template> </el-table-column>
-            <el-table-column prop="shareAmount" label="分润" width="80"> </el-table-column>
-            <el-table-column prop="percentageAmount" label="sass服务费" width="100">
+                </template> </el-table-column> -->
+            <!-- <el-table-column prop="shareAmount" label="分润" width="80"> </el-table-column> -->
+            <el-table-column prop="saasAmount" label="sass服务费" width="100">
                 <template slot="header">
        <span>sass服务费</span>
        <el-tooltip 
@@ -90,9 +78,21 @@
                             </el-tooltip>
       </template>
      </el-table-column>
-            <el-table-column prop="commissionAmount" label="支付手续费" width="100"> </el-table-column>
-            <el-table-column prop="chargeReferralAmount" label="引流抽成（元）" width="120"> </el-table-column>
-            <el-table-column prop="name16" label="其他"><template>
+            <el-table-column prop="commissionAmount" label="三方支付手续费" width="140"> </el-table-column>
+            <el-table-column prop="taxAmount" label="订单税费" width="100"> </el-table-column>
+            <el-table-column prop="otherReferralAmount" label="三方引流抽成" width="120"> </el-table-column>
+            <el-table-column label="运营商实收" align="center">
+                <el-table-column prop="settlementCostElectricityAmount" label="实收电费" width="80"> 
+                </el-table-column>
+                <el-table-column prop="settlementCostServiceAmount" label="实收服务费" width="100"> 
+                </el-table-column>
+                <el-table-column prop="settlementChargeAmount" label="实收金额" width="80"> 
+                    <template slot-scope="scope">
+                        <span style="color: #F56D1C;">{{ scope.row.settlementChargeAmount }}</span>
+                    </template>
+                </el-table-column>
+            </el-table-column>
+            <!-- <el-table-column prop="name16" label="其他"><template>
                     <span>-</span>
                 </template> </el-table-column>
             <el-table-column prop="settlementCostElectricityAmount" label="应清分电费" width="120"> </el-table-column>
@@ -108,7 +108,7 @@
                 <template slot-scope="scope">
                     <span>{{ scope.row.expectSettlementTime?parseTime(scope.row.expectSettlementTime):'-' }}</span>
                 </template> 
-            </el-table-column>
+            </el-table-column> -->
         </el-table>
        
     </div>
@@ -118,7 +118,7 @@
 
 export default {
     name: 'realorder',
-    dicts: ['charging_method','merchant_type','pay_mode','deviceld_type','charge_newend'],
+    dicts: ['pay_mode',],
     data() {
         return {
             tableAotoHeight:0,
@@ -157,9 +157,6 @@ export default {
         
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};
-         if(rowIndex == 0 ){
-            rowBackground.textAlign= 'center'
-        }
         rowBackground.background = "#f5f5f5";
         if(columnIndex != 20){
             rowBackground.borderRight = "1px solid #EBEEF5";

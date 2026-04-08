@@ -75,6 +75,7 @@
             <div class="filtratebox">
                 <el-button type="primary" size="small" @click="getstatics">查询</el-button>
                 <el-button size="small" @click="reshdata()">重置</el-button>
+                <el-button size="small" @click="exportfun">导出订单</el-button>
             </div>
         </div>
         
@@ -153,15 +154,9 @@
             </el-row>
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
-        <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-bottom: 0rem;">
+        <!-- <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-bottom: 0rem;">
             <el-row :gutter="10">
-                <!-- <el-col :span="8">
-                    <div class="searchboxlist1">
-                        <el-date-picker v-model="querylistParams.time" style="width: 100%;height: 32px;" value-format="yyyy-MM-dd"
-                            type="daterange" range-separator="-" start-placeholder="开始日期"
-                            end-placeholder="结束日期" @change="listtimefun"></el-date-picker>
-                    </div>
-                </el-col> -->
+               
                 <el-col :span="8">
                     <div class="searchboxlist searchboxlist2">
                         <span>日期查询</span>
@@ -190,7 +185,7 @@
             </div>
                 </el-col>
             </el-row>
-        </div>
+        </div> -->
         
         
         <div class="occupyname" style="padding-top: 10px;">
@@ -234,9 +229,9 @@
                         @size-change="handleSizeChange"
                         @current-change="handleCurrentChange"
                         :hide-on-single-page="true"
-                        :current-page="querylistParams.pageNum"
+                        :current-page="queryParams.pageNum"
                         :page-sizes="[10, 20, 50, 100]"
-                        :page-size="querylistParams.pageSize"
+                        :page-size="queryParams.pageSize"
                         layout="total, sizes, prev, pager, next, jumper"
                         :total="total">
                     </el-pagination>
@@ -294,6 +289,8 @@ export default {
                 orderNumber:null,
                 time:null,                
                 year:null,
+                pageNum: 1,
+                pageSize: 20,   
             },
             querylistParams: {
                 endTime:null,
@@ -302,7 +299,7 @@ export default {
                 pageNum: 1,
                 pageSize: 20,                
                 year:null,
-                periodId:1,
+                // periodId:1,
             },
             tableData: [],
         }
@@ -344,11 +341,13 @@ export default {
                     this.itemlist1[0].price = response.data.discountAmount
                     this.itemlist1[1].price = response.data.integralAmount
                     this.itemlist1[2].price = response.data.levelRateAmount
-                    this.itemlist[0].price = response.data.shareAmount
-                    this.itemlist[1].price = response.data.sassAmount
-                    this.itemlist[2].price = response.data.payAmount
-                    this.itemlist[3].price = response.data.referralAmount
-                    this.itemlist[4].price = response.data.otherAmount
+                    this.itemlist[0].price = response.data.merchantCouponAmount
+                    this.itemlist[1].price = response.data.merchantDiscountAmount
+                    this.itemlist[2].price = response.data.sassAmount
+                    this.itemlist[3].price = response.data.payAmount
+                    this.itemlist[4].price = response.data.chargeOrderTaxAmount
+                    this.itemlist[5].price = response.data.referralAmount
+
                 }else{
                     this.$message({
                         message: response.msg,
@@ -357,6 +356,7 @@ export default {
                 }
                
             })
+            this.getplalist()
         },
         paytimefun(val) {
             if (val) {
@@ -377,6 +377,7 @@ export default {
                 time:null
             }
             this.getstatics()
+            this.getplalist()
         },
         
         exportfun(){
@@ -398,7 +399,7 @@ export default {
                 pageNum: 1,
                 pageSize: 20,            
                 year:null,
-                periodId:1
+                // periodId:1
             }
             this.getplalist()
         },
@@ -412,15 +413,15 @@ export default {
         },
         
         getplalist(){
-            if(this.seldayId=='daterange'){
-                this.querylistParams.periodId = 1
-            }else if(this.seldayId=='monthrange'){
-                this.querylistParams.periodId = 2
-            }else if(this.seldayId=='year'){
-                this.querylistParams.periodId = 3
-            }
+            // if(this.seldayId=='daterange'){
+            //     this.querylistParams.periodId = 1
+            // }else if(this.seldayId=='monthrange'){
+            //     this.querylistParams.periodId = 2
+            // }else if(this.seldayId=='year'){
+            //     this.querylistParams.periodId = 3
+            // }
             let that = this
-            plalist(this.querylistParams).then(response => {
+            plalist(this.queryParams).then(response => {
                 that.tabledata=[]
                 that.loading = false
                 that.total = response.total
@@ -429,21 +430,21 @@ export default {
         },
         
         handleSizeChange(val) {
-            this.querylistParams.pageSize = val
+            this.queryParams.pageSize = val
             this.getplalist()
         },
         handleCurrentChange(val) {
-            this.querylistParams.pageNum = val
+            this.queryParams.pageNum = val
             this.getplalist()
         },
         listtimefun(val){
             
             if(val){
-                this.querylistParams.startTime = val[0]
-                this.querylistParams.endTime = val[1]
+                this.queryParams.startTime = val[0]
+                this.queryParams.endTime = val[1]
             }else{
-                this.querylistParams.startTime = null
-                this.querylistParams.endTime = null
+                this.queryParams.startTime = null
+                this.queryParams.endTime = null
             }
         },
         jstimefun(val){
