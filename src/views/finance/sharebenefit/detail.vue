@@ -118,19 +118,7 @@ import detailitem from '../components/detailitem'
         orderdetail:{},
         loading:false,
         tabledata:[
-            {
-                date:'2022-01-01',
-                data1:'70%',
-                data2:'100',
-                data4:'100.00',
-                data5:'70.00',
-                data3:'100.00',
-                data6:'30%',
-                data7:'70.00',
-                data8:'100.00',
-                data9:'200.00',
-                data10:'30.00',
-            }
+           
         ],
         total:1,
         dateRange:'',        

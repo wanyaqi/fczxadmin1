@@ -567,3 +567,12 @@ export function profitdetail(data) {
     method: 'get',
   })
 }
+//
+export function profitstatistics(data) {
+  return request({
+    url: '/profitSharing/statistics',
+    method: 'get',
+    params: data
+  })
+}
+

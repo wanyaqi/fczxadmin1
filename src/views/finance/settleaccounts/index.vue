@@ -82,7 +82,7 @@
             <el-row :gutter="10">
                 <el-col :xs="12" :sm="12" :md="12" :lg="3">
                     <div class="occupynameleft">
-                        <span class="t1">到账金额</span>
+                        <span class="t1">实收金额</span>
                         <div class="t2"> 
                             <span>{{staticsData.amount}}</span>
                         </div>
@@ -91,7 +91,7 @@
                 </el-col>
                 <el-col :xs="12" :sm="12" :md="12" :lg="3">
                     <div class="occupynameleft" style="background-color: #EFF6FE;">
-                        <span class="t1">充电结算金额</span>
+                        <span class="t1">订单原价</span>
                         <div class="t2"> 
                             <span>{{staticsData.chargeAmount}}</span>
                         </div>
@@ -99,7 +99,7 @@
                     </div>
                 </el-col>
                 
-                <el-col :xs="24" :sm="24" :md="24" :lg="9">
+                <el-col :xs="24" :sm="24" :md="24" :lg="12">
                     <div class="occupynameleft">
                         <span class="t1">扣款金额</span>
                         <div class="t2"> 
@@ -126,9 +126,9 @@
                         <img class="toleft" src="../../../assets/images/order/iconjia.png" alt="">
                     </div>
                 </el-col>
-                <el-col :xs="24" :sm="24" :md="12" :lg="9">
-                    <div class="occupynameleft" style="background-color: #EFF6FE;">
-                        <span class="t1">平台补贴</span>
+                <el-col :xs="24" :sm="24" :md="24" :lg="6">
+                    <div class="occupynameleft occupynameleftimg" >
+                        <span class="t1">蜂潮智行平台活动优惠补贴</span>
                         <div class="t2"> 
                             <span>{{staticsData.subsidyAmount}}</span>  
                         </div>
@@ -274,15 +274,16 @@ export default {
             seldayId: 'daterange',
             input: '',
             itemlist:[
-                {name:'分润',remark:'按合同约定方式及约定比例分润金额。',price:0,id:1},
+                {name:'运营商卡券',remark:'运营商卡卷抵扣金额。',price:0,id:1},
+                {name:'运营商折扣',remark:'运营商折扣金额。',price:0,id:7},
                 {name:'sass费',remark:'充电订单服务费的6%',price:0,id:2},
-                {name:'支付手续费',remark:'',price:0,id:3},
-                {name:'引流抽成',remark:'暂无',price:0,id:4},
-                {name:'其他',remark:'暂无',price:0,id:5},
-                {name:'税费',remark:'用户开票所收税费',price:0,id:6},
+                {name:'支付手续费',remark:'用户支付手续费金额',price:0,id:3},
+                {name:'订单税费',remark:'用户开票所收税费',price:0,id:4},
+                {name:'三方引流抽成其他',remark:'暂无',price:0,id:5},
+                // {name:'税费',remark:'用户开票所收税费',price:0,id:6},
             ],
             itemlist1:[
-                {name:'优惠券',remark:'平台营销发放，用户抵扣消费。',price:0,id:1},
+                {name:'平台卡券',remark:'平台营销发放，用户抵扣消费。',price:0,id:1},
                 {name:'米豆',remark:'米豆是平台虚拟资产，可抵扣充电费用。',price:0,id:2},
                 {name:'会员折扣',remark:'平台星级用户可享受的充电服务费折扣。',price:0,id:3}
             ],
@@ -663,7 +664,11 @@ display: block;
             display: flex;
            
         }
-    }.leftblue{
+    }
+    .occupynameleftimg{
+        background: url('../../../assets/images/iconbacky.png') no-repeat !important;background-size: 100% 100% !important;width: 100%;height: 100%;
+    }
+    .leftblue{
         background: linear-gradient(0deg, #FFFFFF, #EFF6FE);
     }
 }

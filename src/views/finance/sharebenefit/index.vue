@@ -45,32 +45,32 @@
             <div class="listboxtitle">
                 <span class="t1">电站电量（度） </span>
                 <div class="t2">
-                    <span class="t3">2.12</span>
+                    <span class="t3">{{ pricedata.powerStatisticsTotal>10000?((pricedata.powerStatisticsTotal)/10000).toFixed(2):pricedata.powerStatisticsTotal }}</span>
                     <strong class="t4">万</strong>
                 </div>
             </div>
             <div class="listboxtitle">
                 <span class="t1">支付金额（元） </span>
                 <div class="t2">
-                    <span class="t3">2.12</span>
+                    <span class="t3">{{ pricedata.statisticsPrice>10000?((pricedata.statisticsPrice)/10000).toFixed(2):pricedata.statisticsPrice }}</span>
                     <strong class="t4">万</strong>
                 </div>
             </div>
             <div class="listboxtitle">
                 <span class="t1">订单服务费（元） </span>
                 <div class="t2">
-                    <span class="t3">2.12</span>
+                    <span class="t3">{{ pricedata.statisticsService }}</span>
                     <strong class="t4">元</strong>
                 </div>
             </div>
-            <div class="listboxtitle">
+            <div class="listboxtitle" style="border-right: 0px;">
                 <span class="t1">股东个数（元） </span>
                 <div class="t2">
-                    <span class="t3">5</span>
+                    <span class="t3">{{ pricedata.statisticsPeople }}</span>
                     <strong class="t4">个</strong>
                 </div>
             </div>
-            <div class="listboxtitle" style="border-right: 0px;">
+            <!-- <div class="listboxtitle" style="border-right: 0px;">
                 <span class="t1">分润占比 </span>
                 <div class="t2" style="display: flex;align-items: center">
                     <strong class="t5">公司分红：</strong>
@@ -84,7 +84,7 @@
                     <strong class="t5" style="margin: 0px 5px;">占</strong>
                     <span class="t6">80%</span>
                 </div>
-            </div>
+            </div> -->
         </div>
         <div class="occupyname" style="padding-top: 10px;">
             <div class="ordernum">
@@ -181,7 +181,7 @@
 
 <script>
     
-import { stationList,profitSharinglist,profitSharingupdate,profitSharingadd,profitSharingdelete } from "@/api/order/index"
+import { stationList,profitSharinglist,profitSharingupdate,profitSharingadd,profitSharingdelete ,profitstatistics} from "@/api/order/index"
 import sharebenefititem from '../components/sharebenefititem'
 export default {
     name: 'astrict',
@@ -191,6 +191,7 @@ export default {
     data() {
         return {
             stationlist:[],
+            pricedata:{},
             dialogTableVisible:false,
             tabledata:[
                 // {name:'蜂潮智行-即刻行【掌合天下】',sta:'山西即刻行新能源科技有限公司',data1:'王总 70%',data2:'李总 30%',data3:'-',data4:'-',data5:'-'},
@@ -375,6 +376,9 @@ export default {
                     that.tabledata = response.rows
                 }
             })
+            profitstatistics(this.queryParams).then(response => {
+                this.pricedata = response.rows[0]
+            })
         },
         jstimefun(val){
             
@@ -463,7 +467,7 @@ color: #333333;
     display: flex;
     align-items: center;
     .listboxtitle{
-        width: 20%;
+        width: 25%;
         box-sizing: border-box;
         border-right: 1px solid #f1f1f1;
         padding: 10px 0px;
