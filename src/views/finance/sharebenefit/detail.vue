@@ -52,12 +52,17 @@
                                     :value="item.value"/>
                             </el-select>
                         </div>
-                        <template v-if="seldayId != 'year'">
+                        <template v-if="seldayId == 'daterange'">
                             <el-date-picker v-model="dateRange" style="width: 100%;" value-format="yyyy-MM-dd"
                                 :type="seldayId" range-separator="-" start-placeholder="开始日期" placeholder="请选择"
                                 end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
                         </template>
-                        <template v-if="seldayId == 'year'">
+                        <template v-else-if="seldayId == 'monthrange'">
+                            <el-date-picker v-model="dateRange" style="width: 100%;" value-format="yyyy-MM-dd"
+                                :type="seldayId" range-separator="-" start-placeholder="开始月份" placeholder="请选择"
+                                end-placeholder="结束月份" @change="paytimefun"></el-date-picker>
+                        </template>
+                        <template v-else-if="seldayId == 'year'">
                             <el-date-picker v-model="queryParams.year" style="width: 100%;" value-format="yyyy-MM-dd"
                                 :type="seldayId" placeholder="请选择查询年份"></el-date-picker>
                         </template>
@@ -172,6 +177,29 @@ import detailitem from '../components/detailitem'
         },
         sendtime() {
             // this.$message('执行查询接口');
+            if(this.seldayId == 'daterange'){
+                if(!this.dateRange){
+                    this.$message.error('请选择查询日期');
+                    return
+                }
+            }else if(this.seldayId == 'monthrange'){
+                if(!this.dateRange){
+                    this.$message.error('请选择查询月份');
+                    return
+                }
+            }else if(this.seldayId == 'year'){
+                if(!this.queryParams.year){
+                    this.$message.error('请选择查询年份');
+                    return
+                }
+            }
+            if(this.seldayId=='daterange'){
+                this.queryParams.periodId = 1
+            }else if(this.seldayId=='monthrange'){
+                this.queryParams.periodId = 2
+            }else if(this.seldayId=='year'){
+                this.queryParams.periodId = 3
+            }
             this.getoderdetail()
         },
         
@@ -184,33 +212,31 @@ import detailitem from '../components/detailitem'
             this.getoderdetail()
         },
         reshdata(){
-            this.queryParams = {
+            this.queryParams = {               
                 stationId: null,
                 endTime: null,
                 startTime: null,
                 time: null,
                 pageNum: 1,
+                year:null,
+                periodId:1,
                 pageSize: 20
             }
             this.queryParams.year = null
             this.dateRange = null
-            
-            this.$message('执行查询重置接口');
+            this.getoderdetail()
+            // this.$message('执行查询重置接口');
         },
         exportfun() {
             let that = this
-            
-            this.$message('执行导出订单接口');
-            return
-            this.download('/statistics/periodStatistics/export', {
-                ...this.queryParams
-            }, `时期统计_${new Date().getTime()}.xlsx`)
+            this.download('/profitSharing/export', {
+                ...this.queryParams,profitId:that.detailId
+            }, `分润账单_${new Date().getTime()}.xlsx`)
         },
         getoderdetail(e){
             let that = this
             this.loading = true
             profitdetail({...this.queryParams,profitId:that.detailId}).then(response => {
-                console.log(response)
                 that.totalElectricity = response.totalElectricity
                 that.totalServiceCharge = response.totalServiceCharge
                 this.operatorName= response.operatorName
@@ -226,7 +252,6 @@ import detailitem from '../components/detailitem'
                         arr.push(this.tabledata[0][`sharingPart${i}`]);
                         }
                     }
-                    console.log(arr)
                     this.namearr = [...arr]
                     let pricearr = this.namearr.map((item,index)=>{
                         return {
@@ -235,8 +260,6 @@ import detailitem from '../components/detailitem'
                         }
                     })
                     this.pricearr = pricearr
-                    console.log('pricearrpricearrpricearrpricearr')
-                    console.log(pricearr)
                 }else{
                     this.loading = false
                     that.total = 0

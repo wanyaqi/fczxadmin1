@@ -313,7 +313,6 @@ export default {
                     id:item.id,
                     sharingList: sharingList
                 };
-            console.log(result);
 
             this.frlist=result
             this.dialogTableVisible = true
