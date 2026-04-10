@@ -563,8 +563,9 @@ export function profitSharingdelete(data) {
 //详情
 export function profitdetail(data) {
   return request({
-    url: '/profitSharing/info/'+ parseStrEmpty(data.id),
+    url: '/profitSharing/info/'+ parseStrEmpty(data.profitId),
     method: 'get',
+    params: data
   })
 }
 //

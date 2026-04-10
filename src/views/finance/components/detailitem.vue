@@ -5,31 +5,32 @@
     v-loading="loadingtype" 
     :max-height="tableAotoHeight" border  style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
     <el-table-column
-      prop="date"
+      prop="addtime"
       label="日期"
       min-width="150">
     </el-table-column>
-    <el-table-column label="王总">
+    <!-- <template slot-scope="scope">{{ scope.row }}</template> -->
+    <el-table-column v-for="(i,index) in namearr" :key="index" :label="i">
       <el-table-column
         prop="data1"
         label="分红占比（%）"
         min-width="120">
         <template  slot-scope="scope">
-        <span style="color: #F56D1C;">{{ scope.row.data1 }}</span>
-      </template>
+          <span style="color: #F56D1C;">{{ scope.row[`sharingRate${index+1}`] }}%</span>
+        </template>
       </el-table-column>
       <el-table-column
-        prop="data2"
+        prop="price"
         label="用户支付金额（元）"
-        min-width="120">
+        min-width="140">
       </el-table-column>
       <el-table-column
-        prop="data3"
+        prop="electricityCharge"
         label="订单电费（元）"
         min-width="120">
       </el-table-column>
       <el-table-column
-        prop="data4"
+        prop="serviceCharge"
         label="订单服务费（元）"
         min-width="120">
       </el-table-column>
@@ -40,43 +41,7 @@
         min-width="120">
         
         <template  slot-scope="scope">
-        <span style="color: #F56D1C;">{{ scope.row.data5 }}</span>
-      </template>
-      </el-table-column>
-    </el-table-column>
-    
-    <el-table-column label="李总">
-      <el-table-column
-        prop="data6"
-        label="分红占比（%）"
-        min-width="120">
-        <template  slot-scope="scope">
-        <span style="color: #F56D1C;">{{ scope.row.data6 }}</span>
-      </template>
-      </el-table-column>
-      <el-table-column
-        prop="data7"
-        label="用户支付金额（元）"
-        min-width="120">
-      </el-table-column>
-      <el-table-column
-        prop="data8"
-        label="订单电费（元）"
-        min-width="120">
-      </el-table-column>
-      <el-table-column
-        prop="data9"
-        label="订单服务费（元）"
-        min-width="120">
-      </el-table-column>
-      
-      <el-table-column
-        prop="data10"
-        label="分红金额（元）"
-        min-width="120">
-        
-        <template  slot-scope="scope">
-        <span style="color: #F56D1C;">{{ scope.row.data10 }}</span>
+        <span style="color: #F56D1C;">{{ scope.row[`dividendAmount${index+1}`] }}</span>
       </template>
       </el-table-column>
     </el-table-column>
@@ -110,7 +75,10 @@ export default {
         },
         tabledata: {
             default: []
-        }
+        },
+        namearr: {
+            default: []
+        },
     },
     mounted() {
         

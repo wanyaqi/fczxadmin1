@@ -12,7 +12,7 @@
                     </div>
                 </div>
                 <div>
-                    <div class="icontitle" style="border-top: 1px solid #D4D9D7;padding-top: 15px;">
+                    <div class="icontitle" style="border-top: .0625rem solid #D4D9D7;padding-top: .9375rem;">
                         <img src="../../../assets/images/order/ordermap1.png" alt="">
                         <span>电站信息</span>
                     </div>
@@ -20,28 +20,28 @@
                         <el-col :span="8">
                             <div class="grid-content">
                                 <strong>电站名称：</strong>
-                                <span>蜂潮智行-即刻行【掌合天下】</span>
+                                <span>{{stationName}}</span>
                              </div>
                         </el-col>
                         <el-col :span="8">
                             <div class="grid-content">
                                 <strong>归属运营商：</strong>
-                                <span>山西即刻行新能源科技有限公司</span>
+                                <span>{{operatorName}}</span>
                              </div>
                         </el-col>
                         <el-col :span="8">
                             <div class="grid-content">
                                 <strong>分红人数：</strong>
-                                <span>2人</span>
+                                <span>{{namearr.length}}人</span>
                              </div>
                         </el-col>
                     </el-row>
                 </div>
             </div>
         </div>        
-        <div style="width: 100%; height: 15px; background-color: #f5f5f5"></div>
+        <div style="width: 100%; height: .9375rem; background-color: #f5f5f5"></div>
         
-        <div style="padding:18px 20px;background-color: #ffffff;box-sizing: border-box;">
+        <div style="padding:1.125rem 1.25rem;background-color: #ffffff;box-sizing: border-box;">
             <el-row :gutter="10">
                 <el-col :span="8">
                     <div class="searchboxlist searchboxlist2">
@@ -73,8 +73,8 @@
             </el-row>
         </div>
         
-        <div style="width: 100%; height: 15px; background-color: #f5f5f5"></div>
-        <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
+        <div style="width: 100%; height: .9375rem; background-color: #f5f5f5"></div>
+        <div style="padding: 1.25rem;box-sizing: border-box;padding-top: 0rem;">
             <div class="ordernum">
                 <span class="t1">分润明细</span><el-tooltip 
                                  placement="top">
@@ -82,12 +82,13 @@
                                 <i class="el-icon-question" style="color: #F56D1C;"></i>
                             </el-tooltip>
                 <span class="t2">
-                    共计3条 订单<span>电费共计600.00元</span> 订单<span>服务费共计 300.00元 王总分红共计：210.00元 李总分红共计：90.00元</span>
+                    共计{{total}}条 订单<span>电费共计{{totalElectricity}}元</span> 订单<span>服务费共计 {{totalServiceCharge}}元</span>
+                    <span v-for="(item,index) in pricearr" :key="index" style="margin-left: 12px;">{{item.name}}分红共计：{{item.price}}元</span>
                 </span>
             </div>
             <div>
-                <detailitem :loadingtype="loading" :tabledata="tabledata"></detailitem>
-                <div style="width: 100%; height: 10px"></div>
+                <detailitem :loadingtype="loading" :tabledata="tabledata" :namearr="namearr"></detailitem>
+                <div style="width: 100%; height: .625rem"></div>
                 <div class="pagination">
                     <!-- <el-pagination background layout="prev, pager, next" :total="1000">
                     </el-pagination> -->
@@ -117,9 +118,16 @@ import detailitem from '../components/detailitem'
       return {
         orderdetail:{},
         loading:false,
+        detailId:null,
+        stationName: '',
+        operatorName: '',
+        namearr:[],
+        pricearr:[],
         tabledata:[
            
         ],
+        totalElectricity:0,
+        totalServiceCharge:0,
         total:1,
         dateRange:'',        
         selday: [{ value: 'daterange', label: '日' }, { value: 'monthrange', label: '月' }, { value: 'year', label: '年' },],
@@ -139,6 +147,7 @@ import detailitem from '../components/detailitem'
     computed: {},
     mounted() {
         let id = this.$route.params&&this.$route.params.id
+        this.detailId = id
         this.getoderdetail(id)
         // chargeOrderDetail
     },
@@ -162,17 +171,17 @@ import detailitem from '../components/detailitem'
             }
         },
         sendtime() {
-            this.$message('执行查询接口');
-            // this.getstatistics()
+            // this.$message('执行查询接口');
+            this.getoderdetail()
         },
         
         handleSizeChange(val) {
             this.queryParams.pageSize = val
-            this.getstatistics()
+            this.getoderdetail()
         },
         handleCurrentChange(val) {
             this.queryParams.pageNum = val
-            this.getstatistics()
+            this.getoderdetail()
         },
         reshdata(){
             this.queryParams = {
@@ -199,10 +208,45 @@ import detailitem from '../components/detailitem'
         },
         getoderdetail(e){
             let that = this
-            profitdetail({id:e}).then(response => {
-                this.orderdetail = response.data
+            this.loading = true
+            profitdetail({...this.queryParams,profitId:that.detailId}).then(response => {
+                console.log(response)
+                that.totalElectricity = response.totalElectricity
+                that.totalServiceCharge = response.totalServiceCharge
+                this.operatorName= response.operatorName
+                this.stationName= response.stationName
+                that.total = response.total
+                if(response.list.length){
+                    that.tabledata=[]
+                that.loading = false
+                that.tabledata = response.list
+                    let arr  = []
+                    for (let i = 1; i <= 99; i++) {
+                        if (this.tabledata[0][`sharingPart${i}`]) {
+                        arr.push(this.tabledata[0][`sharingPart${i}`]);
+                        }
+                    }
+                    console.log(arr)
+                    this.namearr = [...arr]
+                    let pricearr = this.namearr.map((item,index)=>{
+                        return {
+                            name:item,
+                            price:response[`totalDividend${index+1}`]
+                        }
+                    })
+                    this.pricearr = pricearr
+                    console.log('pricearrpricearrpricearrpricearr')
+                    console.log(pricearr)
+                }else{
+                    this.loading = false
+                    that.total = 0
+                    this.tabledata = []
+                    this.namearr = []
+                    this.pricearr =[]
+                }
             })
         },
+       
     },
   };
   </script>
@@ -211,37 +255,37 @@ import detailitem from '../components/detailitem'
   .content {
     width: 100%;
     .ordertop{
-        padding: 14px;
+        padding: .875rem;
         width: 100%;
         box-sizing: border-box;
         background: linear-gradient(0deg, #FFFFFF, #EFF6FE);
         .orderstatus{
-            padding-top: 30px;
+            padding-top: 1.875rem;
             .ordericon{
                 display: flex;
                 img{
-                    width: 76px;
-                    height: 80px;
+                    width: 4.75rem;
+                    height: 5rem;
                 }
                 .info{
-                    margin-left: 16px;
+                    margin-left: 1rem;
                     .t1{
                         font-weight: 500;
-                        font-size: 12px;
-                        height: 28px;
+                        font-size: .75rem;
+                        height: 1.75rem;
                         color: #333333;
-                        line-height: 28px;
+                        line-height: 1.75rem;
                     }
                     .t2{
                         font-weight: 600;
-font-size: 24px;
+font-size: 1.5rem;
 color: #333333;
                     }
                     .t3{
                         font-weight: 500;
-font-size: 12px;
+font-size: .75rem;
 color: #333333;
-margin-top: 5px;
+margin-top: .3125rem;
                     }
                     span{
                         display: block;
@@ -250,30 +294,30 @@ margin-top: 5px;
             }
             .orderno{
                 font-weight: 600;
-                font-size: 16px;
+                font-size: 1rem;
                 color: #333333;
-                line-height: 70px;
-                border-bottom: 1px solid #D4D9D7;
+                line-height: 4.375rem;
+                border-bottom: .0625rem solid #D4D9D7;
             }
         }
     }
   }
   .ordernum {
     width: 100%;
-    height: 64px;
-    line-height: 64px;
+    height: 4rem;
+    line-height: 4rem;
 
     .t1 {
         font-weight: 500;
-        font-size: 16px;
+        font-size: 1rem;
         color: #000000;
     }
 
     .t2 {
         font-weight: 500;
-        font-size: 14px;
+        font-size: .875rem;
         color: #7E7E7E;
-        margin-left: 12px;
+        margin-left: .75rem;
         span{
             color: #F56D1C;
         }
@@ -282,68 +326,68 @@ margin-top: 5px;
   .icontitle{
     display: flex;
     align-items: center;
-    margin-top: 20px;
+    margin-top: 1.25rem;
     img{
-        width: 16px;
-        height: 16px;
+        width: 1rem;
+        height: 1rem;
     }
     span{
         font-weight: 600;
-        font-size: 14px;
+        font-size: .875rem;
         color: #333333;
-        margin-left: 8px;
+        margin-left: .5rem;
     }
   }
   .grid-content {
     display: flex;
     align-items: center;
-    margin-top: 18px;
+    margin-top: 1.125rem;
     img{
-        width: 32px;
-        height: 32px;
+        width: 2rem;
+        height: 2rem;
     }
     strong{
         font-weight: 500;
-        font-size: 14px;
+        font-size: .875rem;
         color: #7E7E7E;
     }
     span{
         font-weight: 400;
-        font-size: 14px;
+        font-size: .875rem;
         color: #333333;
     }
     i{
         font-weight: 400;
-        font-size: 14px;
+        font-size: .875rem;
         color: #F56D1C;
         font-style: normal;
-        margin-left: 5px;
+        margin-left: .3125rem;
     }
   }
   
 .searchboxlist {
     display: flex;
-    height: 34px;
+    height: 2.125rem;
     position: relative;
 
     span {
         display: inline-block;
-        line-height: 34px;
+        line-height: 2.125rem;
         position: absolute;
-        left: 12px;
-        top: 0px;
+        left: .75rem;
+        top: 0rem;
         z-index: 1;
         font-weight: 500;
-        font-size: 14px;
+        font-size: .875rem;
         color: #8D8F92;
     }
 
     .searchbox {
         position: absolute;
-        top: 0px;
-        left: 80px;
+        top: 0rem;
+        left: 5rem;
         z-index: 10;
-        width: 60px;
+        width: 3.75rem;
     }
 
 }
@@ -351,24 +395,35 @@ margin-top: 5px;
 
 .searchboxlist1 {
     display: flex;
-    height: 34px;
+    height: 2.125rem;
     position: relative;
-    // margin-bottom: 16px;
+    // margin-bottom: 1rem;
 
     span {
         display: inline-block;
-        line-height: 34px;
+        line-height: 2.125rem;
         position: absolute;
-        left: 12px;
-        top: 0px;
+        left: .75rem;
+        top: 0rem;
         z-index: 1;
         font-weight: 500;
-        font-size: 14px;
+        font-size: .875rem;
         color: #8D8F92;
     }
 
 }
-
+.pagination {
+    width: 100%;
+    position: fixed;
+    right: 50px;
+    bottom: 36px;
+    background-color: #ffffff;
+    height: 40px;
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 10;
+}
 .filtratebox {
     display: flex;
     align-content: center;
@@ -376,13 +431,13 @@ margin-top: 5px;
     .filtratetext {
         display: flex;
         align-items: center;
-        margin-left: 20px;
+        margin-left: 1.25rem;
         cursor: pointer;
 
         span {
             font-weight: 500;
-            margin-right: 5px;
-            font-size: 14px;
+            margin-right: .3125rem;
+            font-size: .875rem;
             color: #F56D1C;
         }
     }
