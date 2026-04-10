@@ -221,8 +221,14 @@
                         </el-col>
                         <el-col :span="6">
                             <div class="grid-content">
-                                <strong>Sass服务费：</strong>
-                                <span>（服务费的6%算）</span>
+                                <strong>Sass服务费<el-tooltip 
+                                 placement="top">
+                                <div slot="content">单笔充电订单服务费的6%</div>
+                                <i class="el-icon-question" style="color: #F56D1C;"></i>
+                            </el-tooltip>
+
+                                </strong>
+                                <span>：{{orderdetail.servicePrice>0?((orderdetail.servicePrice)*0.06).toFixed(2):'0'}}</span>
                              </div>
                         </el-col>
                         <el-col :span="6">
