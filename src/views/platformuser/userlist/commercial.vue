@@ -1,7 +1,8 @@
 <template>
     <div class="content">
         <div class="topflextitle">
-            <div class="titlename">商户用户</div>
+            <div class="titlename" style="margin-right: auto;">商户用户</div>
+            <el-button type="primary" size="small">新增商户</el-button>
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding:18px 20px;background-color: #ffffff;box-sizing: border-box;">

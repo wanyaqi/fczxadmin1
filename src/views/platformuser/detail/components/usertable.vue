@@ -8,9 +8,9 @@
                     </div>
                     <div>
                         <el-table :data="tableData"  style="width: 100%">
-                            <el-table-column  prop="date" label="电站名称"></el-table-column>
-                            <el-table-column  prop="name" label="充电次数" width="120"></el-table-column>
-                            <el-table-column prop="address" label="充电金额（元）" width="120"></el-table-column>
+                            <el-table-column  prop="date" label="电站名称" min-width="220px"></el-table-column>
+                            <el-table-column  prop="name" label="充电次数"></el-table-column>
+                            <el-table-column prop="address" label="充电金额（元）" min-width="130"></el-table-column>
                         </el-table>
                     </div>
                 </div>
@@ -23,9 +23,9 @@
                     </div>
                     <div>
                         <el-table :data="tableData1"  style="width: 100%">
-                            <el-table-column  prop="date" label="时间"></el-table-column>
+                            <el-table-column  prop="date" label="时间" min-width="160px"></el-table-column>
                             <el-table-column  prop="name" label="类型"></el-table-column>
-                            <el-table-column prop="address" label="会员星级" width="120"></el-table-column>
+                            <el-table-column prop="address" label="会员星级" min-width="90"></el-table-column>
                         </el-table>
                     </div>
                 </div>

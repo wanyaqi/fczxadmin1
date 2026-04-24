@@ -92,6 +92,16 @@
                     </template>
                 </el-table-column>
             </el-table-column>
+            <el-table-column prop="saasAmount" label="结算金额" width="100">
+                <template slot="header">
+       <span>结算金额</span>
+       <el-tooltip 
+                                 placement="top">
+                                <div slot="content">实收金额-三方支付手续</div>
+                                <i class="el-icon-question" style="color: #F56D1C;"></i>
+                            </el-tooltip>
+      </template>
+     </el-table-column>
             <!-- <el-table-column prop="name16" label="其他"><template>
                     <span>-</span>
                 </template> </el-table-column>

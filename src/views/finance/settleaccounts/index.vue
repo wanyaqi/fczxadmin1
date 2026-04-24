@@ -55,7 +55,7 @@
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
-                        <span>结算单号</span>
+                        <span>订单单号</span>
                         <el-input v-model="queryParams.orderNumber" class='el-input' placeholder="请输入">
                         </el-input>
                     </div>
@@ -192,7 +192,7 @@
             <div class="ordernum">
                 <span class="t1">订单列表</span>
                 <span class="t2">共{{total}}条信息</span>
-                <span style="font-size: 12px;color: #F56D1C;margin-left: 5px;">运营商实收 =订单原价-运营商活动-Sass服务费-三方支付手续费-订单税费-三方引流抽成</span>
+                <span style="font-size: 12px;color: #F56D1C;margin-left: 5px;">运营商实收 =订单原价-运营商活动-Sass服务费-订单税费-三方引流抽成</span>
             </div>
             <div>
                 <settleaccountsitem :loadingtype="loading" :tabledata="tabledata"></settleaccountsitem>
