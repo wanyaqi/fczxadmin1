@@ -4,35 +4,36 @@
             <el-table-column label="电站信息" min-width="260">
                 <template slot-scope="scope">
                     <span>{{scope.row.stationName}}</span>
-                    <div v-if="openshow" style="height: 155px;"></div>
+                    <div v-if="scope.row.showLabel" style="height: 155px;"></div>
                 </template>
             </el-table-column>
-            <el-table-column label="占位信息" min-width="120">
+            <el-table-column label="占位信息">
                 <template slot-scope="scope">
                     <span>{{scope.row.gunName}}</span>
-                    <div v-if="openshow" style="height: 155px;"></div>
+                    <div v-if="scope.row.showLabel" style="height: 155px;"></div>
                 </template>
             </el-table-column>
             <el-table-column label="用户昵称" min-width="200">
                 <template slot-scope="scope">
                     <span style="margin-right: 5px;display: inline-block;">{{scope.row.nickName}}</span>
                     <!-- <strong style="color: #F56D1C;">{{scope.row.gunName}}</strong> -->
-                    <div v-if="openshow" style="height: 155px;"></div>
+                    <div v-if="scope.row.showLabel" style="height: 155px;"></div>
                 </template>
             </el-table-column>
             <el-table-column label="插枪时间" min-width="180">
                 <template slot-scope="scope">
-                    <span>{{scope.row.beginTime}}</span>
-                    <div v-if="openshow" style="height: 155px;"></div>
+                    <span>{{scope.row.beginRechargeTime}}</span>
+                    <div v-if="scope.row.showLabel" style="height: 155px;"></div>
                 </template>
             </el-table-column>
             <el-table-column label="交易信息" min-width="200">
                 <template slot-scope="scope">
+                    <span>充电时长：</span>
                     <span>{{scope.row.rechargeDuration}}</span>
-                    <div v-if="openshow" style="height: 155px;"></div>
+                    <div v-if="scope.row.showLabel" style="height: 155px;"></div>
                 </template>
             </el-table-column>
-            <el-table-column label="占位时长" min-width="200">
+            <el-table-column label="占位时长">
                 <template slot-scope="scope">
                     <div>
                         <span style="color: #FF0101;">{{scope.row.placeholderDuration}}</span>
@@ -42,26 +43,26 @@
                         <span style="color: #FF0101;">04</span> -->
                     </div>
                     
-                    <div v-if="openshow" style="height: 155px;"></div>
+                    <div v-if="scope.row.showLabel" style="height: 155px;"></div>
                 </template>
             </el-table-column>
             <el-table-column fixed="right" label="操作" width="300">
                 <template slot-scope="scope">
                     <div>
-                        <div v-if="!openshow" @click="openshow = !openshow">
+                        <div v-if="!scope.row.showLabel" @click="scope.row.showLabel = !scope.row.showLabel" style="cursor: pointer;">
                                             <span style="color: #7E7E7E;" @click="dialogTableVisible = true">查看详情</span>
                                             <i class="el-icon-arrow-down" style="font-size: 16px;margin-left: 5px;"></i>
                                         </div>
                                         
-                                        <template v-if="openshow">
-                                            <div @click="openshow = !openshow">
+                                        <template v-if="scope.row.showLabel">
+                                            <div @click="scope.row.showLabel = !scope.row.showLabel" style="cursor: pointer;">
                                             <span style="color: #7E7E7E;">查看详情</span>
                                             <i class="el-icon-arrow-down" style="font-size: 16px;margin-left: 5px;"></i>
                                             </div>
                                             
                                             <div class="openinfo">
                                                 <!-- 充电时长： -->
-                                                <span>{{scope.row.rechargeDuration}}</span>
+                                                <span>充电时长：{{scope.row.rechargeDuration}}</span>
                                                 <span>充电电量：{{scope.row.rechargeQuantity}}度</span>
                                                 <span>开始充电：{{scope.row.beginRechargeTime}}</span>
                                                 <span>结束充电：{{scope.row.endRechargeTime}}</span>

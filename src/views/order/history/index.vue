@@ -19,14 +19,14 @@
                             end-placeholder="结束日期" @change="paytimefun"></el-date-picker>
                     </div>
                 </el-col>
-                <el-col :span="8">
+                <!-- <el-col :span="8">
                     <div class="searchboxlist">
                         <span>结束时间</span>
                         <el-date-picker v-model="queryParams.endTime" style="width: 100%" value-format="yyyy-MM-dd"
                             type="daterange" range-separator="-" start-placeholder="开始日期"
                             end-placeholder="结束日期" @change="statimefun"></el-date-picker>
                     </div>
-                </el-col>
+                </el-col> -->
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>快捷选择</span>
@@ -57,10 +57,6 @@
                                 </el-input>
                             </div>
                         </el-col>
-            </el-row>
-            <el-collapse-transition>
-                <div v-show="show3">
-                    <el-row :gutter="10">
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>电站名称</span>
@@ -70,6 +66,11 @@
                                 </el-select>
                             </div>
                         </el-col>
+            </el-row>
+            <el-collapse-transition>
+                <div v-show="show3">
+                    <el-row :gutter="10">
+                        
                         <el-col :span="8">
                             <div class="searchboxlist">
                                 <span>终端编号</span>

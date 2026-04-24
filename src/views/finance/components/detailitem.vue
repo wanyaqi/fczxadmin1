@@ -32,7 +32,7 @@
       <el-table-column
         prop="serviceCharge"
         label="订单服务费（元）"
-        min-width="120">
+        min-width="130">
       </el-table-column>
       
       <el-table-column

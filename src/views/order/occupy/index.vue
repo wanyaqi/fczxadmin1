@@ -45,10 +45,19 @@
       <div>
         <occupyitem :loadingtype="loading" :tabledata="tabledata"></occupyitem>
         <div style="width: 100%; height: 10px"></div>
-        <!-- <div class="pagination">
-          <el-pagination background layout="prev, pager, next" :total="1000">
-          </el-pagination>
-        </div> -->
+        <div class="pagination">
+          <el-pagination
+                    background
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :hide-on-single-page="true"
+                        :current-page="queryParams.pageNum"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
+                    </el-pagination>
+        </div>
       </div>
     </div>
   </div>
@@ -80,7 +89,8 @@ export default {
       input: "",
       nums:0,
       queryParams: {
-        status: "1",
+        pageNum: 1,
+        pageSize: 10,
       },
     };
   },
@@ -102,21 +112,35 @@ export default {
     }
   },
   methods: {
+    
+    handleSizeChange(val) {
+            this.queryParams.pageSize = val
+            this.reportcentre()
+        },
+        handleCurrentChange(val) {
+            this.queryParams.pageNum = val
+            this.reportcentre()
+        },
     reportcentre() {
             let that = this
             this.loading = true
-            occupyorder().then(response => {
+            occupyorder(this.queryParams).then(response => {
                 that.tabledata=[]
                 
                 that.loading = false
                 that.total = response.total
-                that.tabledata = response.rows
+                that.tabledata = response.rows.map(e=>{
+                    return {
+                      ...e,
+                      showLabel:false
+                    }
+                })
             })
         },
         occupystatistics(){
           occupystatistics().then(response => {
-            this.nums = response.data.nums
-            let arrtime = response.data.time.split(':')
+            this.nums = response.data.occupyNums
+            let arrtime = response.data.occupyTime.split(':')
 
             this.hours = arrtime[0]
             this.minutes = arrtime[1]

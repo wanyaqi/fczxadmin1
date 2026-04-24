@@ -1,0 +1,477 @@
+<template>
+    <div class="content">
+        <div class="topbox" v-if="type != 1">
+            <!-- {{ homeData }} -->
+            <span class="title">用户数据</span>
+            <span class="time">{{homeData.currentTime}}</span>
+            <img class="resh" src="../../../assets/images/refresh.png" alt="" @click="reshTime()">
+        </div>
+        <div class="chargeName">
+            <span class="t1">平台用户总数</span>
+            <span class="t2">6539度</span>
+        </div>
+        <div style="padding-left: 20px;">
+            <el-row :gutter="20">
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">普通用户</span>
+                        <div class="pricebox" @mouseenter="show1 = true" @mouseleave="show1 = false">
+                            <span class="t1">6406</span>
+                            <img src="../../../assets/images/gjicon.png" alt="">
+                            <span class="t2">构成</span>
+                            <div class="echbox" v-show="show1">
+                                <span class="title">用户支付金额构成</span>
+                                <div class="echart" id="mychart3" :style="myChartStyle"></div>
+                            </div>
+                        </div>
+                        <div class="trendbox">
+                            <span class="t1">较昨日</span>
+                            <span class="t2" v-if="homeData.compareYesterdayPayPrice==0||homeData.compareYesterdayPayPrice==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareYesterdayPayPrice<1">-{{(homeData.compareYesterdayPayPrice*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayPayPrice*100).toFixed(2) }}%</span>
+                        </div>
+                    </div>
+                </el-col>
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">星级用户</span>
+                        <div class="pricebox" @mouseenter="show2 = true" @mouseleave="show2 = false">
+                            <span class="t1">{{homeData.chargeOrderCount || 200}}</span>
+                            <img src="../../../assets/images/gjicon.png" alt="">
+                            <span class="t2">构成</span>
+                            <div class="echbox" v-show="show2">
+                                <span class="title">成交订单数构成</span>
+                                <div class="echart" id="mychart4" :style="myChartStyle"></div>
+                            </div>
+                        </div>
+                        <div class="trendbox">
+                            <span class="t1">较昨日</span>
+                            <!-- <span class="t2">持平</span> -->
+                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span> -->
+                            <!-- <span class="t4">+ 120%</span> -->
+                            
+                            <span class="t2" v-if="homeData.compareYesterdayChargeOrderCount==0||homeData.compareYesterdayChargeOrderCount==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareYesterdayChargeOrderCount<1">-{{(homeData.compareYesterdayChargeOrderCount*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayChargeOrderCount*100).toFixed(2) }}%</span>
+                        </div>
+                    </div>
+                </el-col>
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">机构用户</span>
+                        <div class="pricebox">
+                            <span class="t1">{{ homeData.averagePrice || 200 }}</span>
+                        </div>
+                        <div class="trendbox">
+                            <span class="t1">较昨日</span>
+                            <span class="t2" v-if="homeData.compareYesterdayAveragePrice==0||homeData.compareYesterdayAveragePrice==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareYesterdayAveragePrice<1">-{{(homeData.compareYesterdayAveragePrice*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayAveragePrice*100).toFixed(2) }}%</span>
+                        </div>
+                        <div class="lablebox">成员总数 30</div>
+                    </div>
+                </el-col>
+                
+                
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">商户用户</span>
+                        <div class="pricebox">
+                            <!-- <span class="t1">{{ homeData.profitSharingRate *100 }}%</span> -->
+                            <span class="t1">600</span>
+                        </div>
+                        <div class="trendbox">
+                            <span class="t1">分润方式</span>
+                            <span class="t2" style="color: #F56D1C;margin-left: 10px;">无</span>
+                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
+                            <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
+                        </div>
+                    </div>
+                </el-col>
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">联盟用户</span>
+                        <div class="pricebox">
+                            <span class="t1">{{ homeData.electricityPrice  || 200}}</span>
+                        </div>
+                        <div class="trendbox">
+                            <span class="t1">较昨日</span>
+                            <span class="t2" v-if="homeData.compareElectricityPrice==0||homeData.compareElectricityPrice==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareElectricityPrice<1">-{{(homeData.compareElectricityPrice*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareElectricityPrice*100).toFixed(2) }}%</span>
+                        </div>
+                    </div>
+                </el-col>
+                <el-col :span="6">
+                    <div class="listbox">
+                        <span class="title">达人用户</span>
+                        <div class="pricebox">
+                            <span class="t1">{{ homeData.servicePrice || 200}}</span>
+                        </div>
+                        <div class="trendbox">
+                            <span class="t1">较昨日</span>
+                            <span class="t2" v-if="homeData.compareYesterdayServicePrice==0||homeData.compareYesterdayServicePrice==null">持平</span>
+                            <span class="t3" v-else-if="homeData.compareYesterdayServicePrice<1">-{{(homeData.compareYesterdayServicePrice*100).toFixed(2)}}%</span>
+                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayServicePrice*100).toFixed(2) }}%</span>
+                        </div>
+                    </div>
+                </el-col>                
+            </el-row>
+        </div>
+    </div>
+</template>
+
+<script>
+
+import * as echarts from "echarts";
+export default {
+    name: 'ScrollPane',
+    data() {
+        return {
+            mychart3: {},
+            mychart4: {},
+            homeindex:{},
+            show1: false,
+            show2: false,
+            myChartStyle: { float: "left", width: "275px", height: "275px" }, //图表样式
+            activeindex: 0,
+            timelist: ['实时', '昨日', '近7天', '近30天', '近一年'],
+        }
+    },
+    computed: {
+
+    },
+    props:{
+        homeData:{
+            default:{}
+        },
+        type:{
+            
+        }
+    },
+    mounted() {
+        // this.nextTick(() => {
+        // },1000)
+        // setTimeout(() => {
+        //     this.initEcharts()
+        // this.initEcharts1()
+        // }, 2000);
+    },
+    methods: {
+        reshTime(e){
+            if(e){
+                this.activeindex = e - 1
+            }
+            this.$emit('getdateFun', e)
+        },
+        initEcharts(ecdata) {
+            // 饼图
+                let that  = this
+            const option = {
+                tooltip: {
+                    trigger: 'item'
+                },
+
+                legend: {
+                    orient: 'horizontal',
+                    left: 'center',
+                    itemHeight: 2,
+                    itemWidth: 16
+                },
+
+                series: [
+                    {
+                        name: '订单数量',
+                        type: 'pie',
+                        radius: '38%',
+                        //   color: ['#7E8E7E', '#D4D9D7'],
+                        tooltip: {
+                            // formatter: '{a} <br/>{b}: {c} 占比({d}%)'
+                            formatter: '{b}: ￥{c} <br/>({d}%)'
+                        },
+                        color: ['#E4893A', '#F3BB66', '#323232', '#A9ADB2'],
+                        label: {
+                            alignTo: 'edge',
+                            formatter: '{d}%\n{b}\n￥{c}',
+                            minMargin: 5,
+                            edgeDistance: 10,
+                            lineHeight: 15,
+                            rich: {
+                                time: {
+                                    fontSize: 10,
+                                    color: '#999'
+                                }
+                            }
+                        },
+                        data: [
+                            { value: ecdata.integerPayPrice, name: '米豆' },
+                            { value: ecdata.wechatPayPrice, name: '微信' },
+                            { value: ecdata.alipayPayPrice, name: '支付宝' },
+                            { value: ecdata.balancePayPrice, name: '余额' },
+                        ],
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 10,
+                                shadowOffsetX: 0,
+                                shadowColor: 'rgba(0, 0, 0, 0.5)'
+                            }
+                        }
+                    }
+                ]
+            };
+            
+            this.mychart3 = echarts.init(document.getElementById("mychart3"));
+            this.mychart3.setOption(option);
+            //随着屏幕大小调节图表
+            // window.addEventListener("resize", () => {
+            this.mychart3.resize();
+            // });
+        },
+
+        initEcharts1(ecdata) {
+            let that  = this
+            // 饼图
+            const option = {
+                tooltip: {
+                    trigger: 'item'
+                },
+                legend: {
+                    orient: 'horizontal',
+                    left: 'center',
+                    itemHeight: 2,
+                    itemWidth: 16
+                },
+
+                series: [
+                    {
+                        name: '订单数量',
+                        type: 'pie',
+                        radius: '38%',
+                        //   color: ['#7E8E7E', '#D4D9D7'],
+                        tooltip: {
+                            // formatter: '{a} <br/>{b}: {c} 占比({d}%)'
+                            formatter: '{b}: ￥{c} <br/>({d}%)'
+                        },
+                        color: ['#F5BB4F', '#98A682', '#334553'],
+                        label: {
+                            alignTo: 'edge',
+                            formatter: '{d}%\n{b}\n{c}',
+                            minMargin: 5,
+                            edgeDistance: 10,
+                            lineHeight: 15,
+                            rich: {
+                                time: {
+                                    fontSize: 10,
+                                    color: '#999'
+                                }
+                            }
+                        },
+                        data: [
+                            { value: ecdata.appChargeOrderCount || 0, name: 'APP' },
+                            { value: ecdata.minChargeOrderCount|| 0, name: '小程序' },
+                            { value: ecdata.thirdChargeOrderCount|| 0, name: '三方平台' },
+                        ],
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 10,
+                                shadowOffsetX: 0,
+                                shadowColor: 'rgba(0, 0, 0, 0.5)'
+                            }
+                        }
+                    }
+                ]
+            };
+            
+            this.mychart4 = echarts.init(document.getElementById("mychart4"));
+            this.mychart4.setOption(option);
+            //随着屏幕大小调节图表
+            // window.addEventListener("resize", () => {
+            this.mychart4.resize();
+            // });
+        }
+    }
+}
+</script>
+
+<style lang="scss" scoped>
+.content {
+    background: #ffffff;
+    height: 506px;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.topbox {
+    width: 100%;
+    height: 70px;
+    padding: 18px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+
+    .title {
+        font-weight: 500;
+        font-size: 18px;
+        color: #000000;
+        margin: 0px;
+        text-align: left;
+    }
+
+    .lable {
+        font-size: 14px;
+        color: #7E7E7E;
+        margin-left: 13px;
+    }
+
+    .sort {
+        font-size: 14px;
+        color: #F56D1C;
+        margin-left: 5px;
+    }
+
+    .time {
+        font-size: 14px;
+        color: #7E7E7E;
+        margin-left: auto;
+    }
+
+    .resh {
+        width: 12px;
+        height: 13px;
+        margin-left: 13px;
+        cursor: pointer;
+    }
+
+    .timeselect {
+        display: flex;
+        border: 1px solid #DCDEE1;
+        border-radius: 4px;
+        margin-left: 17px;
+
+        span {
+            width: 72px;
+            height: 32px;
+            text-align: center;
+            line-height: 32px;
+            display: block;
+            cursor: pointer;
+            border-right: 1px solid #DCDEE1;
+        }
+
+        :last-child {
+            border-right: none;
+        }
+
+        .active {
+            color: #F56D1C;
+        }
+    }
+}
+
+.chargeName {
+    margin-top: 30px;
+    padding-left: 20px;
+
+    .t1 {
+        font-weight: 600;
+        font-size: 18px;
+        color: #000000;
+        display: block;
+    }
+
+    .t2 {
+        font-weight: 500;
+        font-size: 30px;
+        color: #000000;
+        margin-top: 10px;
+        display: block;
+    }
+}
+
+.listbox {
+    width: 100%;
+    height: 140px;
+    padding-top: 50px;
+
+    .title {
+        font-size: 14px;
+        color: #333333;
+    }
+
+    .pricebox {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+        position: relative;
+
+        .t1 {
+            font-size: 24px;
+            color: #333333;
+        }
+
+        img {
+            width: 13px;
+            height: 13px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        .t2 {
+            font-size: 12px;
+            color: #F56D1C;
+            padding-left: 5px;
+            cursor: pointer;
+        }
+
+        .echbox {
+            position: absolute;
+            width: 275px;
+            height: auto;
+            background: #FFFFFF;
+            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.29);
+            border-radius: 4px;
+            top: 27px;
+            left: -10px;
+            z-index: 10;
+
+            .title {
+                font-weight: 500;
+                font-size: 14px;
+                color: #000000;
+                line-height: 50px;
+                padding-left: 12px;
+            }
+        }
+    }
+
+    .trendbox {
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+
+        .t1,
+        .t2 {
+            font-size: 12px;
+            color: #7E7E7E;
+        }
+
+        .t3 {
+            font-size: 12px;
+            color: #03BF8F;
+            margin-left: 10px;
+        }
+
+        .t4 {
+            font-size: 12px;
+            color: #F56D1C;
+            margin-left: 10px;
+        }
+    }
+
+    .lablebox {
+        font-size: 12px;
+        color: #7E7E7E;
+        margin-top: 5px;
+    }
+}
+</style>

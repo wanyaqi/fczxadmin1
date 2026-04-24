@@ -11,12 +11,21 @@
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding:18px 20px;background-color: #ffffff;box-sizing: border-box;">
             <el-row :gutter="10">
-                <el-col :span="8">
+                <el-col :span="6">
                     <div class="searchboxlist">
-                        <span>电站名称</span>
+                        <span>智能搜索</span>
                         <el-select v-model="queryParams.stationId" placeholder="请选择" clearable @change="getgunList()">
                             <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
                                 :value="item.stationId" />
+                        </el-select>
+                    </div>
+                </el-col>
+                <el-col :span="6">
+                    <div class="searchboxlist">
+                        <span>终端编号</span>
+                        <el-select v-model="queryParams.statype" placeholder="请选择" clearable>
+                            <el-option v-for="(item, index) in stalist" :key="index" :label="item.name"
+                                :value="item.type" />
                         </el-select>
                     </div>
                 </el-col>
@@ -90,9 +99,11 @@ export default {
             dateRange: '',
             dateRange1: '',
             input: '',
+            stalist:[{ type:1,name:'启用'},{ type:2,name:'停用'},{ type:3,name:'测试'}],
             loading:false,
             queryParams: {
                 stationId:null,
+                statype:null,
                 gunId:null,
                 pageNum:1,
                 pageSize:20
@@ -129,6 +140,7 @@ export default {
                 stationId:null,
                 gunId:null,
                 pageNum:1,
+                statype:null,
                 pageSize:20,
             }
             this.getstationList1()

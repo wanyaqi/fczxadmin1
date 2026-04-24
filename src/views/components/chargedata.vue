@@ -13,6 +13,18 @@
 
             </div>
         </div>
+        <div class="namuberbox">
+            <div class="t1">
+                <span class="t3">累计充电电量：</span>
+                <span class="t4">156460.00</span>
+                <span class="t3">度</span>
+            </div>
+            <div class="t2">
+                <span class="t3">累计订单金额：</span>
+                <span class="t4">156460.00</span>
+                <span class="t3">元</span>
+            </div>
+        </div>
         <div class="chargeName">
             <span class="t1">充电电量</span>
             <span class="t2">{{homeData.degree}}度</span>
@@ -313,11 +325,39 @@ export default {
 <style lang="scss" scoped>
 .content {
     background: #ffffff;
-    height: 506px;
+    height: 600px;
     border-radius: 4px;
     margin-top: 10px;
 }
-
+.namuberbox{
+    display: flex;
+    padding: 20px 20px;
+    box-sizing: border-box;
+    align-items: center;
+    .t1,.t2{
+        width: calc(50% - 10px);
+        height: 58px;
+        line-height: 58px;
+        background: #F2F9FE;
+        border-radius: 4px 4px 0px 0px;
+        padding-left: 18px;
+        box-sizing: border-box;
+    }
+    .t2{
+        background: #FEFAF4;
+        margin-left: 20px;
+    }
+    .t3{
+        font-size: 14px;
+color: #333333;
+    }
+    .t4{
+        font-weight: 500;
+font-size: 24px;
+color: #F56D1C;
+padding-right: 5px;
+    }
+}
 .topbox {
     width: 100%;
     height: 70px;
@@ -386,7 +426,7 @@ export default {
 }
 
 .chargeName {
-    margin-top: 30px;
+    margin-top: 20px;
     padding-left: 20px;
 
     .t1 {

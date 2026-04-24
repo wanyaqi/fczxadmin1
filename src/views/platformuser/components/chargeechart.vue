@@ -1,14 +1,14 @@
 <template>
   <div class="content">
     <div class="topbox">
-      <span class="title">充电用户</span>
+      <span class="title">用户占比</span>
     </div>
     <div class="echboxright">
       <div class="t1">
         <div class="echart" id="mychart" :style="myChartStyle"></div>
         <div class="t3">
-          <img src="../../assets/images/chatday.png" alt="">
-          <span>昨日新增</span>
+          <img src="../../../assets/images/chatday.png" alt="">
+          <span>占比总和</span>
         </div>
       </div>
       <div class="t2">
@@ -19,8 +19,8 @@
           <span class="name">APP</span>
         </div>
         <div class="usernum">
-          <span>昨日充电用户数：{{ homeData.yesterdayChargeAccountNumber }}人</span>
-          <span>昨日充电用户新增：{{ homeData.yesterdayTotalAccountNumber }}人</span>
+          <span>APP用户：<b style="color: #F56D1C;">{{ homeData.yesterdayChargeAccountNumber || 3000}}</b>人</span>
+          <span>小程序用户：<b style="color: #F56D1C;">{{ homeData.yesterdayTotalAccountNumber || 4564}}</b>人</span>
         </div>
       </div>
     </div>
@@ -29,7 +29,7 @@
       <div class="t1">
         <div class="echart" id="mychart1" :style="myChartStyle"></div>
         <div class="t3">
-          <img src="../../assets/images/chats.png" alt="">
+          <img src="../../../assets/images/chats.png" alt="">
           <span>本月新增</span>
         </div>
       </div>
@@ -41,8 +41,8 @@
           <span class="name">APP</span>
         </div>
         <div class="usernum">
-          <span>本月充电用户数：{{homeData.monthChargeAccountNumber}}人</span>
-          <span>本月充电用户新增：{{homeData.monthTotalAccountNumber}}人</span>
+          <span>APP本月新增用户：<b style="color: #F56D1C;">{{homeData.monthChargeAccountNumber}}</b>人</span>
+          <span>小程序本月新增用户：<b style="color: #F56D1C;">{{homeData.monthTotalAccountNumber}}</b>人</span>
         </div>
       </div>
     </div>
@@ -68,13 +68,12 @@ export default {
   mounted() {
     
     
-    // setTimeout(() => {
-    //   this.initEcharts();
-    //     }, 2000);
+      this.initEcharts();
   },
   methods: {
-    initEcharts(ecdata) {
+    initEcharts() {
       let that = this
+      let ecdata={}
       console.log(ecdata)
       // 饼图
       const option = {
@@ -112,8 +111,8 @@ export default {
               show: false
             },
             data: [
-              { value: ecdata.yesterdayMinAccountNumber, name: '小程序用户' },
-              { value: ecdata.yesterdayAppAccountNumber, name: 'APP用户' }
+              { value: ecdata.yesterdayMinAccountNumber||300, name: '小程序用户' },
+              { value: ecdata.yesterdayAppAccountNumber||500, name: 'APP用户' }
             ]
           }
         ]
@@ -155,8 +154,8 @@ export default {
               show: false
             },
             data: [
-              { value: ecdata.monthMinAccountNumber, name: '小程序用户' },
-              { value: ecdata.monthAppAccountNumber, name: 'APP用户' }
+              { value: ecdata.monthMinAccountNumber|| 20, name: '小程序用户' },
+              { value: ecdata.monthAppAccountNumber|| 60, name: 'APP用户' }
             ]
           }
         ]

@@ -83,7 +83,7 @@
             <div class="ordernum">
                 <span class="t1">分润明细</span><el-tooltip 
                                  placement="top">
-                                <div slot="content">分润明细说明规则</div>
+                                <div slot="content">各参与方收益分配的具体账目与计算依据</div>
                                 <i class="el-icon-question" style="color: #F56D1C;"></i>
                             </el-tooltip>
                 <span class="t2">

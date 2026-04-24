@@ -144,7 +144,7 @@ export const dynamicRoutes = [
         path: 'detail/:id(\\d+)',
         component: () => import('@/views/charging/management/data'),
         name: 'Data',
-        meta: { title: '电站详情', activeMenu: '/charging/management' }
+        meta: { title: '电站详情', activeMenu: '/powerstation/management' }
       }
     ]
   },
@@ -158,7 +158,7 @@ export const dynamicRoutes = [
         path: 'detail/:id(\\d+)',
         component: () => import('@/views/order/orderData/index'),
         name: 'Data',
-        meta: { title: '订单详情', activeMenu: '/order/history' }
+        meta: { title: '订单详情', activeMenu: '/powerstation/history' }
       }
     ]
   },
@@ -186,7 +186,21 @@ export const dynamicRoutes = [
         path: 'detail/:id(\\d+)',
         component: () => import('@/views/order/orderData/index'),
         name: 'Data',
-        meta: { title: '订单详情', activeMenu: '/order/realorder' }
+        meta: { title: '订单详情', activeMenu: '/powerstation/realorder' }
+      }
+    ]
+  },
+  {
+    path: '/platformusers/user-data',
+    component: Layout,
+    hidden: true,// 权限必须放这，
+    permissions: ['platformuser:userlist:user'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/platformuser/detail/index'),
+        name: 'Data',
+        meta: { title: '用户详情', }
       }
     ]
   },
@@ -200,7 +214,7 @@ export const dynamicRoutes = [
         path: 'detail/:id(\\d+)',
         component: () => import('@/views/charging/management/price'),
         name: 'Data',
-        meta: { title: '电站价格', activeMenu: '/charging/management' }
+        meta: { title: '电站价格', activeMenu: '/powerstation/management' }
       }
     ]
   },
@@ -214,7 +228,7 @@ export const dynamicRoutes = [
         path: 'detail/:id(\\d+)',
         component: () => import('@/views/charging/management/editprice'),
         name: 'Data',
-        meta: { title: '价格编辑', activeMenu: '/charging/management' }
+        meta: { title: '价格编辑', activeMenu: '/powerstation/management' }
       }
     ]
   },

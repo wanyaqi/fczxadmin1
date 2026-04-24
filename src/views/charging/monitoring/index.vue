@@ -135,6 +135,10 @@
             <div class="ordernum">
                 <span class="t1">设备列表</span>
             </div>
+            <div class="nopagebox" v-if="monitorlist.length==0">
+                <img src="../../../assets/images/nopage.png" alt="">
+                <span>暂无数据</span>
+            </div>
             <div class="indexlist" v-loading="loading" style="min-height: 300px;">
                 <el-row :gutter="10">
                     <!-- 0 离线   1故障   2空闲   3充电   4已插枪 -->
@@ -466,6 +470,24 @@ export default {
 <style lang="scss" scoped>
 .content {
     width: 100%;
+}
+.nopagebox{
+    width: 100%;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    img{
+        width: 100px;
+        height: 100px;
+    }
+    span{
+        font-weight: 500;
+        font-size: 14px;
+        color: #999999;
+        margin-top: 10px;
+    }
 }
 .charlist{
     width: 100%;

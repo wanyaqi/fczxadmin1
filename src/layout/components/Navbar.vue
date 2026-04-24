@@ -36,7 +36,7 @@
         <div class="avatar-wrapper">
           <!-- <img :src="avatar" class="user-avatar"> -->
           <!-- <span class="user-nickname"> {{ nickName }} </span> -->
-          <span class="user-nickname">{{ userdatainfo.name }} </span>
+          <span class="user-nickname">{{ userdatainfo?userdatainfo.name:'-' }} </span>
         </div>
         <el-dropdown-menu slot="dropdown">
           <!-- <router-link to="/user/profile"> -->
@@ -45,25 +45,25 @@
             <div class="openuser">
               <img :src="avatar" class="user-avatar">
               <div>
-                <span>{{userdatainfo.name}}</span>
-                <span>ID:{{userdatainfo.merchantId}}</span>
+                <span>{{userdatainfo?userdatainfo.name:'-'}}</span>
+                <span>ID:{{userdatainfo?userdatainfo.merchantId:'-'}}</span>
               </div>
             </div>
           <!-- </router-link> -->
           <div class="frbox">
             <span>官方账号</span>
-            <span>{{userdatainfo.phone}}</span>
+            <span>{{userdatainfo?userdatainfo.phone:'-'}}</span>
             <span class="t1">主账号</span>
           </div>
           <div class="companyinfo">
             <div class="t1">企业信息</div>
             <div class="t2">
               <span class="t3">法人(负责人)</span>
-              <span class="t4">{{userdatainfo.merchantInfo?userdatainfo.merchantInfo.legalName:''}}</span>
+              <span class="t4">{{userdatainfo?userdatainfo.merchantInfo?userdatainfo.merchantInfo.legalName:'':'-'}}</span>
             </div>
             <div class="t2">
               <span class="t3">身份证/组织机构代码</span>
-              <span class="t4">{{userdatainfo.merchantInfo?userdatainfo.merchantInfo.creditCode:''}}</span>
+              <span class="t4">{{userdatainfo?userdatainfo.merchantInfo?userdatainfo.merchantInfo.creditCode:'':'-'}}</span>
             </div>
           </div>
           <!-- <el-dropdown-item @click.native="setLayout" v-if="setting">

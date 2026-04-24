@@ -7,8 +7,8 @@
                     <span>{{ scope.row.settlementTime?parseTime(scope.row.settlementTime):'-' }}</span>
                 </template>
             </el-table-column>
-            <el-table-column prop="businessOrderSn" label="订单单号" width="220"> </el-table-column>
-            <el-table-column prop="businessOrderSn" label="支付方式">
+            <el-table-column prop="chargeOrderSn" label="订单单号" width="220"> </el-table-column>
+            <el-table-column prop="payMode" label="支付方式">
                 <template slot-scope="scope">
                     <dict-tag :options="dict.type.pay_mode" :value="scope.row.payMode"/>
                 </template> 
@@ -52,7 +52,7 @@
             <el-table-column label="运营商应收" align="center">
                 <el-table-column prop="merchantReceivableAmount" label="应收金额" width="80"> 
                 </el-table-column>
-                <el-table-column prop="merchantReceivableElectricitvAmount" label="应收电费" width="80"> </el-table-column>
+                <el-table-column prop="merchantReceivableElectricityAmount" label="应收电费" width="80"> </el-table-column>
                 <el-table-column prop="merchantReceivableServiceAmount" label="应收服务费" width="100"> </el-table-column>
             </el-table-column>
             <!-- <el-table-column prop="stationName" label="充电场站" width="220"> </el-table-column> -->
@@ -86,9 +86,9 @@
                 </el-table-column>
                 <el-table-column prop="settlementCostServiceAmount" label="实收服务费" width="100"> 
                 </el-table-column>
-                <el-table-column prop="settlementChargeAmount" label="实收金额" width="80"> 
+                <el-table-column prop="settlementTotalPrice" label="实收金额" width="80"> 
                     <template slot-scope="scope">
-                        <span style="color: #F56D1C;">{{ scope.row.settlementChargeAmount }}</span>
+                        <span style="color: #F56D1C;">{{ scope.row.settlementTotalPrice }}</span>
                     </template>
                 </el-table-column>
             </el-table-column>

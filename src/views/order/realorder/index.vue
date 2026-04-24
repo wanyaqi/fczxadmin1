@@ -2,11 +2,55 @@
     <div class="content">
         <div class="topflextitle">
             <div class="titlename">实时订单</div>
-            <div class="sybox">
-                <img src="../../../assets/images/syicon.png" alt="">
-                <span>使用指南</span>
+        </div>     
+        <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
+        <div class="topflextitle" style="display: block;height: auto;padding-bottom: 20px;">
+            <div class="titlename">数据概览</div>
+            <div>
+                <el-row :gutter="10">
+                    <el-col :span="6">
+                        <div class="datastyle">
+                            <span class="t1">成交订单数（个）</span>
+                            <span class="t2">8888</span>
+                            <div class="t3">
+                                <span>较昨日</span>
+                                <span class="t4">持平</span>
+                            </div>
+                        </div>
+                    </el-col>
+                    <el-col :span="6">
+                        <div class="datastyle">
+                            <span class="t1">充电电量（度）</span>
+                            <span class="t2">8888</span>
+                            <div class="t3">
+                                <span>较昨日</span>
+                                <span class="t4">+2.5%</span>
+                            </div>
+                        </div>
+                    </el-col>
+                    <el-col :span="6">
+                        <div class="datastyle">
+                            <span class="t1">营收（元）</span>
+                            <span class="t2">8888</span>
+                            <div class="t3">
+                                <span>较昨日</span>
+                                <span class="t4">-53.5%</span>
+                            </div>
+                        </div>
+                    </el-col>
+                    <el-col :span="6">
+                        <div class="datastyle">
+                            <span class="t1">异常订单数（个）</span>
+                            <span class="t2" style="color: #FE0000;">8</span>
+                            <div class="t3">
+                                <span>较昨日</span>
+                                <span class="t4">-53.5%</span>
+                            </div>
+                        </div>
+                    </el-col>
+                </el-row>
             </div>
-        </div>        
+        </div>     
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding: 20px;background-color: #ffffff;box-sizing: border-box;padding-bottom: 0px;">
             <el-row :gutter="10">
@@ -306,6 +350,31 @@ export default {
 .content {
 
     width: 100%;
+}
+.datastyle{
+    border: 1px solid #D4D9D7;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    .t1{
+        display: block;
+        font-size: 14px;
+color: #333333;
+    }
+    .t2{
+        font-weight: 500;
+        display: block;
+        margin-top: 10px;
+font-size: 24px;
+color: #333333;
+    }
+    .t3{
+        font-weight: 500;
+font-size: 12px;
+color: #7E7E7E;
+.t4{
+    margin-left: 5px;
+}
+    }
 }
 .topmenu .el-col-5{
 	width: 20%;
