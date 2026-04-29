@@ -19,8 +19,8 @@
           <span class="name">APP</span>
         </div>
         <div class="usernum">
-          <span>APP用户：<b style="color: #F56D1C;">{{ homeData.yesterdayChargeAccountNumber || 3000}}</b>人</span>
-          <span>小程序用户：<b style="color: #F56D1C;">{{ homeData.yesterdayTotalAccountNumber || 4564}}</b>人</span>
+          <span>APP用户：<b style="color: #F56D1C;">{{ usercount.appCount || 0}}</b>人</span>
+          <span>小程序用户：<b style="color: #F56D1C;">{{ usercount.wechatCount || 0}}</b>人</span>
         </div>
       </div>
     </div>
@@ -51,11 +51,13 @@
 
 <script>
 import * as echarts from "echarts";
+import { patronsource} from "@/api/order/index"
 export default {
   data() {
     return {
       myChart: {},
       myChart1: {},
+      usercount:{},
       pieName: [],
       myChartStyle: { float: "left", width: "200px", height: "200px" } //图表样式
     };
@@ -66,12 +68,18 @@ export default {
     }
   },
   mounted() {
-    
-    
-      this.initEcharts();
+    this.patronsexFun();
   },
   methods: {
-    initEcharts() {
+    patronsexFun(){
+      patronsource().then(response => {
+        console.log('response.dataresponse.dataresponse.data')
+        this.usercount = response.data
+        console.log(response.data)
+        this.initEcharts(response.data)
+      })
+    },
+    initEcharts(e) {
       let that = this
       let ecdata={}
       console.log(ecdata)
@@ -87,7 +95,7 @@ export default {
         },
         series: [
           {
-            name: '充电用户',
+            name: '占比总和',
             type: 'pie',
             radius: ['50%', '80%'],
             avoidLabelOverlap: false,
@@ -111,8 +119,8 @@ export default {
               show: false
             },
             data: [
-              { value: ecdata.yesterdayMinAccountNumber||300, name: '小程序用户' },
-              { value: ecdata.yesterdayAppAccountNumber||500, name: 'APP用户' }
+              { value: e.wechatCount|0, name: '小程序用户' },
+              { value: e.appCount||0, name: 'APP用户' }
             ]
           }
         ]

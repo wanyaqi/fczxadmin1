@@ -19,6 +19,8 @@ import './permission' // permission control
 import { getDicts } from "@/api/system/dict/data"
 import { getConfigKey } from "@/api/system/config"
 import { parseTime, resetForm, addDateRange, selectDictLabel, selectDictLabels, handleTree } from "@/utils/ruoyi"
+import Amap from '@/components/AMap'
+ 
 // 分页组件
 import Pagination from "@/components/Pagination"
 // 自定义表格工具组件
@@ -55,7 +57,7 @@ Vue.component('Editor', Editor)
 Vue.component('FileUpload', FileUpload)
 Vue.component('ImageUpload', ImageUpload)
 Vue.component('ImagePreview', ImagePreview)
-
+Vue.component('Amap', Amap)
 Vue.use(directive)
 Vue.use(plugins)
 DictData.install()

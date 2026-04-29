@@ -2,7 +2,7 @@
     <div class="content">
         <div class="topflextitle">
             <div class="titlename" style="margin-right: auto;">商户用户</div>
-            <el-button type="primary" size="small">新增商户</el-button>
+            <el-button type="primary" size="small" @click="adduser">新增商户</el-button>
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
         <div style="padding:18px 20px;background-color: #ffffff;box-sizing: border-box;">
@@ -61,7 +61,7 @@
                     <div class="filtratebox">
                         <el-button type="primary" size="small" @click="sendtime">查询</el-button>
                 <el-button size="small" @click="reshdata">重置</el-button>
-                        <el-button size="small" @click="exportfun">导出订单</el-button>
+                        <el-button size="small" @click="exportfun">导出列表</el-button>
                     </div>
                 </el-col>
             </el-row>
@@ -211,6 +211,10 @@ export default {
             this.download('/statistics/hourStatistics/export', {
                 ...this.queryParams
             }, `小时统计_${new Date().getTime()}.xlsx`)
+        },
+        adduser(){
+            
+            this.$router.push({ path: "/platformusers/add-commercial/add"});
         },
         reshdata(){
             this.queryParams = {

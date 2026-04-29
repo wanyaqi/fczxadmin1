@@ -63,7 +63,7 @@
             <el-table-column fixed="right" label="详情" width="160">
                 <template >
                     <el-button type="text" size="small">编辑</el-button>
-                    <el-button type="text" size="small">查看详情</el-button>
+                    <el-button type="text" size="small" @click="todetail">查看详情</el-button>
                     <el-popconfirm
                         confirm-button-text='确定'
                         cancel-button-text='取消'
@@ -115,8 +115,10 @@ export default {
         },100)
        
     },
-    methods: {
-        
+    methods: {  
+        todetail(){
+            this.$router.push({ path: "/platformusers/user-commercial/detail/"+20});
+        },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};
         

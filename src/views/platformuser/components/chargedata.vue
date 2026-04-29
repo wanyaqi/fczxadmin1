@@ -3,26 +3,20 @@
         <div class="topbox" v-if="type != 1">
             <!-- {{ homeData }} -->
             <span class="title">用户数据</span>
-            <span class="time">{{homeData.currentTime}}</span>
+            <span class="time">{{homeData.currentTime||'-'}}</span>
             <img class="resh" src="../../../assets/images/refresh.png" alt="" @click="reshTime()">
         </div>
         <div class="chargeName">
             <span class="t1">平台用户总数</span>
-            <span class="t2">6539度</span>
+            <span class="t2">{{homeData.totalCount}}</span>
         </div>
         <div style="padding-left: 20px;">
             <el-row :gutter="20">
                 <el-col :span="6">
                     <div class="listbox">
                         <span class="title">普通用户</span>
-                        <div class="pricebox" @mouseenter="show1 = true" @mouseleave="show1 = false">
-                            <span class="t1">6406</span>
-                            <img src="../../../assets/images/gjicon.png" alt="">
-                            <span class="t2">构成</span>
-                            <div class="echbox" v-show="show1">
-                                <span class="title">用户支付金额构成</span>
-                                <div class="echart" id="mychart3" :style="myChartStyle"></div>
-                            </div>
+                        <div class="pricebox">
+                            <span class="t1">{{homeData.regularCount}}</span>
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
@@ -36,11 +30,11 @@
                     <div class="listbox">
                         <span class="title">星级用户</span>
                         <div class="pricebox" @mouseenter="show2 = true" @mouseleave="show2 = false">
-                            <span class="t1">{{homeData.chargeOrderCount || 200}}</span>
+                            <span class="t1">{{homeData.starCount}}</span>
                             <img src="../../../assets/images/gjicon.png" alt="">
                             <span class="t2">构成</span>
                             <div class="echbox" v-show="show2">
-                                <span class="title">成交订单数构成</span>
+                                <span class="title">星级用户构成</span>
                                 <div class="echart" id="mychart4" :style="myChartStyle"></div>
                             </div>
                         </div>
@@ -60,7 +54,7 @@
                     <div class="listbox">
                         <span class="title">机构用户</span>
                         <div class="pricebox">
-                            <span class="t1">{{ homeData.averagePrice || 200 }}</span>
+                            <span class="t1">{{ homeData.institutionCount }}</span>
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
@@ -76,15 +70,17 @@
                 <el-col :span="6">
                     <div class="listbox">
                         <span class="title">商户用户</span>
-                        <div class="pricebox">
+                        <div class="pricebox" @mouseenter="show1 = true" @mouseleave="show1 = false">
                             <!-- <span class="t1">{{ homeData.profitSharingRate *100 }}%</span> -->
-                            <span class="t1">600</span>
+                            <span class="t1">{{homeData.vendorCount}}</span>
+                            <img src="../../../assets/images/gjicon.png" alt="">
+                            <span class="t2">构成</span>
+                            <div class="echbox" v-show="show1">
+                                <span class="title">商户用户构成</span>
+                                <div class="echart" id="mychart3" :style="myChartStyle"></div>
+                            </div>
                         </div>
                         <div class="trendbox">
-                            <span class="t1">分润方式</span>
-                            <span class="t2" style="color: #F56D1C;margin-left: 10px;">无</span>
-                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span>
-                            <span class="t4" v-else>+ {{ item.trendnum }}%</span> -->
                         </div>
                     </div>
                 </el-col>
@@ -92,7 +88,7 @@
                     <div class="listbox">
                         <span class="title">联盟用户</span>
                         <div class="pricebox">
-                            <span class="t1">{{ homeData.electricityPrice  || 200}}</span>
+                            <span class="t1">{{homeData.unionCount}}</span>
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
@@ -106,7 +102,7 @@
                     <div class="listbox">
                         <span class="title">达人用户</span>
                         <div class="pricebox">
-                            <span class="t1">{{ homeData.servicePrice || 200}}</span>
+                            <span class="t1">{{homeData.talentCount}}</span>
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>

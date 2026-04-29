@@ -205,6 +205,48 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/platformusers/user-commercial',
+    component: Layout,
+    hidden: true,// 权限必须放这，
+    permissions: ['platformuser:userlist:user'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/platformuser/detail/commercial'),
+        name: 'Data',
+        meta: { title: '商户详情',activeMenu: '/platformusers/commercial' }
+      }
+    ]
+  },
+  {
+    path: '/platformusers/user-organization',
+    component: Layout,
+    hidden: true,// 权限必须放这，
+    permissions: ['platformuser:userlist:user'],
+    children: [
+      {
+        path: 'detail/:id(\\d+)',
+        component: () => import('@/views/platformuser/detail/organization'),
+        name: 'Data',
+        meta: { title: '机构详情',activeMenu: '/platformusers/organization' }
+      }
+    ]
+  },
+  {
+    path: '/platformusers/add-commercial',
+    component: Layout,
+    hidden: true,
+    permissions: ['platformuser:userlist:user'],
+    children: [
+      {
+        path: 'add',
+        component: () => import('@/views/platformuser/detail/addcommercial'),
+        name: 'AddCommercial',
+        meta: { title: '添加商户', }
+      }
+    ]
+  },
+  {
     path: '/charging/price',
     component: Layout,
     hidden: true,

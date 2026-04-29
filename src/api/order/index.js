@@ -576,4 +576,55 @@ export function profitstatistics(data) {
     params: data
   })
 }
+//用户接口
+//用户列表
+export function patronlist(data) {
+  return request({
+    url: '/patron/list',
+    method: 'get',
+    params: data
+  })
+}
+//首页用户总览信息
+export function patronstatistics(data) {
+  return request({
+    url: '/patron/statistics',
+    method: 'get',
+    params: data
+  })
+}
+//首页用户性别
+export function patronsex(data) {
+  return request({
+    url: '/patron/sex-statistics',
+    method: 'get',
+    params: data
+  })
+}
+//首页用户年龄
+export function patronage(data) {
+  return request({
+    url: '/patron/age-group-statistics',
+    method: 'get',
+    params: data
+  })
+}
+//首页用户占比
+export function patronsource(data) {
+  return request({
+    url: '/patron/source-statistics',
+    method: 'get',
+    params: data
+  })
+}
+//首页用户系统
+export function patronsystem(data) {
+  return request({
+    url: '/patron/system-source-statistics',
+    method: 'get',
+    params: data
+  })
+}
+
+
 

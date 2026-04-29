@@ -2,10 +2,10 @@
   <div class="app-container home">
     <el-row :gutter="10">
       <el-col :xs="24" :sm="24" :md="24" :lg="16">
-        <chargedata :homeData="homeindex" @getdateFun="getdateFun" ref="chargedata"></chargedata>
+        <chargedata :homeData="homeuserData" @getdateFun="getdateFun" ref="chargedata"></chargedata>
       </el-col>
       <el-col :xs="24" :sm="24" :md="24" :lg="8">
-        <chargeechart :homeData="homeindex" ref="chargeechart"></chargeechart>
+        <chargeechart :homeData="homeuserData" ref="chargeechart"></chargeechart>
       </el-col>
     </el-row>
     <el-row :gutter="10">
@@ -29,7 +29,7 @@
           </div>
         </div>
       </el-col>
-      <el-col :xs="24" :sm="24" :md="14" :lg="12">
+      <el-col :xs="24" :sm="24" :md="16" :lg="12">
         <div class="boxlist" style="height: auto;">
           <div class="titleboxlist">
             <span class="t1">年龄分布</span>
@@ -52,12 +52,17 @@
               <strong class="t3">占比</strong>
             </div>
             <div class="listscoll">
-              <div class="listboxinfo" v-for="(item, index) in sortlist" :key="index">
-                <span class="t4">{{ index + 1 }}</span>
-                <span class="t1">{{ item.chargingMethod }}</span>
-                <span class="t2">{{ item.quantity > 1000 ? (item.quantity / 1000).toFixed(2) + 'K' :
-                  item.quantity }}</span>
-                <span class="t3">{{ item.proportion }}%</span>
+              <div class="listboxinfo">
+                <span class="t4">1</span>
+                <span class="t1">安卓</span>
+                <span class="t2">{{ systemList.androidCount }}</span>
+                <span class="t3">{{ (systemList.androidCount/(systemList.iosCount+systemList.androidCount)*100).toFixed(2) }}%</span>
+              </div>
+              <div class="listboxinfo">
+                <span class="t4">2</span>
+                <span class="t1">苹果</span>
+                <span class="t2">{{ systemList.iosCount }}</span>
+                <span class="t3">{{ (systemList.iosCount/(systemList.iosCount+systemList.androidCount)*100).toFixed(2) }}%</span>
               </div>
             </div>
           </div>
@@ -79,7 +84,7 @@
 
 <script>
 
-import { home_index, stationList, monthchannel, monthchannelsort } from "@/api/order/index"
+import { patronstatistics, stationList, monthchannel, monthchannelsort,patronsex,patronage,patronsystem } from "@/api/order/index"
 import chargedata from '../components/chargedata'
 import chargeechart from '../components/chargeechart'
 import * as echarts from "echarts";
@@ -91,7 +96,12 @@ export default {
   },
   data() {
     return {
+      systemList:{
+        iosCount:0,
+        androidCount:0
+      },
       checkList: ['全部电站'],
+      homeuserData:{},
       isIndeterminate: true,
       myChart: {},
       myChart1: {},
@@ -124,27 +134,33 @@ export default {
     }
   },
   mounted() {
-    this.getstationList()
     this.getmonthchannel()
-    // this.gethome_index()
+    this.gethome_index()
+    this.patronsexFun()
   },
   methods: {
     goTarget(href) {
       window.open(href, "_blank")
     },
-    //不同时间段
-    getdateFun(e) {
-      if (e) {
-        this.queryParams.timeType = e
-      }
-      this.gethome_index()
-    },
-
     tomonitoring() {
       this.$router.push({ path: "/charging/monitoring" });
     },
     tosettleaccounts() {
       this.$router.push({ path: "/finance/overview", query: { showview: 1, } });
+    },
+    patronsexFun(){
+      patronsex().then(response => {
+        console.log(response.data)
+        this.initEcharts1(response.data.maleCount,response.data.femaleCount,response.data.unknownCount)
+      })
+      patronage().then(response => {
+        console.log(response.data)
+        this.initEcharts2(response.data)
+      })
+      patronsystem().then(response => {
+        console.log(response.data)
+        this.systemList = response.data
+      })
     },
     getmonthchannel() {
 
@@ -181,8 +197,7 @@ export default {
 
         // this.queecdate = response.data.quantity
         this.initEcharts()
-        this.initEcharts1()
-        this.initEcharts2()
+        // this.initEcharts2()
       })
       this.sortlist=[{
         chargingMethod: '苹果',
@@ -200,49 +215,23 @@ export default {
         proportion: 30
       }]
     },
+    getdateFun() {
+      
+    },
     gethome_index() {
       let that = this
-      if (this.checkAll) {
-        this.queryParams.stationId = null
-      } else {
-        this.queryParams.stationId = this.checkedCities.join(',')
-      }
-      // home_index(this.queryParams).then(response => {
-      //   this.homeindex = response.data
-      //   // console.log()
-      //   this.$refs.chargeechart.initEcharts(response.data)
-      //   this.$refs.chargedata.initEcharts(response.data)
-      //   this.$refs.chargedata.initEcharts1(response.data)
-      //   // console.log(this.homeindex)
-      //   this.tableData = response.data.stationRankingList
-      // })
-    },
-    //获取电站列表
-    getstationList() {
-      let that = this
-      stationList().then(response => {
-
-        that.cities = response.rows
-        this.handleCheckAllChange(true)
+      patronstatistics(this.queryParams).then(response => {
+        // this.homeindex = response.data
+        this.homeuserData = response.data
+        this.homeuserData.currentTime=this.parseTime(new Date())
+        // console.log()
+        // this.$refs.chargeechart.initEcharts(response.data)
+        // this.$refs.chargedata.initEcharts(response.data)
+        // this.$refs.chargedata.initEcharts1(response.data)
+        // // console.log(this.homeindex)
+        // this.tableData = response.data.stationRankingList
       })
     },
-    handleCheckAllChange(val) {
-
-      let list = this.cities.map(item => {
-        return item.stationId
-      })
-      this.checkedCities = val ? list : [];
-      this.isIndeterminate = false;
-      this.gethome_index()
-    },
-    handleCheckedCitiesChange(value) {
-      let checkedCount = value.length;
-      this.checkAll = checkedCount === this.cities.length;
-      this.isIndeterminate = checkedCount > 0 && checkedCount < this.cities.length;
-
-      this.gethome_index()
-    },
-
     initEcharts() {
       let that = this
       // 饼图
@@ -323,7 +312,7 @@ export default {
       });
     },
 
-    initEcharts1() {
+    initEcharts1(a,b,c) {
       let that = this
       // 饼图
       const option = {
@@ -360,7 +349,7 @@ export default {
 
         series: [
           {
-            name: '充电量',
+            name: '性别分布',
             type: 'pie',
             radius: ['40%', '60%'],
             // center: ['50%', '50%'],
@@ -385,9 +374,9 @@ export default {
               show: false
             },
             data: [
-              { value: 1048, name: '男' },
-              { value: 735, name: '女' },
-              { value: 580, name: '未知' }
+              { value: a, name: '男' },
+              { value: b, name: '女' },
+              { value: c, name: '未知' }
             ]
           }
         ]
@@ -401,7 +390,7 @@ export default {
       });
     },
 
-    initEcharts2() {
+    initEcharts2(e) {
       let that = this
       // 饼图
       const option = {
@@ -430,7 +419,7 @@ export default {
         },
         series: [
           {
-            data: [120, 200, 150, 80, 70, 130],
+            data: [e.under18Count||0, e.age18to23Count||0, e.age24to30Count||0, e.age31to40Count||0, e.age41to50Count||0, e.over50Count||0],
             type: 'bar',
             barMaxWidth: 40, // 柱图宽度
             label: {

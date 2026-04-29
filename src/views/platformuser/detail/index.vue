@@ -227,6 +227,9 @@ export default {
         },
         timeChange() {
 
+        },
+        getfinanceData(){
+            
         }
     }
 }

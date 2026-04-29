@@ -64,7 +64,7 @@
                 <!-- consumption -->
                 <template>
                     <el-button type="text" size="small">充值</el-button>
-                    <el-button type="text" size="small">查看详情</el-button>
+                    <el-button type="text" size="small" @click="todetail">查看详情</el-button>
                     <el-popconfirm
                         confirm-button-text='确定'
                         cancel-button-text='取消'
@@ -118,6 +118,9 @@ export default {
     },
     methods: {
         
+        todetail(){
+            this.$router.push({ path: "/platformusers/user-organization/detail/"+20});
+        },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};
         

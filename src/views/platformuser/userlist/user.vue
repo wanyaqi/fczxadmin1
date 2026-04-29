@@ -9,21 +9,21 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>登录账号</span>
-                        <el-input v-model="queryParams.user" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.user" class='el-input' placeholder="请输入" clearable>
                         </el-input>
                     </div>  
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>用户昵称</span>
-                        <el-input v-model="queryParams.nickName" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.nickname" class='el-input' placeholder="请输入" clearable>
                         </el-input>
                     </div>  
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>手机号码</span>
-                        <el-input v-model="queryParams.nickName" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.phone" class='el-input' placeholder="请输入" clearable>
                         </el-input>
                     </div>  
                 </el-col>
@@ -36,7 +36,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>用户头衔</span>
-                        <el-select v-model="queryParams.levelId1" placeholder="请选择" clearable>
+                        <el-select v-model="queryParams.type" placeholder="请选择" clearable>
                             <el-option v-for="dict in usertx" :key="dict.value"
                                 :label="dict.label" :value="dict.value" />
                         </el-select>
@@ -46,7 +46,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>用户星级</span>
-                        <el-select v-model="queryParams.levelId" placeholder="请选择" clearable>
+                        <el-select v-model="queryParams.level" placeholder="请选择" clearable>
                             <el-option v-for="dict in dict.type.user_level" :key="dict.value"
                                 :label="dict.label" :value="dict.value" />
                         </el-select>
@@ -55,14 +55,14 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>用户ID</span>
-                        <el-input v-model="queryParams.nickName" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.customerId" class='el-input' placeholder="请输入" clearable>
                         </el-input>
                     </div>  
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>首次来源</span>
-                        <el-select v-model="queryParams.levelId1" placeholder="请选择" clearable>
+                        <el-select v-model="queryParams.source" placeholder="请选择" clearable>
                             <el-option v-for="dict in userly" :key="dict.value"
                                 :label="dict.label" :value="dict.value" />
                         </el-select>
@@ -71,7 +71,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>系统属性</span>
-                        <el-select v-model="queryParams.levelId1" placeholder="请选择" clearable>
+                        <el-select v-model="queryParams.systemSource" placeholder="请选择" clearable>
                             <el-option v-for="dict in usersx" :key="dict.value"
                                 :label="dict.label" :value="dict.value" />
                         </el-select>
@@ -121,7 +121,7 @@
 </template>
 
 <script>
-import { stationList,statistics_hourStatistics } from "@/api/order/index"
+import { stationList,patronlist } from "@/api/order/index"
 import useritem from "../components/useritem";
 export default {
     name: 'period',
@@ -141,10 +141,18 @@ export default {
             input: '',
             loading:false,
             show3:false,
-            usertx:[{value:0,label:'先锋体验官'},{value:1,label:'答疑解惑小助手'},{value:2,label:'即刻行能源站长'}],
-            userly:[{value:0,label:'APP'},{value:1,label:'小程序'}],
-            usersx:[{value:0,label:'iOS'},{value:1,label:'Android'}],
+            usertx:[{value:0,label:'普通用户'},{value:1,label:'联盟'},{value:2,label:'达人'}],
+            userly:[{value:40002,label:'APP'},{value:40001,label:'小程序'}],
+            usersx:[{value:41001,label:'iOS'},{value:41002,label:'Android'}],
             queryParams: {
+                customerId:null,
+                nickname:null,
+                user:null,
+                level:null,
+                type:null,
+                source:null,
+                systemSource:null,
+                phone:null,
                 stationId:null,
                 endTime:null,
                 startTime:null,
@@ -171,6 +179,14 @@ export default {
         },
         reshdata(){
             this.queryParams = {
+                customerId:null,
+                nickname:null,
+                user:null,
+                level:null,
+                type:null,
+                source:null,
+                systemSource:null,
+                phone:null,
                 stationId:null,
                 endTime:null,
                 startTime:null,
@@ -189,7 +205,7 @@ export default {
         getstatistics(){
             this.loading = true
             let that = this
-            statistics_hourStatistics(this.queryParams).then(response => {
+            patronlist(this.queryParams).then(response => {
                 
                 that.tabledata=[]
                 
