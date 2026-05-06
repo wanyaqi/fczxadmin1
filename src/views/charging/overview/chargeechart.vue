@@ -6,35 +6,63 @@
     </div>
     <div class="usernumber">
       <span class="t1">商户数：</span>
-      <span class="t2">3</span>
+      <span class="t2">{{homeData.merchantCount}}</span>
     </div>
     <div class="chaernum">
 
       
-      <div class="chillist" v-for="item in 2" :key="item">
+      <div class="chillist">
         <div class="titlename">
           <span class="t1"></span>
-          <span class="t2">{{item==1?'直流':'交流'}}</span>
+          <span class="t2">交流</span>
         </div>
         <div class="liststyle">
           <div class="t1">
-            <span class="t2">3</span>
+            <span class="t2">{{homeData.zhiLiuList.chargingGunNumber}}</span>
             <span class="t3">充电中</span>
           </div>
           <div class="t1">
-            <span class="t2" style="text-align: center;">3</span>
+            <span class="t2" style="text-align: center;">{{homeData.zhiLiuList.idleGunNumber}}</span>
             <span class="t3" style="text-align: center;">空闲中</span>
           </div>
           <div class="t1">
-            <span class="t2" style="text-align: right;">3</span>
+            <span class="t2" style="text-align: right;">{{homeData.zhiLiuList.chaGunNumber}}</span>
             <span class="t3" style="text-align: right;">已插枪</span>
           </div>
           <div class="t1">
-            <span class="t2">3</span>
+            <span class="t2">{{homeData.zhiLiuList.offlineGunNumber}}</span>
             <span class="t3">离线中</span>
           </div>
           <div class="t1">
-            <span class="t2" style="text-align: center;">3</span>
+            <span class="t2" style="text-align: center;">{{homeData.zhiLiuList.faultGunNumber}}</span>
+            <span class="t3" style="text-align: center;">故障中</span>
+          </div>
+        </div>
+      </div>
+      <div class="chillist">
+        <div class="titlename">
+          <span class="t1"></span>
+          <span class="t2">直流</span>
+        </div>
+        <div class="liststyle">
+          <div class="t1">
+            <span class="t2">{{homeData.jiaoLiuList.chargingGunNumber}}</span>
+            <span class="t3">充电中</span>
+          </div>
+          <div class="t1">
+            <span class="t2" style="text-align: center;">{{homeData.jiaoLiuList.idleGunNumber}}</span>
+            <span class="t3" style="text-align: center;">空闲中</span>
+          </div>
+          <div class="t1">
+            <span class="t2" style="text-align: right;">{{homeData.jiaoLiuList.chaGunNumber}}</span>
+            <span class="t3" style="text-align: right;">已插枪</span>
+          </div>
+          <div class="t1">
+            <span class="t2">{{homeData.jiaoLiuList.offlineGunNumber}}</span>
+            <span class="t3">离线中</span>
+          </div>
+          <div class="t1">
+            <span class="t2" style="text-align: center;">{{homeData.jiaoLiuList.faultGunNumber}}</span>
             <span class="t3" style="text-align: center;">故障中</span>
           </div>
         </div>

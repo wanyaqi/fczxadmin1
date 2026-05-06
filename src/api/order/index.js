@@ -17,6 +17,14 @@ export function stationList(data) {
     params: data
   })
 }
+
+export function platformindex(data) {
+  return request({
+    url: '/platform/index',
+    method: 'post',
+    data: data
+  })
+}
 //抢列表
 
 export function gunList(data) {
@@ -621,6 +629,46 @@ export function patronsource(data) {
 export function patronsystem(data) {
   return request({
     url: '/patron/system-source-statistics',
+    method: 'get',
+    params: data
+  })
+}
+//查询会员等级数量
+export function patronlevelusers(data) {
+  return request({
+    url: '/patron/star-level-users',
+    method: 'get',
+    params: data
+  })
+}
+//查询机构列表
+export function tenantlist(data) {
+  return request({
+    url: '/tenant/list',
+    method: 'get',
+    params: data
+  })
+}
+//机构列表账户余额
+export function patronbalance(data) {
+  return request({
+    url: '/patron/institution-balance',
+    method: 'get',
+    params: data
+  })
+}
+//商户列表查询
+export function franchiselist(data) {
+  return request({
+    url: '/franchise/list',
+    method: 'get',
+    params: data
+  })
+}
+//统计商户数量
+export function franchiseview(data) {
+  return request({
+    url: '/franchise',
     method: 'get',
     params: data
   })

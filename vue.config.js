@@ -31,27 +31,37 @@ module.exports = {
   productionSourceMap: false,
   transpileDependencies: ['quill'],
   // webpack-dev-server 相关配置
-  // devServer: {
-  //   host: '0.0.0.0',
-  //   port: port,
-  //   open: true,
-  //   proxy: {
-  //     // detail: https://cli.vuejs.org/config/#devserver-proxy
-  //     [process.env.VUE_APP_BASE_API]: {
-  //       target: baseUrl,
-  //       changeOrigin: true,
-  //       pathRewrite: {
-  //         ['^' + process.env.VUE_APP_BASE_API]: ''
-  //       }
-  //     },
-  //     // springdoc proxy
-  //     '^/v3/api-docs/(.*)': {
-  //       target: baseUrl,
-  //       changeOrigin: true
-  //     }
-  //   },
-  //   disableHostCheck: true
-  // },
+  devServer: {
+    host: '0.0.0.0',
+    port: port,
+    open: true,
+    proxy: {
+      // detail: https://cli.vuejs.org/config/#devserver-proxy
+      // [process.env.VUE_APP_BASE_API]: {
+      //   target: baseUrl,
+      //   changeOrigin: true,
+      //   pathRewrite: {
+      //     ['^' + process.env.VUE_APP_BASE_API]: ''
+      //   }
+      // },
+      // 访问高德地图的API
+      '/gaodeMapAPI': {
+        target: 'https://restapi.amap.com',
+        changOrigin: true,
+        ws: true,  // 是否启用websockets
+        secure: true,
+        pathRewrite: {
+            '^/gaodeMapAPI': ''
+        }
+      },
+      // springdoc proxy
+      // '^/v3/api-docs/(.*)': {
+      //   target: baseUrl,
+      //   changeOrigin: true
+      // }
+    },
+    disableHostCheck: true
+  },
   css: {
     loaderOptions: {
       sass: {

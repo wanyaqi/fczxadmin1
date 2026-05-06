@@ -2,26 +2,26 @@
     <div class="content tablestyle" style="width: 100%;">
         <el-table  v-loading="loadingtype" :data.sync="tabledata" @sort-change="sortchange" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <!-- <el-table-column label="电站信息" min-width="260" prop="addtime"></el-table-column> -->
-            <el-table-column label="用户ID" width="70">
-                <template>
-                    <span>0001</span>
+            <el-table-column label="用户ID" width="70" prop="merchantId">
+            </el-table-column>
+            <el-table-column label="添加时间" min-width="180">
+                <template slot-scope="scope">
+                    <span>{{ scope.row.addtime?parseTime(scope.row.addtime):'-' }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="添加时间" width="160">
-                <template>
-                    <span>2026-04-20 10:09</span>
-                </template>
-            </el-table-column>
-            <el-table-column label="商户类型" width="100">
-                <template>
-                    <span style="color: #03BF8F;">电站</span>
+            <el-table-column label="商户类型" width="100" prop="type">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.type == 2" style="color: #F56D1C;">商城</span>
+                    <span v-else-if="scope.row.type == 3" style="color: #F56D1C;">租车</span>
+                    <span v-else style="color: #03BF8F;">电站</span>
                 </template>
             </el-table-column>
             <el-table-column label="商户名称" width="280">
-                <template>
+                <template slot-scope="scope">
                     <div  style="display: flex;">
-                    <span>乐聪（山西）智能科技有限公司</span>
-                    <span style="color: #F56D1C;margin-left: 10px;display: block;">加盟</span>
+                    <span>{{scope.row.name}}</span>
+                    <span v-if="scope.row.merchantType=='5100'" style="color: #03BF8F;margin-left: 10px;display: block;">自营</span>
+                    <span v-if="scope.row.merchantType=='5200'" style="color: #F56D1C;margin-left: 10px;display: block;">加盟</span>
                     </div>
                 </template>
             </el-table-column>
@@ -30,20 +30,11 @@
                     <span>0.00</span>
                 </template>
             </el-table-column>
-            <el-table-column label="登录账号" width="140">
-                <template>
-                    <span>15536101000</span>
-                </template>
+            <el-table-column label="登录账号" width="140" prop="phone">
             </el-table-column>
-            <el-table-column label="联系人" width="100">
-                <template>
-                    <span>霍凯泽</span>
-                </template>
+            <el-table-column label="联系人" width="100" prop="legalName">
             </el-table-column>
-            <el-table-column label="手机号码" width="140">
-                <template>
-                    <span>15234567521</span>
-                </template>
+            <el-table-column label="手机号码" width="140" prop="legalMobile">
             </el-table-column>
             <el-table-column label="电站数量" width="100">
                 <template>

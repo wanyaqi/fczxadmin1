@@ -19,7 +19,7 @@
       min-width="120">
     </el-table-column>
     <el-table-column
-      prop="chargeOrderDuration"
+      prop="chargeOrderDurationHour"
       label="充电时长（小时)"
       min-width="120">
     </el-table-column>

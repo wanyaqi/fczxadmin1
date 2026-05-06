@@ -46,14 +46,14 @@
                 <span class="t1">电站电量（度） </span>
                 <div class="t2">
                     <span class="t3">{{ pricedata.powerStatisticsTotal>10000?((pricedata.powerStatisticsTotal)/10000).toFixed(2):pricedata.powerStatisticsTotal }}</span>
-                    <strong class="t4">万</strong>
+                    <strong class="t4">{{ pricedata.powerStatisticsTotal>10000?'万度':'度' }}</strong>
                 </div>
             </div>
             <div class="listboxtitle">
                 <span class="t1">支付金额（元） </span>
                 <div class="t2">
                     <span class="t3">{{ pricedata.statisticsPrice>10000?((pricedata.statisticsPrice)/10000).toFixed(2):pricedata.statisticsPrice }}</span>
-                    <strong class="t4">万</strong>
+                    <strong class="t4">{{ pricedata.statisticsPrice>10000?'万元':'元' }}</strong>
                 </div>
             </div>
             <div class="listboxtitle">
@@ -373,6 +373,10 @@ export default {
                     that.loading = false
                     that.total = response.total
                     that.tabledata = response.rows
+                }else{
+                    that.tabledata=[]
+                    that.loading = false
+                    that.total = response.total
                 }
             })
             profitstatistics(this.queryParams).then(response => {

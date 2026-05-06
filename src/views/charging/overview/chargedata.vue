@@ -3,8 +3,8 @@
         <div class="topbox" v-if="type != 1">
             <!-- {{ homeData }} -->
             <span class="title">经营数据</span>
-            <span class="lable">7日蜂潮智行充电商家</span>
-            <span class="sort">{{homeData.rankNum||'-'}}名</span>
+            <!-- <span class="lable">7日蜂潮智行充电商家</span> -->
+            <!-- <span class="sort">{{homeData.rankNum||'-'}}名</span> -->
             <span class="time">{{homeData.currentTime}}</span>
             <img class="resh" src="../../../assets/images/refresh.png" alt="" @click="reshTime()">
             <div class="timeselect">
@@ -16,12 +16,12 @@
         <div class="namuberbox">
             <div class="t1">
                 <span class="t3">累计充电电量：</span>
-                <span class="t4">156460.00</span>
+                <span class="t4">{{ homeData.degreeTotal }}</span>
                 <span class="t3">度</span>
             </div>
             <div class="t2">
                 <span class="t3">累计订单金额：</span>
-                <span class="t4">156460.00</span>
+                <span class="t4">{{ homeData.amountTotal }}</span>
                 <span class="t3">元</span>
             </div>
         </div>
@@ -35,7 +35,7 @@
                     <div class="listbox">
                         <span class="title">充电电量</span>
                         <div class="pricebox">
-                            <span class="t1">{{homeData.degree||1157.85}}度</span>
+                            <span class="t1">{{homeData.degree}}度</span>
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
@@ -49,7 +49,7 @@
                     <div class="listbox">
                         <span class="title">用户支付金额</span>
                         <div class="pricebox" @mouseenter="show1 = true" @mouseleave="show1 = false">
-                            <span class="t1">{{homeData.payPrice||30000}}</span>
+                            <span class="t1">{{homeData.payPrice}}</span>
                             <img src="../../../assets/images/gjicon.png" alt="">
                             <span class="t2">构成</span>
                             <div class="echbox" v-show="show1">
@@ -69,7 +69,7 @@
                     <div class="listbox">
                         <span class="title">成交订单数</span>
                         <div class="pricebox" @mouseenter="show2 = true" @mouseleave="show2 = false">
-                            <span class="t1">{{homeData.chargeOrderCount||300}}</span>
+                            <span class="t1">{{homeData.chargeOrderCount}}</span>
                             <img src="../../../assets/images/gjicon.png" alt="">
                             <span class="t2">构成</span>
                             <div class="echbox" v-show="show2">
@@ -93,7 +93,7 @@
                     <div class="listbox">
                         <span class="title">平均客单价</span>
                         <div class="pricebox">
-                            <span class="t1">{{ homeData.averagePrice ||18.65}}</span>
+                            <span class="t1">{{ homeData.averagePrice }}</span>
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
@@ -107,7 +107,7 @@
                     <div class="listbox">
                         <span class="title">订单电费</span>
                         <div class="pricebox">
-                            <span class="t1">{{ homeData.electricityPrice ||562.66}}</span>
+                            <span class="t1">{{ homeData.electricityPrice }}</span>
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
@@ -121,7 +121,7 @@
                     <div class="listbox">
                         <span class="title">订单服务费</span>
                         <div class="pricebox">
-                            <span class="t1">{{ homeData.servicePrice ||800.63}}</span>
+                            <span class="t1">{{ homeData.servicePrice }}</span>
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
@@ -136,7 +136,7 @@
                         <span class="title">质保金余额（元）</span>
                         <div class="pricebox">
                             <!-- <span class="t1">{{ homeData.sharingPrice }}</span> -->
-                            <span class="t1">30000.00</span>
+                            <span class="t1">0.00</span>
                         </div>
                         
                     </div>
@@ -146,7 +146,7 @@
                         <span class="title">分润金额（元） </span>
                         <div class="pricebox">
                             <!-- <span class="t1">{{ homeData.sharingPrice }}</span> -->
-                            <span class="t1">0.00</span>
+                            <span class="t1">{{ homeData.sharingPrice }}</span>
                         </div>
                         
                     </div>
@@ -188,7 +188,7 @@ export default {
         // this.nextTick(() => {
         // },1000)
         // setTimeout(() => {
-            this.initEcharts()
+            // this.initEcharts()
         this.initEcharts1()
         // }, 2000);
     },
@@ -199,8 +199,8 @@ export default {
             }
             this.$emit('getdateFun', e)
         },
-        initEcharts() {
-            let ecdata = {}
+        initEcharts(ecdata) {
+            console.log('echarts', ecdata)
             // 饼图
                 let that  = this
             const option = {
@@ -240,10 +240,10 @@ export default {
                             }
                         },
                         data: [
-                            { value: ecdata.integerPayPrice||200, name: '米豆' },
-                            { value: ecdata.wechatPayPrice||300, name: '微信' },
-                            { value: ecdata.alipayPayPrice||400, name: '支付宝' },
-                            { value: ecdata.balancePayPrice||500, name: '余额' },
+                            { value: ecdata.integerPayPrice || 0, name: '米豆' },
+                            { value: ecdata.wechatPayPrice|| 0, name: '微信' },
+                            { value: ecdata.alipayPayPrice|| 0, name: '支付宝' },
+                            { value: ecdata.balancePayPrice|| 0, name: '余额' },
                         ],
                         emphasis: {
                             itemStyle: {
@@ -264,8 +264,7 @@ export default {
             // });
         },
 
-        initEcharts1() {
-            let ecdata = {}
+        initEcharts1(ecdata) {
             let that  = this
             // 饼图
             const option = {
@@ -304,9 +303,9 @@ export default {
                             }
                         },
                         data: [
-                            { value: ecdata.appChargeOrderCount || 100, name: 'APP' },
-                            { value: ecdata.minChargeOrderCount|| 200, name: '小程序' },
-                            { value: ecdata.thirdChargeOrderCount|| 300, name: '三方平台' },
+                            { value: ecdata.appChargeOrderCount || 0, name: 'APP' },
+                            { value: ecdata.minChargeOrderCount|| 0, name: '小程序' },
+                            { value: ecdata.thirdChargeOrderCount|| 0, name: '三方平台' },
                         ],
                         emphasis: {
                             itemStyle: {
@@ -468,7 +467,7 @@ padding-right: 5px;
         align-items: center;
         margin-top: 10px;
         position: relative;
-
+        height: 35px;
         .t1 {
             font-size: 24px;
             color: #333333;

@@ -20,9 +20,8 @@
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
-                            <span class="t2" v-if="homeData.compareYesterdayPayPrice==0||homeData.compareYesterdayPayPrice==null">持平</span>
-                            <span class="t3" v-else-if="homeData.compareYesterdayPayPrice<1">-{{(homeData.compareYesterdayPayPrice*100).toFixed(2)}}%</span>
-                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayPayPrice*100).toFixed(2) }}%</span>
+                            <span class="t4" v-if="homeData.regularIncrease>0">+ {{ homeData.regularIncrease }}</span>
+                            <span class="t2" v-else>持平</span>
                         </div>
                     </div>
                 </el-col>
@@ -40,13 +39,8 @@
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
-                            <!-- <span class="t2">持平</span> -->
-                            <!-- <span class="t3" v-if="item.trendnum < 0">{{ item.trendnum }}%</span> -->
-                            <!-- <span class="t4">+ 120%</span> -->
-                            
-                            <span class="t2" v-if="homeData.compareYesterdayChargeOrderCount==0||homeData.compareYesterdayChargeOrderCount==null">持平</span>
-                            <span class="t3" v-else-if="homeData.compareYesterdayChargeOrderCount<1">-{{(homeData.compareYesterdayChargeOrderCount*100).toFixed(2)}}%</span>
-                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayChargeOrderCount*100).toFixed(2) }}%</span>
+                            <span class="t4" v-if="homeData.starIncrease>0">+ {{ homeData.starIncrease }}</span>
+                            <span class="t2" v-else>持平</span>
                         </div>
                     </div>
                 </el-col>
@@ -57,12 +51,11 @@
                             <span class="t1">{{ homeData.institutionCount }}</span>
                         </div>
                         <div class="trendbox">
-                            <span class="t1">较昨日</span>
-                            <span class="t2" v-if="homeData.compareYesterdayAveragePrice==0||homeData.compareYesterdayAveragePrice==null">持平</span>
-                            <span class="t3" v-else-if="homeData.compareYesterdayAveragePrice<1">-{{(homeData.compareYesterdayAveragePrice*100).toFixed(2)}}%</span>
-                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayAveragePrice*100).toFixed(2) }}%</span>
+                            <span class="t1">成员总数 30</span>
+                            <!-- <span class="t4" v-if="homeData.institutionIncrease>0">+ {{ homeData.institutionIncrease }}</span>
+                            <span class="t2" v-else>持平</span> -->
                         </div>
-                        <div class="lablebox">成员总数 30</div>
+                        <!-- <div class="lablebox">成员总数 30</div> -->
                     </div>
                 </el-col>
                 
@@ -81,6 +74,9 @@
                             </div>
                         </div>
                         <div class="trendbox">
+                            <!-- <span class="t1">较昨日</span>
+                            <span class="t4" v-if="homeData.vendorIncrease>0">+ {{ homeData.vendorIncrease }}</span>
+                            <span class="t2" v-else>持平</span> -->
                         </div>
                     </div>
                 </el-col>
@@ -90,11 +86,11 @@
                         <div class="pricebox">
                             <span class="t1">{{homeData.unionCount}}</span>
                         </div>
+                        
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
-                            <span class="t2" v-if="homeData.compareElectricityPrice==0||homeData.compareElectricityPrice==null">持平</span>
-                            <span class="t3" v-else-if="homeData.compareElectricityPrice<1">-{{(homeData.compareElectricityPrice*100).toFixed(2)}}%</span>
-                            <span class="t4" v-else>+ {{ (homeData.compareElectricityPrice*100).toFixed(2) }}%</span>
+                            <span class="t4" v-if="homeData.unionIncrease>0">+ {{ homeData.unionIncrease }}</span>
+                            <span class="t2" v-else>持平</span>
                         </div>
                     </div>
                 </el-col>
@@ -106,9 +102,8 @@
                         </div>
                         <div class="trendbox">
                             <span class="t1">较昨日</span>
-                            <span class="t2" v-if="homeData.compareYesterdayServicePrice==0||homeData.compareYesterdayServicePrice==null">持平</span>
-                            <span class="t3" v-else-if="homeData.compareYesterdayServicePrice<1">-{{(homeData.compareYesterdayServicePrice*100).toFixed(2)}}%</span>
-                            <span class="t4" v-else>+ {{ (homeData.compareYesterdayServicePrice*100).toFixed(2) }}%</span>
+                            <span class="t4" v-if="homeData.talentIncrease>0">+ {{ homeData.talentIncrease }}</span>
+                            <span class="t2" v-else>持平</span>
                         </div>
                     </div>
                 </el-col>                

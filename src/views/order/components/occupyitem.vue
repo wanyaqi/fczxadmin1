@@ -7,7 +7,7 @@
                     <div v-if="scope.row.showLabel" style="height: 155px;"></div>
                 </template>
             </el-table-column>
-            <el-table-column label="占位信息">
+            <el-table-column label="占位信息" min-width="160">
                 <template slot-scope="scope">
                     <span>{{scope.row.gunName}}</span>
                     <div v-if="scope.row.showLabel" style="height: 155px;"></div>

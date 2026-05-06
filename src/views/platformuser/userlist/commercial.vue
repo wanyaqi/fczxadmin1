@@ -164,7 +164,7 @@
 </template>
 
 <script>
-import { stationList,statistics_hourStatistics } from "@/api/order/index"
+import { stationList,franchiselist,franchiseview } from "@/api/order/index"
 import commercialitem from "../components/commercialitem";
 export default {
     name: 'period',
@@ -236,7 +236,7 @@ export default {
         getstatistics(){
             this.loading = true
             let that = this
-            statistics_hourStatistics(this.queryParams).then(response => {
+            franchiselist(this.queryParams).then(response => {
                 
                 that.tabledata=[]
                 
@@ -244,6 +244,9 @@ export default {
                 that.total = response.total
                 that.totalPrice = response.totalPrice
                 that.tabledata = response.rows
+            })
+            franchiseview(this.queryParams).then(response => {
+                // this.overviewdata.
             })
         },
         paytimefun(val){

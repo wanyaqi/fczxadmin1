@@ -2,62 +2,66 @@
     <div class="content tablestyle" style="width: 100%;">
         <el-table  v-loading="loadingtype" :data.sync="tabledata" @sort-change="sortchange" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <!-- <el-table-column label="电站信息" min-width="260" prop="addtime"></el-table-column> -->
-            <el-table-column label="机构ID" width="70">
-                <template>
-                    <span>0001</span>
+            <el-table-column label="机构ID" min-width="70" prop="companyId">
+              
+            </el-table-column>
+            <el-table-column label="添加时间" min-width="170">
+                <template slot-scope="scope">
+                    <span>{{ scope.row.addtime?parseTime(scope.row.addtime):'-' }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="添加时间" width="160">
-                <template>
-                    <span>2026-04-20 10:09</span>
-                </template>
-            </el-table-column>
-            <el-table-column label="机构名称" width="280">
-                <template>
+            <el-table-column label="机构名称" min-width="280">
+                <template slot-scope="scope">
                     <div  style="display: flex;">
-                    <span>长治市春意浓商贸有限公司</span>
-                    <span style="color: #F56D1C;margin-left: 10px;display: block;">机构</span>
+                    <span>{{scope.row.name}}</span>
+                    <span style="color: #F56D1C;margin-left: 10px;display: block;" v-if="scope.row.type == 1">机构</span>
+                    <span style="color: #03BF8F;margin-left: 10px;display: block;" v-else>个人</span>
                     </div>
                 </template>
             </el-table-column>
             <el-table-column label="服务费折扣" width="120">
-                <template>
-                    <span>85 折</span>
+                <template slot-scope="scope">
+                    <span v-if="scope.row.serviceDiscount == 100">无折扣</span>
+                    <span v-else>{{scope.row.serviceDiscount}} 折</span>
                 </template>
             </el-table-column>
-            <el-table-column label="登录账号" width="140">
-                <template>
-                    <span>CYN001</span>
+            <el-table-column label="登录账号" min-width="140" prop="loginUser">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.loginUser">{{scope.row.loginUser}}</span>
+                    <span v-else>-</span>
+                </template>
+              
+            </el-table-column>
+            <el-table-column label="联系人" min-width="140" prop="contactName">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.contactName">{{scope.row.contactName}}</span>
+                    <span v-else>-</span>
                 </template>
             </el-table-column>
-            <el-table-column label="联系人" width="100">
-                <template>
-                    <span>张丹微</span>
+            <el-table-column label="手机号码" min-width="140" prop="loginPhone">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.loginPhone">{{scope.row.loginPhone}}</span>
+                    <span v-else>-</span>
                 </template>
             </el-table-column>
-            <el-table-column label="手机号码" width="140">
-                <template>
-                    <span>15234567521</span>
+            <el-table-column label="成员数量" min-width="100" prop="memberCount">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.memberCount">{{scope.row.memberCount}}</span>
+                    <span v-else>-</span>
                 </template>
             </el-table-column>
-            <el-table-column label="成员数量" width="100">
-                <template>
-                    <span>2</span>
+            <el-table-column label="余额(元)" min-width="100" prop="balance">
+            </el-table-column>
+            <el-table-column label="累积充值(元)" min-width="130" sortable="custom" prop="totalAccumulateBalance">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.totalAccumulateBalance">{{scope.row.totalAccumulateBalance}}</span>
+                    <span v-else>-</span>
                 </template>
             </el-table-column>
-            <el-table-column label="余额(元)" width="100">
-                <template>
-                    <span>200</span>
-                </template>
-            </el-table-column>
-            <el-table-column label="累积充值(元)" width="130" sortable="custom" prop="topup">
-                <template>
-                    <span>3000</span>
-                </template>
-            </el-table-column>
-            <el-table-column label="累积消费(元)" width="130" sortable="custom" prop="consumption">
-                <template>
-                    <span>3000</span>
+            <el-table-column label="累积消费(元)" min-width="130" sortable="custom" prop="totalAccumulateConsumption">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.totalAccumulateConsumption">{{scope.row.totalAccumulateConsumption}}</span>
+                    <span v-else>-</span>
                 </template>
             </el-table-column>
             <el-table-column fixed="right" label="详情" width="160">

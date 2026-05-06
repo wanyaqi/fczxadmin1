@@ -14,7 +14,7 @@
                             </el-tooltip></span>
                     </div>
                     <el-row :gutter="10">
-                        <el-col :xs="24" :sm="24" :md="24" :lg="8" style="border-right: 1px solid #f5f5f5;">
+                        <el-col :xs="24" :sm="24" :md="8" :lg="8" style="border-right: 1px solid #f5f5f5;">
                             <div>
                                 <div class="toplisttitle">
                                     <span class="t1">充电量</span>
@@ -26,7 +26,7 @@
                                 </div>
                             </div>
                         </el-col>
-                        <el-col :xs="24" :sm="24" :md="24" :lg="8" style="border-right: 1px solid #f5f5f5;">
+                        <el-col :xs="24" :sm="24" :md="8" :lg="8" style="border-right: 1px solid #f5f5f5;">
                             <div>
                                 <div class="toplisttitle">
                                     <span class="t1" style="padding-left: 10px">充电费-原价</span>
@@ -38,7 +38,7 @@
                                 </div>
                             </div>
                         </el-col>
-                        <el-col :xs="24" :sm="24" :md="24" :lg="8">
+                        <el-col :xs="24" :sm="24" :md="8" :lg="8">
                             <div>
                                 <div class="toplisttitle">
                                     <span class="t1" style="padding-left: 10px">充电费-折后</span>

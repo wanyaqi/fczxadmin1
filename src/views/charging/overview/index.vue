@@ -5,7 +5,7 @@
                   <el-col :span="6">
                       <div class="searchboxlist">
                           <span>商户名称</span>
-                          <el-select v-model="queryParams.stationId" placeholder="请选择" clearable  @change="getgunList()">
+                          <el-select v-model="queryParams.merchantId" placeholder="请选择" clearable  @change="getgunList()">
                               <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
                                   :value="item.stationId" />
                           </el-select>
@@ -14,8 +14,8 @@
                   <el-col :span="6">
                       <div class="searchboxlist">
                           <span>电站名称</span>
-                          <el-select v-model="queryParams.gunId" placeholder="请选择" clearable multiple>
-                              <el-option v-for="(item, index) in gunlist" :key="index" :label="item.name"
+                          <el-select v-model="queryParams.stationId" placeholder="请选择" clearable>
+                              <el-option v-for="(item, index) in cities" :key="index" :label="item.name"
                                   :value="item.gunId" />
                           </el-select>
                       </div>
@@ -62,14 +62,12 @@
                   <div class="toptitle">
                     <strong class="t1">渠道</strong>
                     <strong class="t2">电量/度</strong>
-                    <strong class="t3">占比</strong>
                   </div>
                   <div class="listscoll">
-                    <div class="listboxinfo" v-for="(item, index) in sortlist" :key="index">
+                    <div class="listboxinfo" v-for="(item, index) in homeindex.stationRankingList" :key="index">
                       <span class="t4">{{index+1}}</span>
-                      <span class="t1">{{ item.chargingMethod }}</span>
-                      <span class="t2">{{ item.quantity>1000 ? (item.quantity/1000).toFixed(2) + 'KW' : item.quantity}}</span>
-                      <span class="t3">{{ (item.proportion*100).toFixed(2) }}%</span>
+                      <span class="t1">{{ item.stationName }}</span>
+                      <span class="t2" style="margin-left: auto;">{{ item.totalDegree>1000 ? (item.totalDegree/1000).toFixed(2) + 'KW' : item.totalDegree|| 0}}</span>
                     </div>
                   </div>
                 </div>
@@ -104,15 +102,21 @@
          </div>
         </template>
         </el-table-column>
-          <el-table-column prop="stationName" label="商户名称" min-width="120"></el-table-column>
-          <el-table-column  prop="totalDegree"  label="累计充电度数（度）"> </el-table-column>
-          <el-table-column  prop="averageDegree"  label="累计收益（元）"> </el-table-column>
-          <el-table-column  prop="singleAverageDegree"  label="累计订单（个）"> </el-table-column>
-          <el-table-column  prop="gunNumber"  label="电站数量（个）"> </el-table-column>
-          <el-table-column  prop="gunNumber1"  label="终端数量（个）"> </el-table-column>
-          <el-table-column  prop="gunNumber2"  label="质保金余额（元）"> </el-table-column>
-          <el-table-column  prop="gunNumber3"  label="累计提现金额（元）"> </el-table-column>
-          <el-table-column  prop="gunNumber4"  label="账户余额（元）"> </el-table-column>
+          <el-table-column prop="NAME" label="商户名称" min-width="120"></el-table-column>
+          <el-table-column  prop="degree"  label="累计充电度数（度）"> </el-table-column>
+          <el-table-column  prop="leiji_balance"  label="累计收益（元）"> </el-table-column>
+          <el-table-column  prop="singleAverageDegree"  label="累计订单（个）"> 
+            <template slot-scope="scope">
+              <span>{{ scope.row.singleAverageDegree||0 }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column  prop="stationCount"  label="电站数量（个）"> </el-table-column>
+          <el-table-column  prop="gunCount"  label="终端数量（个）"> </el-table-column>
+          <el-table-column  prop="gunNumber2"  label="质保金余额（元）"><template slot-scope="scope">
+              <span>0</span>
+            </template> </el-table-column>
+          <el-table-column  prop="withdrawal_balance"  label="累计提现金额（元）"> </el-table-column>
+          <el-table-column  prop="balance"  label="账户余额（元）"> </el-table-column>
         </el-table>
       </div>
             </div>
@@ -124,7 +128,7 @@
   
   <script>
   
-  import { home_index,stationList ,monthchannel,monthchannelsort} from "@/api/order/index"
+  import { platformindex,stationList ,monthchannel,monthchannelsort} from "@/api/order/index"
   import chargedata from './chargedata'
   import chargeechart from './chargeechart'
   import chargehuan from './chargehuan'
@@ -144,8 +148,10 @@
         myChart:{},
         myChartStyle: { float: "left", width: "100%", height: "300px" },
         homeindex:{
-          zhiLiuList:{},
+          merchantList:[],
           jiaoLiuList:{},
+          stationRankingList:[],
+          zhiLiuList:{}
         },
         gunlist:[],
         arrpush:[],
@@ -164,7 +170,7 @@
         version: "3.9.0",
         tableData: [],
         queryParams: {
-          timeType:1,
+          merchantId:null,
           stationId:null,
         }
       }
@@ -172,7 +178,7 @@
     mounted() {
       this.getstationList()
       this.getmonthchannel()
-      // this.gethome_index()
+      this.gethome_index()
     },
     methods: {
       goTarget(href) {
@@ -250,45 +256,27 @@
         })
       },
       gethome_index(){
-              let that = this
-              if(this.checkAll){
-                  this.queryParams.stationId = null
-              }else{
-                  this.queryParams.stationId = this.checkedCities.join(',')
-              }
-              this.tableData = [
-                        {
-                          stationName:'山西即刻行新能源科技有限公司',
-                          totalDegree:'94.36 万',
-                          averageDegree:'1112.48 万',
-                          singleAverageDegree:'546 万',
-                          gunNumber:3,
-                          gunNumber1:'142',
-                          gunNumber2:'3000.00',
-                          gunNumber3:'1112.48 万',
-                          gunNumber4:'1.11万',
-                        }
-                      ]
-              home_index(this.queryParams).then(response => {
+              // let that = this
+              // this.tableData = [
+              //           {
+              //             stationName:'山西即刻行新能源科技有限公司',
+              //             totalDegree:'94.36 万',
+              //             averageDegree:'1112.48 万',
+              //             singleAverageDegree:'546 万',
+              //             gunNumber:3,
+              //             gunNumber1:'142',
+              //             gunNumber2:'3000.00',
+              //             gunNumber3:'1112.48 万',
+              //             gunNumber4:'1.11万',
+              //           }
+              //         ]
+                      platformindex(this.queryParams).then(response => {
                   this.homeindex = response.data
+                  this.tableData = response.data.merchantList
                   // console.log()
-                  this.$refs.chargeechart.initEcharts(response.data)
+                  // this.$refs.chargeechart.initEcharts(response.data)
                   this.$refs.chargedata.initEcharts(response.data)
                   this.$refs.chargedata.initEcharts1(response.data)
-                  // console.log(this.homeindex)
-                  // if(response.data.stationRankingList.length>0){
-                  //   this.tableData = response.data.stationRankingList
-                  // }else{
-                     
-                  // }
-                  this.chargedata1[0].number = this.homeindex.zhiLiuList.chargingGunNumber
-                  this.chargedata1[1].number = this.homeindex.zhiLiuList.idleGunNumber
-                  this.chargedata1[2].number = this.homeindex.zhiLiuList.offlineGunNumber
-                  this.chargedata1[3].number = this.homeindex.zhiLiuList.faultGunNumber
-                  this.chargedata2[0].number = this.homeindex.jiaoLiuList.chargingGunNumber
-                  this.chargedata2[1].number = this.homeindex.jiaoLiuList.idleGunNumber
-                  this.chargedata2[2].number = this.homeindex.jiaoLiuList.offlineGunNumber
-                  this.chargedata2[3].number = this.homeindex.jiaoLiuList.faultGunNumber
               })
           },
           //获取电站列表
@@ -297,18 +285,8 @@
               stationList().then(response => {
                   
                   that.cities = response.rows
-                  this.handleCheckAllChange(true)
               })
           },
-          handleCheckAllChange(val) {
-            
-            let list = this.cities.map(item => {
-              return item.stationId
-            })
-          this.checkedCities = val ? list : [];
-          this.isIndeterminate = false;
-          this.gethome_index()
-        },
         handleCheckedCitiesChange(value) {
           let checkedCount = value.length;
           this.checkAll = checkedCount === this.cities.length;
@@ -391,7 +369,8 @@
     }
     .t2{
       display: block;
-      width: 80px;
+      text-align: right;
+      // width: 80px;
     }
     .t3{
       display: block;
@@ -413,7 +392,7 @@
   .listscoll{
     width: 100%;
     height: 240px;
-    overflow-y: scroll;
+    // overflow-y: scroll;
   }
   .home {
     background: #f5f5f5;

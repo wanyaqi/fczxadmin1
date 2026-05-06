@@ -23,7 +23,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>联系人</span>
-                        <el-input v-model="queryParams.name" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.contacts " class='el-input' placeholder="请输入">
                         </el-input>
                     </div>  
            
@@ -31,7 +31,7 @@
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>手机号码</span>
-                        <el-input v-model="queryParams.nickName" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.phone" class='el-input' placeholder="请输入">
                         </el-input>
                     </div>  
            
@@ -69,7 +69,7 @@
        <div class="topflextitle" style="display: block;height: auto;padding-bottom: 0px;margin-top: 20px;display: flex;width: 100%;">
             <div class="flexdatastyle">
                 <div class="datastyle" style="width: 30%;max-width: 320px;">
-                    <span class="t1">电站商户总数</span>
+                    <span class="t1">机构总数</span>
                     <span class="t2">8888</span>
                     <div class="t3">
                         <span>较上月同时段</span>
@@ -77,12 +77,12 @@
                     </div>
                 </div>
                 <div class="datastyle" style="width: 30%;max-width: 320px;">
-                    <span class="t1">电站数量</span>
+                    <span class="t1">成员总数</span>
                     <span class="t2">8888</span>
                 </div>
                 <div class="datastyle" style="width: 30%;max-width: 320px;">
-                    <span class="t1">终端数量</span>
-                    <span class="t2">8888</span>
+                    <span class="t1">账户余额（元）</span>
+                    <span class="t2">{{organizationprice}}</span>
                 </div>
             </div>
         </div>  
@@ -116,7 +116,7 @@
 </template>
 
 <script>
-import { stationList,statistics_hourStatistics } from "@/api/order/index"
+import { stationList,tenantlist,patronbalance } from "@/api/order/index"
 import organizationitem from "../components/organizationitem";
 export default {
     name: 'period',
@@ -127,6 +127,7 @@ export default {
     data() {
         return {
             inputaccount: '',
+            organizationprice:'0.00',
             radio: 1,
             dialogTableVisible: false,
             tabledata:[],
@@ -140,8 +141,10 @@ export default {
             userly:[{value:0,label:'运营中'},{value:1,label:'禁用中'}],
             usersx:[{value:0,label:'85折'},{value:1,label:'75折'},{value:2,label:'65折'},{value:3,label:'55折'},{value:4,label:'无折扣'}],
             queryParams: {
-                stationId:null,
-                endTime:null,
+                userType: 4,
+                user:null,
+                contacts:null,
+                phone:null,
                 startTime:null,
                 time:null,
                 pageNum:1,
@@ -185,14 +188,17 @@ export default {
         getstatistics(){
             this.loading = true
             let that = this
-            statistics_hourStatistics(this.queryParams).then(response => {
-                
-                that.tabledata=[]
-                
+            tenantlist(this.queryParams).then(response => {
+
+                that.tabledata = []
+
                 that.loading = false
                 that.total = response.total
                 that.totalPrice = response.totalPrice
                 that.tabledata = response.rows
+            })
+            patronbalance(this.queryParams).then(response => {
+                this.organizationprice= response.data
             })
         },
         paytimefun(val){

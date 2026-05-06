@@ -28,6 +28,9 @@
         prop="chargeOrderDuration"
         label="充电时长（小时)"
         min-width="120">
+        <template slot-scope="scope">
+                    <span>{{(scope.row.chargeOrderDuration / 60).toFixed(2)}}</span>
+                </template>
       </el-table-column>
       <el-table-column
         prop="chargeOrderCount"
