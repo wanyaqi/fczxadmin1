@@ -6,33 +6,33 @@
             </div>
             <div class="usernameinfo">
                 <div style="display: flex;">
-                    <img src="../../../../assets/images/profile.jpg" alt="">
+                    <img :src="userdata.serverUrl+userdata.headPortrait" alt="">
                 <div class="userlist">
                     <span class="tnumber">在蜂潮智行的第 525 天</span>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">用户昵称：</span>
-                        <span class="t2">蜂潮智行_r6vgB</span>
+                        <span class="t2">{{userdata.nickname}}</span>
                         <img src="../../../../assets/images/useredit.png" alt="">
                     </div>
                     <div class="userlistchile">
                         <span class="t1">用户性别：</span>
-                        <span class="t2">男</span>
+                        <span class="t2">{{userdata.sex== 0?'保密': userdata.sex == 1?'男':userdata.sex == 2?'女':'未知'}}</span>
                     </div>
                 </div>
                 </div>
                 <div class="userlist">
                     <div class="userlistchile">
                         <span class="t1">登录账号：</span>
-                        <span class="t2">18396568956</span>
+                        <span class="t2">{{userdata.phone}}</span>
                     </div>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">注册地区：</span>
-                        <span class="t2">长治市 潞州区</span>
+                        <span class="t2">{{userdata.loginIp}}</span>
                         <img src="../../../../assets/images/useredit.png" alt="">
                     </div>
                     <div class="userlistchile">
                         <span class="t1">加入日期：</span>
-                        <span class="t2">2023-02-19</span>
+                        <span class="t2">{{this.parseTime(userdata.addtime)}}</span>
                     </div>
                 </div>
                 <div class="userlist">
@@ -43,21 +43,26 @@
                     </div>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">联系电话：</span>
-                        <span class="t2">183 3550 5061</span>
+                        <span class="t2">{{userdata.user}}</span>
                     </div>
                     <div class="userlistchile">
                         <span class="t1">生日日期：</span>
-                        <span class="t2">2023-02-19</span>
+                        <span class="t2">{{this.parseTime(userdata.birthday)}}</span>
                     </div>
                 </div>
                 <div class="userlist" style="min-width: 240px;">
                     <div class="userlistchile">
                         <span class="t1">用户星级：</span>
-                        <img class="t5" src="../../../../assets/images/lv1.png" alt="">
+                        <span v-if="userdata.level==0">-</span>
+                        <img class="t5" v-else-if="userdata.level==1" src="../../../../assets/images/lv1.png" alt="">
+                        <img class="t5" v-else-if="userdata.level==2" src="../../../../assets/images/lv2.png" alt="">
+                        <img class="t5" v-else-if="userdata.level==3" src="../../../../assets/images/lv3.png" alt="">
+                        <img class="t5" v-else-if="userdata.level==4" src="../../../../assets/images/lv4.png" alt="">
+                        <img class="t5" v-else-if="userdata.level==5" src="../../../../assets/images/lv5.png" alt="">
                     </div>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">用户头衔：</span>
-                        <span class="t2" style="color: #F56D1C;">先锋体验官</span>
+                        <span class="t2" style="color: #F56D1C;">{{userdata.title||'-'}}</span>
                     </div>
                     <div style="height: 20px;">
                     </div>
@@ -77,6 +82,10 @@ export default {
     computed: {
     },
     props: {
+        userdata:{
+            type: Object,
+            default: () => {}
+        }
     },
     mounted() {
     },

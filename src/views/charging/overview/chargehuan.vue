@@ -19,7 +19,7 @@
                                 <div class="toplisttitle">
                                     <span class="t1">充电量</span>
                                     <div class="t2">
-                                        <span class="t3">{{ totalPrice1 }}</span>
+                                        <span class="t3">{{ homeData.degree }}</span>
                                         <span class="t4">度</span>
                                     </div>
                                     <div class="echart" id="mychart13" :style="myChartStyle"></div>
@@ -31,7 +31,7 @@
                                 <div class="toplisttitle">
                                     <span class="t1" style="padding-left: 10px">充电费-原价</span>
                                     <div class="t2" style="padding-left: 10px">
-                                        <span class="t3">{{ pricedata[0].充电费原价 }}</span>
+                                        <span class="t3">{{ homeData.priceStatisticsResponseList.充电费原价 }}</span>
                                         <span class="t4">元</span>
                                     </div>
                                     <div class="echart" id="mychart14" :style="myChartStyle"></div>
@@ -43,7 +43,7 @@
                                 <div class="toplisttitle">
                                     <span class="t1" style="padding-left: 10px">充电费-折后</span>
                                     <div class="t2" style="padding-left: 10px">
-                                        <span class="t3">{{ pricedata[0].充电费折后 }}</span>
+                                        <span class="t3">{{ homeData.priceStatisticsResponseList.充电费折后 }}</span>
                                         <span class="t4">元</span>
                                     </div>
                                     <div class="echart" id="mychart15" :style="myChartStyle"></div>
@@ -99,7 +99,7 @@
 </template>
 
 <script>
-import { stationList, statistics_periodStatistics, getpowerStatistics, getpriceStatistics } from "@/api/order/index"
+import { stationList, getpowerStatistics, getpriceStatistics } from "@/api/order/index"
 import * as echarts from "echarts";
 export default {
     name: 'period',
@@ -135,6 +135,11 @@ export default {
             }
         }
     },
+  props: {
+    homeData: {
+      default: {}
+    }
+  },
     computed: {
 
     },
@@ -145,51 +150,42 @@ export default {
     methods: {
 
         getstatistics() {
-            this.loading = true
-            let that = this
-            if (this.seldayId == 'daterange') {
-                this.queryParams.periodId = 1
-            } else if (this.seldayId == 'monthrange') {
-                this.queryParams.periodId = 2
-            } else if (this.seldayId == 'year') {
-                this.queryParams.periodId = 3
-            }
-            getpowerStatistics(this.queryParams).then(response => {
-                console.log(response.rows)
-                response.rows.forEach((item, index) => {
-                    item.value = item.totalPower
-                    item.name = item.typeName
-                })
-                this.echartsData = response.rows
-                this.totalPrice1 = response.totalPrice
-                console.log(response.rows)
-                this.initEcharts()
-            })
-            getpriceStatistics(this.queryParams).then(response => {
-                console.log(response.rows)
-                this.pricedata = response.rows
-                this.initEcharts1()
-                this.initEcharts2()
-                // response.rows.forEach((item, index) => {
-                //     item.value=item.totalPower
-                //     item.name=item.typeName
-                // })
-                // this.echartsData = response.rows
-                // this.totalPrice1 = response.totalPrice
-                // console.log(response.rows)
-                // this.initEcharts()
-            })
-            statistics_periodStatistics(this.queryParams).then(response => {
-
-                that.tabledata = []
-
-                that.loading = false
-                that.total = response.total
-                that.totalPrice = response.totalPrice
-                that.tabledata = response.rows
-            })
+            // this.loading = true
+            // let that = this
+            // if (this.seldayId == 'daterange') {
+            //     this.queryParams.periodId = 1
+            // } else if (this.seldayId == 'monthrange') {
+            //     this.queryParams.periodId = 2
+            // } else if (this.seldayId == 'year') {
+            //     this.queryParams.periodId = 3
+            // }
+            // getpowerStatistics(this.queryParams).then(response => {
+            //     console.log(response.rows)
+            //     response.rows.forEach((item, index) => {
+            //         item.value = item.totalPower
+            //         item.name = item.typeName
+            //     })
+            //     this.echartsData = response.rows
+            //     this.totalPrice1 = response.totalPrice
+            //     console.log(response.rows)
+            //     this.initEcharts()
+            // })
+            // getpriceStatistics(this.queryParams).then(response => {
+            //     console.log(response.rows)
+            //     this.pricedata = response.rows
+            //     this.initEcharts1()
+            //     this.initEcharts2()
+            //     // response.rows.forEach((item, index) => {
+            //     //     item.value=item.totalPower
+            //     //     item.name=item.typeName
+            //     // })
+            //     // this.echartsData = response.rows
+            //     // this.totalPrice1 = response.totalPrice
+            //     // console.log(response.rows)
+            //     // this.initEcharts()
+            // })
         },
-        initEcharts() {
+        initEcharts(echartsData) {
             let that = this
             // 饼图
             const option = {
@@ -250,7 +246,7 @@ export default {
                         labelLine: {
                             show: false
                         },
-                        data: this.echartsData
+                        data: echartsData
                     }
                 ]
             };
@@ -263,7 +259,7 @@ export default {
             });
         },
 
-        initEcharts1() {
+        initEcharts1(pricedata) {
             let that = this
             // 饼图
             const option = {
@@ -325,8 +321,8 @@ export default {
                             show: false
                         },
                         data: [
-                            { value: this.pricedata[0].电费, name: '电费' },
-                            { value: this.pricedata[0].服务费, name: '服务费' }
+                            { value: pricedata?pricedata.电费:0, name: '电费' },
+                            { value: pricedata?pricedata.服务费:0, name: '服务费' }
                         ]
                     }
                 ]
@@ -339,7 +335,7 @@ export default {
             });
         },
 
-        initEcharts2() {
+        initEcharts2(pricedata) {
             let that = this
             // 饼图
             const option = {
@@ -401,8 +397,8 @@ export default {
                             show: false
                         },
                         data: [
-                            { value: this.pricedata[0].实付电费, name: '电费' },
-                            { value: this.pricedata[0].实付服务费, name: '服务费' }
+                            { value: pricedata?pricedata.实付电费:0, name: '电费' },
+                            { value: pricedata?pricedata.实付服务费:0, name: '服务费' }
                         ]
                     }
                 ]

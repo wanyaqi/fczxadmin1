@@ -14,18 +14,16 @@
                 <el-col :span="6">
                     <div class="searchboxlist">
                         <span>智能搜索</span>
-                        <el-select v-model="queryParams.stationId" placeholder="请选择" clearable @change="getgunList()">
-                            <el-option v-for="(item, index) in stationlist" :key="index" :label="item.name"
-                                :value="item.stationId" />
-                        </el-select>
+                        <el-input v-model="queryParams.search" class='el-input' placeholder="请输入">
+                        </el-input>
                     </div>
                 </el-col>
                 <el-col :span="6">
                     <div class="searchboxlist">
                         <span>终端编号</span>
                         <el-select v-model="queryParams.statype" placeholder="请选择" clearable>
-                            <el-option v-for="(item, index) in stalist" :key="index" :label="item.name"
-                                :value="item.type" />
+                            <el-option v-for="(item, index) in gunlist" :key="index" :label="item.name"
+                                :value="item.gunId" />
                         </el-select>
                     </div>
                 </el-col>
@@ -106,6 +104,7 @@ export default {
                 statype:null,
                 gunId:null,
                 pageNum:1,
+                search:null,
                 pageSize:20
             },
             total:0,

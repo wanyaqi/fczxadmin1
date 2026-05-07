@@ -12,12 +12,20 @@ export function historyList(data) {
 //查看电站列表
 export function stationList(data) {
   return request({
-    url: '/station/list',
+    // url: '/station/list',
+    url: '/platform/station/list',
     method: 'get',
     params: data
   })
 }
-
+//查看电站列表
+export function platformstationList(data) {
+  return request({
+    url: '/platform/station/list',
+    method: 'get',
+    params: data
+  })
+}
 export function platformindex(data) {
   return request({
     url: '/platform/index',
@@ -29,7 +37,8 @@ export function platformindex(data) {
 
 export function gunList(data) {
   return request({
-    url: '/gun/list',
+    // url: '/gun/list',
+    url: '/platform/gun/list',
     method: 'get',
     params: data
   })
@@ -156,6 +165,15 @@ export function chargeOrderDetail(data) {
     params: data
   })
 }
+//用户详情
+export function usercustomerDetail(data) {
+  return request({
+    url: '/consumption/customer/detail/'+data.Id,
+    method: 'get',
+    params: data
+  })
+}
+
 //经营总览header
 export function busheader(data) {
   return request({
@@ -469,6 +487,24 @@ export function monthchannel(data) {
     params: data
   })
 }
+//月度渠道电量排行首页
+export function platformchannel(data) {
+  return request({
+    url: '/platform/channel',
+    method: 'post',
+    data: data
+  })
+}
+//运营商列表
+
+export function merchantlist(data) {
+  return request({
+    url: '/platform/merchant/list',
+    method: 'get',
+    params: data
+  })
+}
+
 //渠道排行 接口地址
 export function monthchannelsort(data) {
   return request({

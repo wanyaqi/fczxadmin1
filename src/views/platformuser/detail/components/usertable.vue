@@ -7,10 +7,10 @@
                         <span>电站消费</span>
                     </div>
                     <div>
-                        <el-table :data="tableData"  style="width: 100%">
-                            <el-table-column  prop="date" label="电站名称" min-width="220px"></el-table-column>
-                            <el-table-column  prop="name" label="充电次数"></el-table-column>
-                            <el-table-column prop="address" label="充电金额（元）" min-width="130"></el-table-column>
+                        <el-table :data="chargeOrderStatistics"  style="width: 100%">
+                            <el-table-column  prop="stationName" label="电站名称" min-width="220px"></el-table-column>
+                            <el-table-column  prop="chargeCount" label="充电次数"></el-table-column>
+                            <el-table-column prop="totalPayment" label="充电金额（元）" min-width="130"></el-table-column>
                         </el-table>
                     </div>
                 </div>
@@ -37,10 +37,10 @@
                         <span>商城消费</span>
                     </div>
                     <div>
-                        <el-table :data="tableData2"  style="width: 100%">
-                            <el-table-column  prop="date" label="店铺名称"></el-table-column>
-                            <el-table-column  prop="name" label="订单数量" width="120"></el-table-column>
-                            <el-table-column prop="address" label="支付金额（元）" width="120"></el-table-column>
+                        <el-table :data="shopOrderStatistics"  style="width: 100%">
+                            <el-table-column  prop="shopName" label="店铺名称"></el-table-column>
+                            <el-table-column  prop="orderCount" label="订单数量" width="120"></el-table-column>
+                            <el-table-column prop="totalPayment" label="支付金额（元）" width="120"></el-table-column>
                         </el-table>
                     </div>
                 </div>
@@ -102,6 +102,18 @@ export default {
     computed: {
     },
     props: {
+        chargeOrderStatistics: {
+            type: Array,
+            default: () => {
+                return []
+            }
+        },
+        shopOrderStatistics: {
+            type: Array,
+            default: () => {
+                return []
+            }
+        }
     },
     mounted() {
     },

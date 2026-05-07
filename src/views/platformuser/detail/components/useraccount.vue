@@ -11,16 +11,16 @@
                         <div class="userlist">
                             <div class="userlistchile">
                                 <span class="t1">米豆数量：</span>
-                                <span class="t2">1895</span>
+                                <span class="t2">{{ userdata.integral }}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">账户余额：</span>
-                                <span class="t2">10000.00 元</span>
+                                <span class="t2">{{ userdata.balance }} 元</span>
                                 <img src="../../../../assets/images/useredit.png" alt="">
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">账户E值：</span>
-                                <span class="t2">11895</span>
+                                <span class="t2">{{ userdata.evalue }}</span>
                             </div>
                         </div>
                     </div>
@@ -32,15 +32,15 @@
                         <div class="userlist">
                             <div class="userlistchile">
                                 <span class="t1">开户银行：</span>
-                                <span class="t2">中国银行储蓄卡</span>
+                                <span class="t2">{{boundDebitList.bankName||'-'}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">姓名：</span>
-                                <span class="t2">张丹微</span>
+                                <span class="t2">{{boundDebitList.customerName||'-'}}</span>
                             </div>
                             <div class="userlistchile" style="width: 100%;">
                                 <span class="t1">银行卡号：</span>
-                                <span class="t2">8959 5956 6621 6321 321</span>
+                                <span class="t2">{{boundDebitList.bankNumber||'-'}}</span>
                             </div>
                         </div>
                     </div>
@@ -56,33 +56,35 @@
                         <div class="userlist">
                             <div class="userlistchile">
                                 <span class="t1">车牌号码：</span>
-                                <span class="t2">晋D888888</span>
+                                <span class="t2">{{vehicleList.licensePlate||'-'}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">车型：</span>
-                                <span class="t2">出租车</span>
+                                <span class="t2">{{vehicleList.useType ==1?'私家车':vehicleList.useType==2?'网约车':vehicleList.useType==3?'出租车':vehicleList.useType==4?'物流车':vehicleList.useType==5?'通勤大巴':'-'}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">品牌车系：</span>
-                                <span class="t2">比亚迪海豹</span>
+                                <span class="t2">{{vehicleList.brand||'-'}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">VIN：</span>
-                                <span class="t2">465464V46E54FD54S</span>
+                                <span class="t2">{{vehicleList.code||'-'}}</span>
                             </div>
                             <div class="userlistchile" style="align-items: flex-start">
                                 <span class="t1">驾驶证：</span>
                                 <div class="t3" style="display: flex;">
                                     <!-- <img src="../../../../assets/images/profile.jpg" alt=""> -->
                                     <el-image 
+                                    v-if="vehicleList.drivierLicenseFront"
                                         style="width: 70px; height: 70px;margin-right: 10px;"
-                                        :src="url" 
-                                        :preview-src-list="srcList">
+                                        :src="userdata.serverUrl+vehicleList.drivierLicenseFront" 
+                                        :preview-src-list="[userdata.serverUrl+vehicleList.drivierLicenseFront]">
                                     </el-image>
                                     <el-image 
+                                    v-if="vehicleList.drivierLicenseOpposite"
                                         style="width: 70px; height: 70px"
-                                        :src="url" 
-                                        :preview-src-list="srcList">
+                                        :src="userdata.serverUrl+vehicleList.drivierLicenseOpposite" 
+                                        :preview-src-list="[userdata.serverUrl+vehicleList.drivierLicenseOpposite]">
                                     </el-image>
                                 </div>
                             </div>
@@ -91,14 +93,16 @@
                                 <div class="t3" style="display: flex;">
                                     <!-- <img src="../../../../assets/images/profile.jpg" alt=""> -->
                                     <el-image 
+                                    v-if="vehicleList.drivingLicenseFront"
                                         style="width: 70px; height: 70px;margin-right: 10px;"
-                                        :src="url" 
-                                        :preview-src-list="srcList">
+                                        :src="userdata.serverUrl+vehicleList.drivingLicenseFront" 
+                                        :preview-src-list="[userdata.serverUrl+vehicleList.drivingLicenseFront]">
                                     </el-image>
                                     <el-image 
+                                    v-if="vehicleList.drivingLicenseOpposite"
                                         style="width: 70px; height: 70px"
-                                        :src="url" 
-                                        :preview-src-list="srcList">
+                                        :src="userdata.serverUrl+vehicleList.drivingLicenseOpposite" 
+                                        :preview-src-list="[userdata.serverUrl+vehicleList.drivingLicenseOpposite]">
                                     </el-image>
                                 </div>
                             </div>
@@ -113,18 +117,18 @@
                         <span>收货地址</span>
                     </div>
                     <div class="usernameinfo">
-                        <div class="userlist">
+                        <div class="userlist" v-for="(item,index) in addressList" :key="index">
                             <div class="userlistchile">
                                 <span class="t1">收件人 ：</span>
-                                <span class="t2">王小白</span>
+                                <span class="t2">{{item.name || '-'}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">手机号：</span>
-                                <span class="t2">18995955959 </span>
+                                <span class="t2">{{item.mobile || '-'}}</span>
                             </div>
                             <div class="userlistchile" style="width: 100%;align-items: flex-start">
                                 <span class="t1">收货地址：</span>
-                                <span class="t2" style="flex: 1;">山西省长治市潞州区太行西街街道中央商务大厦1002室内 大厦1002室内</span>
+                                <span class="t2" style="flex: 1;">{{item.province+item.city+item.county+item.address}}</span>
                             </div>
                         </div>
                     </div>
@@ -139,43 +143,43 @@
             <div class="hdstyle">
                 <div>
                     <span class="t1">消费金额：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">{{userdata.accumulateConsumption}}</span>
                 </div>
                 <div>
                     <span class="t1">充电次数：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">{{userdata.accumulateConsumption}}</span>
                 </div>
                 <div>
                     <span class="t1">商城单量：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">0</span>
                 </div>
                 <div>
                     <span class="t1">发帖量：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">{{userdata.release}}</span>
                 </div>
                 <div>
                     <span class="t1">点击量：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">{{userdata.likes}}</span>
                 </div>
                 <div>
                     <span class="t1">收藏量：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">{{userdata.collect}}</span>
                 </div>
                 <div>
                     <span class="t1">转发数：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">0</span>
                 </div>
                 <div>
                     <span class="t1">评论数：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">0</span>
                 </div>
                 <div>
                     <span class="t1">粉丝数：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">{{ userdata.fans }}</span>
                 </div>
                 <div>
                     <span class="t1">关注数：</span>
-                    <span class="t2">25642.32</span>
+                    <span class="t2">{{userdata.follow}}</span>
                 </div>
             </div>
         </div>
@@ -198,6 +202,22 @@ export default {
     computed: {
     },
     props: {
+        userdata:{
+            type: Object,
+            default: () => {}
+        },
+        boundDebitList:{
+            type: Object,
+            default: () => {}
+        },
+        vehicleList:{
+            type: Object,
+            default: () => {}
+        },
+        addressList:{
+            type: Array,
+            default: () => []
+        }
     },
     mounted() {
     },
@@ -267,6 +287,7 @@ export default {
         display: flex;
     flex-wrap: wrap;  /* 自动换行 */
     gap: 10px;   
+    margin-bottom: 15px;
         .tnumber {
             display: block;
             font-weight: 500;

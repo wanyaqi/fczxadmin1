@@ -146,7 +146,7 @@
                         <span class="title">分润金额（元） </span>
                         <div class="pricebox">
                             <!-- <span class="t1">{{ homeData.sharingPrice }}</span> -->
-                            <span class="t1">{{ homeData.sharingPrice }}</span>
+                            <span class="t1">{{ homeData.sharingPrice || 0.00}}</span>
                         </div>
                         
                     </div>
@@ -303,9 +303,9 @@ export default {
                             }
                         },
                         data: [
-                            { value: ecdata.appChargeOrderCount || 0, name: 'APP' },
-                            { value: ecdata.minChargeOrderCount|| 0, name: '小程序' },
-                            { value: ecdata.thirdChargeOrderCount|| 0, name: '三方平台' },
+                            { value: ecdata?ecdata.appChargeOrderCount :0, name: 'APP' },
+                            { value: ecdata?ecdata.minChargeOrderCount: 0, name: '小程序' },
+                            { value: ecdata?ecdata.thirdChargeOrderCount: 0, name: '三方平台' },
                         ],
                         emphasis: {
                             itemStyle: {

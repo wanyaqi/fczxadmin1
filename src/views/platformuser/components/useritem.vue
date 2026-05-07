@@ -36,14 +36,14 @@
             </el-table-column>
             <el-table-column label="系统属性" width="100">
                 <template slot-scope="scope">
-                    <span v-if="scope.row.source==41002">Android</span>
-                    <span v-else-if="scope.row.source==41001">IOS</span>
+                    <span v-if="scope.row.systemSource==41002">Android</span>
+                    <span v-else-if="scope.row.systemSource==41001">IOS</span>
                     <span v-else>-</span>
                 </template>
             </el-table-column>
             <el-table-column label="余额" width="100" prop="balance" sortable>
             </el-table-column>
-            <el-table-column label="米豆" width="100" prop="rice" sortable>
+            <el-table-column label="米豆" width="100" prop="integral" sortable>
             </el-table-column>
             <el-table-column label="E值" width="100" prop="evalue" sortable>
             </el-table-column>

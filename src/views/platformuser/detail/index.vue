@@ -1,8 +1,8 @@
 <template>
     <div class="content">
-        <topuser></topuser>
-        <useraccount></useraccount>
-        <usertable></usertable>
+        <topuser :userdata="userdata.patronInfo"></topuser>
+        <useraccount :userdata="userdata.patronInfo" :boundDebitList="userdata.boundDebitList[0]" :vehicleList="userdata.vehicleList[0]" :addressList="userdata.addressList"></useraccount>
+        <usertable :userdata="userdata.patronInfo" :chargeOrderStatistics="userdata.chargeOrderStatistics" :shopOrderStatistics="userdata.shopOrderStatistics" ></usertable>
         <div class="tabmenu">
             <el-tabs v-model="activeName" @tab-click="handleClick">
                 <el-tab-pane label="电站明细" name="first">
@@ -196,12 +196,22 @@ import midou from "./components/midou";
 import balancee from "./components/balancee";
 import articleitem from "./components/articleitem";
 
+import { usercustomerDetail } from "@/api/order/index"
 export default {
     name: 'realorder',
     data() {
         return {
             activeName: 'second',
-            dateRange: []
+            dateRange: [],
+            userdata: {
+                addressList:[],
+                boundDebitList: [],
+                chargeOrderStatistics: [],
+                gradeLogList: [],
+                patronInfo:{},
+                shopOrderStatistics:[],
+                vehicleList:[]
+            },
         }
     },
     components: {
@@ -220,11 +230,21 @@ export default {
     props: {
     },
     mounted() {
+        let id = this.$route.params&&this.$route.params.id
+        this.customerDetail(id)
+        // chargeOrderDetail
     },
     methods: {
         handleClick(tab, event) {
             console.log(tab, event);
         },
+        customerDetail(id){
+            let that = this
+            usercustomerDetail({Id:id}).then(response => {
+                this.userdata = response.data
+            })
+        },
+        
         timeChange() {
 
         },
