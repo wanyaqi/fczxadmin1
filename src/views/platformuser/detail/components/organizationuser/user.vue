@@ -1,17 +1,23 @@
 <template>
-  <el-table  v-loading="loadingtype" :data.sync="tableData" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+  <el-table  v-loading="loadingtype" :data.sync="companylistdata" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
   
-    <el-table-column  prop="date" label="创建时间" width="160"></el-table-column>
-    <el-table-column prop="date1" label="头像" width="100">
-      <template>
-        <div class="shiodetail">
-          <img src="../../../../../assets/images//profile.jpg" alt="">
+    <el-table-column  prop="date" label="创建时间" min-width="180">
+      <template  slot-scope="scope">
+        <div>
+         <span>{{parseTime(scope.row.addtime) }}</span>
         </div>
       </template> 
     </el-table-column>
-    <el-table-column prop="date3"  label="昵称"> </el-table-column>
-    <el-table-column prop="date1"  label="登录账号"> </el-table-column>
-    <el-table-column prop="date10"  label="手机号"> </el-table-column>
+    <el-table-column prop="date1" label="头像" width="100">
+      <template slot-scope="scope">
+        <div class="shiodetail">
+          <img :src="scope.row.serverUrl+scope.row.headPortrait" alt="">
+        </div>
+      </template> 
+    </el-table-column>
+    <el-table-column prop="nickname"  label="昵称"> </el-table-column>
+    <el-table-column prop="user"  label="登录账号"> </el-table-column>
+    <el-table-column prop="phone"  label="手机号" min-width="120"> </el-table-column>
     <el-table-column prop="date3"  label="登录密码" width="140">
       <template>
         <div class="shiodetailmm">
@@ -21,8 +27,8 @@
         </div>
       </template>   
     </el-table-column>
-    <el-table-column prop="date7"  label="余额（元）"></el-table-column>
-    <el-table-column prop="date4"  label="累计消费（元）"></el-table-column>
+    <el-table-column prop="balanceCompany"  label="余额（元）"></el-table-column>
+    <el-table-column prop="accumulateConsumption"  label="累计消费（元）"></el-table-column>
     <el-table-column fixed="right" label="操作" width="280">
                 <template>
                     <el-button type="text" size="small">查看详情</el-button>
@@ -50,19 +56,6 @@
         openshow:false,
         tableAotoHeight:0,
         toopstyle: { color: 'red' },
-        tableData: [{
-          date: '2026-04-21 13:20',
-          date1: '745641',
-          date2: '冰箱564L零嵌入式 BCD-565WTDGVBPI山脊大牛肉好吃得很',
-          date3: '用户001',
-          date4: '60',
-          date5: '售卖中',
-          date6: '微信',
-          date7: '600',
-          date8: '2026-01-12 15:46:32',
-          date9: '2411041103589601',
-          date10: '13356565656',
-        }]
       }
     },
     
@@ -71,9 +64,11 @@
           type: Boolean,
           default: false
       },
-      type: {
-          type: String,
-          default: '2'
+      companylistdata: {
+          type: Array,
+          default:  function () {
+              return []
+          }
       },
   },
   mounted() {

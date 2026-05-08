@@ -47,28 +47,20 @@
             <el-table-column label="成员数量" min-width="100" prop="memberCount">
                 <template slot-scope="scope">
                     <span v-if="scope.row.memberCount">{{scope.row.memberCount}}</span>
-                    <span v-else>-</span>
+                    <span v-else>0</span>
                 </template>
             </el-table-column>
             <el-table-column label="余额(元)" min-width="100" prop="balance">
             </el-table-column>
             <el-table-column label="累积充值(元)" min-width="130" sortable="custom" prop="totalAccumulateBalance">
-                <template slot-scope="scope">
-                    <span v-if="scope.row.totalAccumulateBalance">{{scope.row.totalAccumulateBalance}}</span>
-                    <span v-else>-</span>
-                </template>
             </el-table-column>
             <el-table-column label="累积消费(元)" min-width="130" sortable="custom" prop="totalAccumulateConsumption">
-                <template slot-scope="scope">
-                    <span v-if="scope.row.totalAccumulateConsumption">{{scope.row.totalAccumulateConsumption}}</span>
-                    <span v-else>-</span>
-                </template>
             </el-table-column>
             <el-table-column fixed="right" label="详情" width="160">
                 <!-- consumption -->
-                <template>
+                <template  slot-scope="scope">
                     <el-button type="text" size="small">充值</el-button>
-                    <el-button type="text" size="small" @click="todetail">查看详情</el-button>
+                    <el-button type="text" size="small" @click="todetail(scope.row)">查看详情</el-button>
                     <el-popconfirm
                         confirm-button-text='确定'
                         cancel-button-text='取消'
@@ -122,8 +114,8 @@ export default {
     },
     methods: {
         
-        todetail(){
-            this.$router.push({ path: "/platformusers/user-organization/detail/"+20});
+        todetail(e){
+            this.$router.push({ path: "/platformusers/user-organization/detail/"+e.companyId});
         },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};

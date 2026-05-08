@@ -32,15 +32,15 @@
                         <div class="userlist">
                             <div class="userlistchile">
                                 <span class="t1">开户银行：</span>
-                                <span class="t2">{{boundDebitList.bankName||'-'}}</span>
+                                <span class="t2">{{boundDebitList?boundDebitList.bankName:'-'}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">姓名：</span>
-                                <span class="t2">{{boundDebitList.customerName||'-'}}</span>
+                                <span class="t2">{{boundDebitList?boundDebitList.customerName:'-'}}</span>
                             </div>
                             <div class="userlistchile" style="width: 100%;">
                                 <span class="t1">银行卡号：</span>
-                                <span class="t2">{{boundDebitList.bankNumber||'-'}}</span>
+                                <span class="t2">{{boundDebitList?boundDebitList.bankNumber:'-'}}</span>
                             </div>
                         </div>
                     </div>
@@ -56,32 +56,34 @@
                         <div class="userlist">
                             <div class="userlistchile">
                                 <span class="t1">车牌号码：</span>
-                                <span class="t2">{{vehicleList.licensePlate||'-'}}</span>
+                                <span class="t2">{{vehicleList?vehicleList.licensePlate:'-'}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">车型：</span>
-                                <span class="t2">{{vehicleList.useType ==1?'私家车':vehicleList.useType==2?'网约车':vehicleList.useType==3?'出租车':vehicleList.useType==4?'物流车':vehicleList.useType==5?'通勤大巴':'-'}}</span>
+                                <span class="t2" v-if="vehicleList">{{vehicleList.useType ==1?'私家车':vehicleList.useType==2?'网约车':vehicleList.useType==3?'出租车':vehicleList.useType==4?'物流车':vehicleList.useType==5?'通勤大巴':'-'}}</span>
+                                <span class="t2" v-else>-</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">品牌车系：</span>
-                                <span class="t2">{{vehicleList.brand||'-'}}</span>
+                                <span class="t2">{{vehicleList?vehicleList.brand:'-'}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">VIN：</span>
-                                <span class="t2">{{vehicleList.code||'-'}}</span>
+                                <span class="t2">{{vehicleList?vehicleList.code:'-'}}</span>
                             </div>
                             <div class="userlistchile" style="align-items: flex-start">
                                 <span class="t1">驾驶证：</span>
                                 <div class="t3" style="display: flex;">
                                     <!-- <img src="../../../../assets/images/profile.jpg" alt=""> -->
                                     <el-image 
-                                    v-if="vehicleList.drivierLicenseFront"
+                                    v-if="vehicleList"
                                         style="width: 70px; height: 70px;margin-right: 10px;"
                                         :src="userdata.serverUrl+vehicleList.drivierLicenseFront" 
                                         :preview-src-list="[userdata.serverUrl+vehicleList.drivierLicenseFront]">
                                     </el-image>
+                                    <span v-else>-</span>
                                     <el-image 
-                                    v-if="vehicleList.drivierLicenseOpposite"
+                                    v-if="vehicleList"
                                         style="width: 70px; height: 70px"
                                         :src="userdata.serverUrl+vehicleList.drivierLicenseOpposite" 
                                         :preview-src-list="[userdata.serverUrl+vehicleList.drivierLicenseOpposite]">
@@ -93,13 +95,14 @@
                                 <div class="t3" style="display: flex;">
                                     <!-- <img src="../../../../assets/images/profile.jpg" alt=""> -->
                                     <el-image 
-                                    v-if="vehicleList.drivingLicenseFront"
+                                    v-if="vehicleList"
                                         style="width: 70px; height: 70px;margin-right: 10px;"
                                         :src="userdata.serverUrl+vehicleList.drivingLicenseFront" 
                                         :preview-src-list="[userdata.serverUrl+vehicleList.drivingLicenseFront]">
                                     </el-image>
+                                    <span v-else>-</span>
                                     <el-image 
-                                    v-if="vehicleList.drivingLicenseOpposite"
+                                    v-if="vehicleList"
                                         style="width: 70px; height: 70px"
                                         :src="userdata.serverUrl+vehicleList.drivingLicenseOpposite" 
                                         :preview-src-list="[userdata.serverUrl+vehicleList.drivingLicenseOpposite]">

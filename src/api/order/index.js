@@ -173,7 +173,23 @@ export function usercustomerDetail(data) {
     params: data
   })
 }
+//本月新增用户
+export function monthlystatistics(data) {
+  return request({
+    url: '/patron/monthly-registration-statistics',
+    method: 'get',
+    params: data
+  })
+}
 
+//机构用户详情
+export function usertenantDetail(data) {
+  return request({
+    url: '/tenant/'+data.Id,
+    method: 'get',
+    params: data
+  })
+}
 //经营总览header
 export function busheader(data) {
   return request({
@@ -612,6 +628,15 @@ export function profitdetail(data) {
     params: data
   })
 }
+//jigou消费详情
+export function tenantbalance(data) {
+  return request({
+    url: '/tenant/balance/'+ data.companyId,
+    method: 'get',
+    params: data
+  })
+}
+
 //
 export function profitstatistics(data) {
   return request({
@@ -629,6 +654,15 @@ export function patronlist(data) {
     params: data
   })
 }
+//机构列表
+export function patroncompanylist(data) {
+  return request({
+    url: '/patron/company-list',
+    method: 'get',
+    params: data
+  })
+}
+
 //首页用户总览信息
 export function patronstatistics(data) {
   return request({
@@ -709,6 +743,24 @@ export function franchiseview(data) {
     params: data
   })
 }
+//统计商户数量
+export function franchiseviewtype(data) {
+  return request({
+    url: '/franchise/statistics/all',
+    method: 'get',
+    params: data
+  })
+}
+//查询机构总数
+export function institutiontotal(data) {
+  return request({
+    url: '/patron/institution-total',
+    method: 'get',
+    params: data
+  })
+}
+
+
 
 
 

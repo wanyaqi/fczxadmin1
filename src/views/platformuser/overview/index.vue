@@ -101,7 +101,9 @@ export default {
         androidCount:0
       },
       checkList: ['全部电站'],
-      homeuserData:{},
+      homeuserData:{
+        starLevelUsers:{}
+      },
       isIndeterminate: true,
       myChart: {},
       myChart1: {},
@@ -227,7 +229,16 @@ export default {
         // console.log()
         // this.$refs.chargeechart.initEcharts(response.data)
         // this.$refs.chargedata.initEcharts(response.data)
-        // this.$refs.chargedata.initEcharts1(response.data)
+        let xjdata = response.data.starLevelUsers.map(item => {
+          return {
+          value: item.userCount,
+        name: item.starLevel
+          }
+
+        })
+        this.$refs.chargedata.initEcharts1(xjdata)
+        this.$refs.chargedata.initEcharts({merchantCount:response.data.merchantCount,shopSupplierCount:response.data.shopSupplierCount})
+        
         // // console.log(this.homeindex)
         // this.tableData = response.data.stationRankingList
       })
@@ -409,7 +420,7 @@ export default {
         },
         xAxis: {
           type: 'category',
-          data: ['0-18', '18-23', '24-30', '31-40', '41-50', '50+'],
+          data: ['0-18', '18-23', '24-30', '31-40', '41-50', '50+', '未知'],
           axisTick: {
             alignWithLabel: true
           }
@@ -419,7 +430,7 @@ export default {
         },
         series: [
           {
-            data: [e.under18Count||0, e.age18to23Count||0, e.age24to30Count||0, e.age31to40Count||0, e.age41to50Count||0, e.over50Count||0],
+            data: [e.under18Count||0, e.age18to23Count||0, e.age24to30Count||0, e.age31to40Count||0, e.age41to50Count||0, e.over50Count||0, e.unknownAgeCount||0],
             type: 'bar',
             barMaxWidth: 40, // 柱图宽度
             label: {

@@ -1,13 +1,18 @@
 <template>
-    <el-table  v-loading="loadingtype" :data.sync="tableData" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
-        <el-table-column prop="date1" label="类型" width="80">
-        <template>
+    <el-table  v-loading="loadingtype" :data.sync="tenantbalancedata" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
+        <el-table-column prop="type" label="类型" width="80">
+        <template slot-scope="scope">
           <div class="shiodetail">
-            <span style="color: #03BF8F;">支出</span>
+            <span style="color: #03BF8F;margin-left: 0px;" v-if="scope.row.type == 1">支出</span>
+            <span style="color: #F56D1C;margin-left: 0px;" v-else>充值</span>
           </div>
         </template> 
       </el-table-column>
-      <el-table-column  prop="date" label="订单时间" min-width="160"></el-table-column>
+      <el-table-column  prop="changeTime" label="订单时间" min-width="160">
+        <template slot-scope="scope">
+          <span>{{parseTime(scope.row.changeTime) }}</span>
+        </template> 
+      </el-table-column>
       <el-table-column prop="date1"  label="登录账号"> </el-table-column>
      
       <el-table-column prop="date3"  label="电站名称" min-width="220"> </el-table-column>
@@ -53,9 +58,11 @@
             type: Boolean,
             default: false
         },
-        type: {
-            type: String,
-            default: '2'
+        tenantbalancedata: {
+            type: Array,
+            default: function () {
+                return []
+            }
         },
     },
     mounted() {

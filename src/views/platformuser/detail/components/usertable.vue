@@ -8,14 +8,14 @@
                     </div>
                     <div>
                         <el-table :data="chargeOrderStatistics"  style="width: 100%">
-                            <el-table-column  prop="stationName" label="电站名称" min-width="220px"></el-table-column>
+                            <el-table-column  prop="stationName" label="电站名称"></el-table-column>
                             <el-table-column  prop="chargeCount" label="充电次数"></el-table-column>
-                            <el-table-column prop="totalPayment" label="充电金额（元）" min-width="130"></el-table-column>
+                            <el-table-column prop="totalPayment" label="充电金额（元）"></el-table-column>
                         </el-table>
                     </div>
                 </div>
             </div>
-            <div  style="height: auto;width: calc(34% - 20px);margin:0px 10px;">
+            <div  style="height: auto;width: calc(36% - 20px);margin:0px 10px;">
                 <div style="width: 100%;height: 100%;background-color: #fff;padding: 0px 20px 0px 20px;">
                     <div class="usertitle">
                         <img src="../../../../assets/images/icon06.png" alt="">
@@ -25,7 +25,7 @@
                         <el-table :data="tableData1"  style="width: 100%">
                             <el-table-column  prop="date" label="时间" min-width="160px"></el-table-column>
                             <el-table-column  prop="name" label="类型"></el-table-column>
-                            <el-table-column prop="address" label="会员星级" min-width="90"></el-table-column>
+                            <el-table-column prop="address" label="会员星级"></el-table-column>
                         </el-table>
                     </div>
                 </div>
@@ -39,8 +39,8 @@
                     <div>
                         <el-table :data="shopOrderStatistics"  style="width: 100%">
                             <el-table-column  prop="shopName" label="店铺名称"></el-table-column>
-                            <el-table-column  prop="orderCount" label="订单数量" width="120"></el-table-column>
-                            <el-table-column prop="totalPayment" label="支付金额（元）" width="120"></el-table-column>
+                            <el-table-column  prop="orderCount" label="订单数量"></el-table-column>
+                            <el-table-column prop="totalPayment" label="支付金额（元）"></el-table-column>
                         </el-table>
                     </div>
                 </div>

@@ -241,6 +241,17 @@ export default {
         customerDetail(id){
             let that = this
             usercustomerDetail({Id:id}).then(response => {
+                // 当前秒级时间戳
+                const nowTime = Math.floor(Date.now() / 1000);
+                // 目标时间戳
+                const targetTime = response.data.patronInfo.addtime;
+                // 相差秒数
+                const diffSec = nowTime - targetTime;
+                // 换算成天数
+                const diffDay = diffSec / (24 * 60 * 60);
+
+                console.log('相差天数：', Math.ceil(diffDay));
+                response.data.patronInfo.diffDay = Math.ceil(diffDay)
                 this.userdata = response.data
             })
         },

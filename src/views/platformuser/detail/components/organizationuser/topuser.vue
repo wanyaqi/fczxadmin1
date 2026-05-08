@@ -11,15 +11,15 @@
         <el-row :gutter="10">
             <el-col :xs="12" :sm="12" :md="12" :lg="12" :xl="6">
                 <div class="userlist">
-                <span class="tnumber">入驻蜂潮智行的第 5125 天</span>
+                <span class="tnumber">入驻蜂潮智行的第 {{usertenant.diffDay}}5 天</span>
                 <div class="userlistchile userlistchile1">
                     <span class="t1">机构名称：</span>
-                    <span class="t2">长治市春意浓商贸有限公司</span>
+                    <span class="t2">{{usertenant.name}}</span>
                     <img @click="openpassword(1)" src="../../../../../assets/images/useredit.png" alt="">
                 </div>
                 <div class="userlistchile">
                     <span class="t1">加入日期：：</span>
-                    <span class="t2">2023-02-19</span>
+                    <span class="t2">{{parseTime(usertenant.addtime)}}</span>
                 </div>
             </div>
             </el-col>
@@ -27,7 +27,7 @@
                 <div class="userlist">
                 <div class="userlistchile">
                     <span class="t1">登录账号：</span>
-                    <span class="t2">18396568956</span>
+                    <span class="t2">{{usertenant.loginPhone}}</span>
                 </div>
                 <div class="userlistchile  userlistchile1">
                     <span class="t1">登录密码：</span>
@@ -36,7 +36,7 @@
                 </div>
                 <div class="userlistchile userlistchile1">
                     <span class="t1">归属地区：：</span>
-                    <span class="t2">山西省 长治市 潞州区高新技术产业园区...</span>
+                    <span class="t2">{{usertenant.address + (usertenant.addressInfo?usertenant.addressInfo:'')}}</span>
                 </div>
             </div>
             </el-col>
@@ -44,15 +44,15 @@
                 <div class="userlist">
                 <div class="userlistchile">
                     <span class="t1">联系人：</span>
-                    <span class="t2">蜂潮智行_5E831</span>
+                    <span class="t2">{{usertenant.contacts||'-'}}</span>
                 </div>
                 <div class="userlistchile userlistchile1">
                     <span class="t1">联系电话：</span>
-                    <span class="t2">183 3550 5061</span>
+                    <span class="t2">{{usertenant.phone||'-'}}</span>
                 </div>
                 <div class="userlistchile">
                     <span class="t1">加盟属性：</span>
-                    <span class="t2" style="color: #F56D1C;">企业单位</span>
+                    <span class="t2" style="color: #F56D1C;">{{usertenant.type==1?'个人用户':'企业单位'}}</span>
                 </div>
             </div>
             </el-col>
@@ -60,15 +60,15 @@
                 <div class="userlist">
                 <div class="userlistchile">
                     <span class="t1">充电费折扣：</span>
-                    <span class="t2">无折扣</span>
+                    <span class="t2">{{usertenant.electricityDiscount==100?'无折扣':usertenant.electricityDiscount + '折'}}</span>
                 </div>
                 <div class="userlistchile userlistchile1">
                     <span class="t1">服务费折扣：</span>
-                    <span class="t2" style="color: #F56D1C;">65折</span>
+                    <span class="t2">{{usertenant.serviceDiscount==100?'无折扣':usertenant.serviceDiscount + '折'}}</span>
                 </div>
                 <div class="userlistchile userlistchile1">
                     <span class="t1">公司税号/身份证号：</span>
-                    <span class="t2">911404257296626076</span>
+                    <span class="t2">{{usertenant.creditCode}}</span>
                 </div>
                 <!-- <div style="height: 20px;">
                     </div> -->
@@ -91,6 +91,10 @@ export default {
     computed: {
     },
     props: {
+        usertenant:{
+            type: Object,
+            default: () => {}
+        }
     },
     mounted() {
     },

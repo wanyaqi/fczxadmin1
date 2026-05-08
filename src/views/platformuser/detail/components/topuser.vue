@@ -8,7 +8,7 @@
                 <div style="display: flex;">
                     <img :src="userdata.serverUrl+userdata.headPortrait" alt="">
                 <div class="userlist">
-                    <span class="tnumber">在蜂潮智行的第 525 天</span>
+                    <span class="tnumber">在蜂潮智行的第 {{userdata.diffDay}} 天</span>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">用户昵称：</span>
                         <span class="t2">{{userdata.nickname}}</span>
@@ -32,7 +32,7 @@
                     </div>
                     <div class="userlistchile">
                         <span class="t1">加入日期：</span>
-                        <span class="t2">{{this.parseTime(userdata.addtime)}}</span>
+                        <span class="t2">{{parseTime(userdata.addtime)}}</span>
                     </div>
                 </div>
                 <div class="userlist">

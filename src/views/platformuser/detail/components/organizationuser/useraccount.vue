@@ -11,19 +11,19 @@
                         <div class="userlist">
                             <div class="userlistchile">
                                 <span class="t1">账户余额：</span>
-                                <span class="t2">1895</span>
+                                <span class="t2">{{usertenant.balance}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">累积充值：</span>
-                                <span class="t2">10000.00 元</span>
+                                <span class="t2">{{usertenant.totalAccumulateBalance}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">累积消费：</span>
-                                <span class="t2">27953.70  元</span>
+                                <span class="t2">{{usertenant.totalAccumulateConsumption}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">提现手续费：</span>
-                                <span class="t2">200.00  元</span>
+                                <span class="t2">0</span>
                             </div>
                         </div>
                     </div>
@@ -39,27 +39,27 @@
                         <div class="usernumber">
                             <div class="userlistchile">
                                 <span class="t1">成员数</span>
-                                <span class="t2">1895</span>
+                                <span class="t2">{{usertenant.memberCount}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">充电度数（度）</span>
-                                <span class="t2">10000.00</span>
+                                <span class="t2">{{usertenant.totalDegree}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">实付金额（元）</span>
-                                <span class="t2">27953.70  元</span>
+                                <span class="t2">{{usertenant.totalPayment}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">充电次数（次）</span>
-                                <span class="t2">27953.70  元</span>
+                                <span class="t2">{{usertenant.totalChargeCount}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">电费（元）</span>
-                                <span class="t2">27953.70  元</span>
+                                <span class="t2">{{usertenant.totalActualCostElectricity}}</span>
                             </div>
                             <div class="userlistchile">
                                 <span class="t1">服务费（元）</span>
-                                <span class="t2">27953.70  元</span>
+                                <span class="t2">{{usertenant.totalActualCostService}}</span>
                             </div>
                         </div>
                     </div>
@@ -85,6 +85,10 @@ export default {
     computed: {
     },
     props: {
+        usertenant:{
+            type: Object,
+            default: () => {}
+        }
     },
     mounted() {
     },

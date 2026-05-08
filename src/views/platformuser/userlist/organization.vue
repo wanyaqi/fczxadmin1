@@ -11,37 +11,37 @@
                         <span>登录账号</span>
                         <el-input v-model="queryParams.user" class='el-input' placeholder="请输入">
                         </el-input>
-                    </div>  
+                    </div>
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>机构名称</span>
-                        <el-input v-model="queryParams.nickName" class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.companyName" class='el-input' placeholder="请输入">
                         </el-input>
-                    </div>  
+                    </div>
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>联系人</span>
-                        <el-input v-model="queryParams.contacts " class='el-input' placeholder="请输入">
+                        <el-input v-model="queryParams.contacts" class='el-input' placeholder="请输入">
                         </el-input>
-                    </div>  
-           
+                    </div>
+
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>手机号码</span>
                         <el-input v-model="queryParams.phone" class='el-input' placeholder="请输入">
                         </el-input>
-                    </div>  
-           
+                    </div>
+
                 </el-col>
                 <el-col :span="8">
                     <div class="searchboxlist">
                         <span>服务费折扣</span>
                         <el-select v-model="queryParams.levelId1" placeholder="请选择" clearable>
-                            <el-option v-for="dict in usersx" :key="dict.value"
-                                :label="dict.label" :value="dict.value" />
+                            <el-option v-for="dict in usersx" :key="dict.value" :label="dict.label"
+                                :value="dict.value" />
                         </el-select>
                     </div>
                 </el-col>
@@ -49,28 +49,29 @@
                     <div class="searchboxlist">
                         <span>机构类型</span>
                         <el-select v-model="queryParams.levelId1" placeholder="请选择" clearable>
-                            <el-option v-for="dict in usertx" :key="dict.value"
-                                :label="dict.label" :value="dict.value" />
+                            <el-option v-for="dict in usertx" :key="dict.value" :label="dict.label"
+                                :value="dict.value" />
                         </el-select>
                     </div>
                 </el-col>
-                
+
                 <el-col :span="24">
                     <div class="filtratebox">
                         <el-button type="primary" size="small" @click="sendtime">查询</el-button>
-                <el-button size="small" @click="reshdata">重置</el-button>
-                        <el-button size="small" @click="exportfun">导出列表</el-button>
+                        <el-button size="small" @click="reshdata">重置</el-button>
+                        <!-- <el-button size="small" @click="exportfun">导出列表</el-button> -->
                     </div>
                 </el-col>
             </el-row>
-                
+
         </div>
         <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
-       <div class="topflextitle" style="display: block;height: auto;padding-bottom: 0px;margin-top: 20px;display: flex;width: 100%;">
+        <div class="topflextitle"
+            style="display: block;height: auto;padding-bottom: 0px;margin-top: 20px;display: flex;width: 100%;">
             <div class="flexdatastyle">
                 <div class="datastyle" style="width: 30%;max-width: 320px;">
                     <span class="t1">机构总数</span>
-                    <span class="t2">8888</span>
+                    <span class="t2">{{ institution }}</span>
                     <div class="t3">
                         <span>较上月同时段</span>
                         <span class="t4">持平</span>
@@ -78,34 +79,28 @@
                 </div>
                 <div class="datastyle" style="width: 30%;max-width: 320px;">
                     <span class="t1">成员总数</span>
-                    <span class="t2">8888</span>
+                    <span class="t2">{{ totaluser }}</span>
                 </div>
                 <div class="datastyle" style="width: 30%;max-width: 320px;">
                     <span class="t1">账户余额（元）</span>
-                    <span class="t2">{{organizationprice}}</span>
+                    <span class="t2">{{ organizationprice }}</span>
                 </div>
             </div>
-        </div>  
+        </div>
         <div style="padding: 20px;box-sizing: border-box;padding-top: 0px;">
             <div class="ordernum">
                 <span class="t1">机构列表</span>
-                <span class="t2">共{{total}}条信息</span>
+                <span class="t2">共{{ total }}条信息</span>
             </div>
-            <div> 
+            <div>
                 <organizationitem :loadingtype="loading" :tabledata="tabledata"></organizationitem>
                 <div style="width: 100%; height: 10px"></div>
                 <div class="pagination">
                     <!-- <el-pagination background layout="prev, pager, next" :total="1000">
                     </el-pagination> -->
-                    <el-pagination
-                    background
-                        @size-change="handleSizeChange"
-                        @current-change="handleCurrentChange"
-                        :hide-on-single-page="true"
-                        :current-page="queryParams.pageNum"
-                        :page-sizes="[10, 20, 50, 100]"
-                        :page-size="queryParams.pageSize"
-                        layout="total, sizes, prev, pager, next, jumper"
+                    <el-pagination background @size-change="handleSizeChange" @current-change="handleCurrentChange"
+                        :hide-on-single-page="true" :current-page="queryParams.pageNum" :page-sizes="[10, 20, 50, 100]"
+                        :page-size="queryParams.pageSize" layout="total, sizes, prev, pager, next, jumper"
                         :total="total">
                     </el-pagination>
                 </div>
@@ -116,76 +111,79 @@
 </template>
 
 <script>
-import { stationList,tenantlist,patronbalance } from "@/api/order/index"
+import { stationList, tenantlist, patronbalance, patroncompanylist, institutiontotal,patronstatistics } from "@/api/order/index"
 import organizationitem from "../components/organizationitem";
 export default {
     name: 'period',
-    dicts: ['charge_mode','user_level'],
+    dicts: ['charge_mode', 'user_level'],
     components: {
         organizationitem
     },
     data() {
         return {
             inputaccount: '',
-            organizationprice:'0.00',
+            organizationprice: '0.00',
+            totaluser: 0,
             radio: 1,
             dialogTableVisible: false,
-            tabledata:[],
-            totalPrice:null,
+            tabledata: [],
+            totalPrice: null,
+            institution: 0,
             dateRange: '',
             dateRange1: '',
             input: '',
-            loading:false,
-            show3:false,
-            usertx:[{value:0,label:'企业单位'},{value:1,label:'个人'}],
-            userly:[{value:0,label:'运营中'},{value:1,label:'禁用中'}],
-            usersx:[{value:0,label:'85折'},{value:1,label:'75折'},{value:2,label:'65折'},{value:3,label:'55折'},{value:4,label:'无折扣'}],
+            loading: false,
+            show3: false,
+            usertx: [{ value: 0, label: '企业单位' }, { value: 1, label: '个人' }],
+            userly: [{ value: 0, label: '运营中' }, { value: 1, label: '禁用中' }],
+            usersx: [{ value: 0, label: '85折' }, { value: 1, label: '75折' }, { value: 2, label: '65折' }, { value: 3, label: '55折' }, { value: 4, label: '无折扣' }],
             queryParams: {
-                userType: 4,
-                user:null,
-                contacts:null,
-                phone:null,
-                startTime:null,
-                time:null,
-                pageNum:1,
-                name:null,
-                pageSize:20
+                user: null,
+                contacts: null,
+                phone: null,
+                companyName: null,
+                startTime: null,
+                time: null,
+                pageNum: 1,
+                name: null,
+                pageSize: 20
             },
-            total:0,
+            total: 0,
         }
     },
     computed: {
 
     },
-    
+
     mounted() {
         this.getstatistics()
     },
     methods: {
-        exportfun(){
+        exportfun() {
             let that = this
             this.download('/statistics/hourStatistics/export', {
                 ...this.queryParams
             }, `小时统计_${new Date().getTime()}.xlsx`)
         },
-        reshdata(){
+        reshdata() {
             this.queryParams = {
-                stationId:null,
-                endTime:null,
-                startTime:null,
-                time:null,
-                pageNum:1,
-                pageSize:20
+                stationId: null,
+                endTime: null,
+                startTime: null,
+                time: null,
+                pageNum: 1,
+                companyName: null,
+                pageSize: 20
             }
             this.dateRange = null
             this.getstatistics()
         },
-        sendtime(){
+        sendtime() {
             this.getstatistics()
         },
         //获取数据
-        
-        getstatistics(){
+
+        getstatistics() {
             this.loading = true
             let that = this
             tenantlist(this.queryParams).then(response => {
@@ -198,20 +196,26 @@ export default {
                 that.tabledata = response.rows
             })
             patronbalance(this.queryParams).then(response => {
-                this.organizationprice= response.data
+                this.organizationprice = response.data
+            })
+            institutiontotal(this.queryParams).then(response => {
+                this.institution = response.data
+            })
+            patronstatistics().then(response => {
+                this.totaluser = response.data.institutionCount
             })
         },
-        paytimefun(val){
-            
-            if(val){
+        paytimefun(val) {
+
+            if (val) {
                 this.queryParams.startTime = val[0]
                 this.queryParams.endTime = val[1]
-            }else{
+            } else {
                 this.queryParams.startTime = null
                 this.queryParams.endTime = null
             }
         },
-        
+
         handleSizeChange(val) {
             this.queryParams.pageSize = val
             this.getstatistics()
@@ -238,6 +242,7 @@ export default {
     display: flex;
     align-items: center;
     width: 100%;
+
     .titlename {
         font-weight: 500;
         font-size: 16px;
@@ -252,6 +257,7 @@ export default {
     height: 34px;
     position: relative;
     margin-bottom: 16px;
+
     span {
         display: inline-block;
         line-height: 34px;
@@ -273,34 +279,42 @@ export default {
     }
 
 }
-.flexdatastyle{
+
+.flexdatastyle {
     display: flex;
-    border-radius: 4px;width: 100%;padding: 10px 0px;background-color: #FAFAFA;
+    border-radius: 4px;
+    width: 100%;
+    padding: 10px 0px;
+    background-color: #FAFAFA;
     background-image: url("../../../assets/images/userjgback.png");
     background-size: 100% 100%;
 }
-.datastyle{
+
+.datastyle {
     padding: 10px 20px;
-   
-    .t1{
+
+    .t1 {
         display: block;
         font-size: 14px;
-color: #333333;
+        color: #333333;
     }
-    .t2{
+
+    .t2 {
         font-weight: 500;
         display: block;
         margin-top: 10px;
-font-size: 24px;
-color: #333333;
+        font-size: 24px;
+        color: #333333;
     }
-    .t3{
+
+    .t3 {
         font-weight: 500;
-font-size: 12px;
-color: #7E7E7E;
-.t4{
-    margin-left: 5px;
-}
+        font-size: 12px;
+        color: #7E7E7E;
+
+        .t4 {
+            margin-left: 5px;
+        }
     }
 }
 

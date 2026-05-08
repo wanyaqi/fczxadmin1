@@ -172,18 +172,18 @@ export default {
 
                 series: [
                     {
-                        name: '订单数量',
+                        name: '',
                         type: 'pie',
                         radius: '38%',
                         //   color: ['#7E8E7E', '#D4D9D7'],
                         tooltip: {
                             // formatter: '{a} <br/>{b}: {c} 占比({d}%)'
-                            formatter: '{b}: ￥{c} <br/>({d}%)'
+                            formatter: '{b}: {c} <br/>({d}%)'
                         },
-                        color: ['#E4893A', '#F3BB66', '#323232', '#A9ADB2'],
+                        // color: ['#E4893A', '#F3BB66', '#323232', '#A9ADB2'],
                         label: {
                             alignTo: 'edge',
-                            formatter: '{d}%\n{b}\n￥{c}',
+                            formatter: '{d}%\n{b}\n{c}',
                             minMargin: 5,
                             edgeDistance: 10,
                             lineHeight: 15,
@@ -195,10 +195,8 @@ export default {
                             }
                         },
                         data: [
-                            { value: ecdata.integerPayPrice, name: '米豆' },
-                            { value: ecdata.wechatPayPrice, name: '微信' },
-                            { value: ecdata.alipayPayPrice, name: '支付宝' },
-                            { value: ecdata.balancePayPrice, name: '余额' },
+                            { value: ecdata.merchantCount, name: '电站商户' },
+                            { value: ecdata.shopSupplierCount, name: '商城商户' },
                         ],
                         emphasis: {
                             itemStyle: {
@@ -220,6 +218,8 @@ export default {
         },
 
         initEcharts1(ecdata) {
+            console.log('ecdata11111')
+            console.log(ecdata)
             let that  = this
             // 饼图
             const option = {
@@ -235,15 +235,15 @@ export default {
 
                 series: [
                     {
-                        name: '订单数量',
+                        name: '',
                         type: 'pie',
                         radius: '38%',
                         //   color: ['#7E8E7E', '#D4D9D7'],
                         tooltip: {
                             // formatter: '{a} <br/>{b}: {c} 占比({d}%)'
-                            formatter: '{b}: ￥{c} <br/>({d}%)'
+                            formatter: '{b}: {c} <br/>({d}%)'
                         },
-                        color: ['#F5BB4F', '#98A682', '#334553'],
+                        // color: ['#F5BB4F', '#98A682', '#334553'],
                         label: {
                             alignTo: 'edge',
                             formatter: '{d}%\n{b}\n{c}',
@@ -257,11 +257,7 @@ export default {
                                 }
                             }
                         },
-                        data: [
-                            { value: ecdata.appChargeOrderCount || 0, name: 'APP' },
-                            { value: ecdata.minChargeOrderCount|| 0, name: '小程序' },
-                            { value: ecdata.thirdChargeOrderCount|| 0, name: '三方平台' },
-                        ],
+                        data: ecdata,
                         emphasis: {
                             itemStyle: {
                                 shadowBlur: 10,

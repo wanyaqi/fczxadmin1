@@ -41,8 +41,8 @@
           <span class="name">APP</span>
         </div>
         <div class="usernum">
-          <span>APP本月新增用户：<b style="color: #F56D1C;">{{homeData.monthChargeAccountNumber}}</b>人</span>
-          <span>小程序本月新增用户：<b style="color: #F56D1C;">{{homeData.monthTotalAccountNumber}}</b>人</span>
+          <span>APP本月新增用户：<b style="color: #F56D1C;">{{useraddcount.appCount}}</b>人</span>
+          <span>小程序本月新增用户：<b style="color: #F56D1C;">{{useraddcount.miniAppCount}}</b>人</span>
         </div>
       </div>
     </div>
@@ -51,12 +51,13 @@
 
 <script>
 import * as echarts from "echarts";
-import { patronsource} from "@/api/order/index"
+import { patronsource,monthlystatistics} from "@/api/order/index"
 export default {
   data() {
     return {
       myChart: {},
       myChart1: {},
+      useraddcount:{},
       usercount:{},
       pieName: [],
       myChartStyle: { float: "left", width: "200px", height: "200px" } //图表样式
@@ -73,16 +74,18 @@ export default {
   methods: {
     patronsexFun(){
       patronsource().then(response => {
-        console.log('response.dataresponse.dataresponse.data')
+
+        
+      monthlystatistics().then(response1 => {
+        this.useraddcount = response1.data
         this.usercount = response.data
-        console.log(response.data)
-        this.initEcharts(response.data)
+        this.initEcharts({...response.data,...response1.data})
+      })
       })
     },
     initEcharts(e) {
       let that = this
       let ecdata={}
-      console.log(ecdata)
       // 饼图
       const option = {
         tooltip: {
@@ -162,8 +165,8 @@ export default {
               show: false
             },
             data: [
-              { value: ecdata.monthMinAccountNumber|| 20, name: '小程序用户' },
-              { value: ecdata.monthAppAccountNumber|| 60, name: 'APP用户' }
+              { value: e.miniAppCount||0, name: '小程序用户' },
+              { value: e.appCount||0, name: 'APP用户' }
             ]
           }
         ]
