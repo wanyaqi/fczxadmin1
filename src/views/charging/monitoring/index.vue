@@ -296,10 +296,6 @@
             <div>
                 <div style="width: 100%; height: 10px"></div>
                 <div class="pagination">
-                    <el-pagination background layout="prev, pager, next" :total="total">
-                    </el-pagination>
-                </div>
-                <div class="pagination">
                     <!-- <el-pagination background layout="prev, pager, next" :total="1000">
                     </el-pagination> -->
                     <el-pagination

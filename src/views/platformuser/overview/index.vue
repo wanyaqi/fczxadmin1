@@ -646,21 +646,4 @@ export default {
     height: 22px;
   }
 }
-
-// <div class="boxlist">
-//           <div class="titleboxlist">
-//             <span class="t1">终端状态</span>
-//             <span class="t2">电站监控</span>
-//           </div>
-//           <div class="datalistbox">
-//             <div class="datalistlable">直流</div>
-//             <el-row :gutter="10">
-//               <el-col :span="4">
-//                 <div class="datalistnum">
-//                   <span class="t1">充电中</span>
-//                   <span class="t2">3</span>
-//                 </div>
-//               </el-col>
-//             </el-row>
-//           </div>
-//         </div></style>
+</style>
