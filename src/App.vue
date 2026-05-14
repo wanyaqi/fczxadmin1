@@ -25,7 +25,7 @@ export default {
 			font-weight: normal;
 			font-style: normal;
 		}
-  
+  *{font-family: PingFang SC, PingFang SC;}
 .searchboxlist .el-input__inner {
     padding-left: 80px !important;
 }
@@ -49,7 +49,6 @@ export default {
 .searchboxlist3 .el-input__inner {
     padding-left: 110px !important;
 }
-
 .searchboxlist .el-select--medium,.searchboxlist .el-date-editor{
   width: 100% !important;
 }

@@ -87,7 +87,7 @@ export const constantRoutes = [
         meta: { title: '个人中心', icon: 'user' }
       }
     ]
-  }
+  },
 ]
 
 // 动态路由，基于用户权限动态去加载
@@ -242,6 +242,20 @@ export const dynamicRoutes = [
         path: 'add',
         component: () => import('@/views/platformuser/detail/addcommercial'),
         name: 'AddCommercial',
+        meta: { title: '添加商户', }
+      }
+    ]
+  },
+  {
+    path: '/information/publish',
+    component: Layout,
+    hidden: true,
+    permissions: ['information:page:article'],
+    children: [
+      {
+        path: 'article',
+        component: () => import('@/views/information/publish'),
+        name: 'Addarticle',
         meta: { title: '添加商户', }
       }
     ]

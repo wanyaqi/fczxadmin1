@@ -1,10 +1,11 @@
 <template>
     <div class="content">
-        <topuser></topuser>
-        <useraccount></useraccount>
+        <topuser :franchisedata="franchisedata"></topuser>
+        <useraccount :franchisedata="franchisedata"></useraccount>
        <!--  <usertable></usertable> -->
         <div class="tabmenu" style="padding-top: 20px;">
-            <div class="numbox">
+            {{ franchisedata.type }}
+            <div class="numbox" v-if="franchisedata.type != 2">
                 <div class="numboxitem">
                     <div class="numtop">
                         <span>电站数量（个）</span>
@@ -20,17 +21,17 @@
                     </div>
                     <div class="numcontent">
                         <img src="../../../assets/images/order/men01.png" alt="">
-                        <span>25</span>
+                        <span>{{statistics.pileCount}}</span>
                     </div>
                 </div>
                 <div class="numboxitem">
                     <div class="numtop">
                         <span>电枪数量（个）</span>
-                        <strong>直流：48 交流：02</strong>
+                        <strong>直流：{{statistics.gunDcCount}} 交流：{{statistics.gunAcCount}}</strong>
                     </div>
                     <div class="numcontent">
                         <img src="../../../assets/images/order/men02.png" alt="">
-                        <span>50</span>
+                        <span>{{ statistics.gunTotal }}</span>
                     </div>
                 </div>
                 <div class="numboxitem">
@@ -39,12 +40,12 @@
                     </div>
                     <div class="numcontent">
                         <img src="../../../assets/images/order/men03.png" alt="">
-                        <span>23568743.54</span>
+                        <span>{{ statistics.totalChargeAmount }}</span>
                     </div>
                 </div>
             </div>
             
-            <div class="numbox">
+            <div class="numbox" v-else>
                 <div class="numboxitem numboxitem1">
                     <div class="numtop">
                         <span>在售商品（件）</span>
@@ -99,7 +100,7 @@
                 <span class="t1">商品数据</span>
                 <span class="t2">共200条信息</span>
             </div>
-            <commerce></commerce>
+            <commerce :stationList="stationList"></commerce>
             <shopcommerce></shopcommerce>
             <div style="display: flex;justify-content: center;align-items: center;padding-top: 20px;">
                 <el-pagination background layout="prev, pager, next" :total="1000">
@@ -115,13 +116,19 @@ import topuser from "./components/commercial/topuser";
 import useraccount from "./components/commercial/useraccount";
 import commerce from "./components/commercial/commerce";
 import shopcommerce from "./components/commercial/shopcommerce";
+import { userfranchiseDetail,userfranchisestatistics } from "@/api/order/index"
 
 export default {
     name: 'realorder',
     data() {
         return {
             activeName: 'second',
-            dateRange: []
+            dateRange: [],
+            franchisedata: {
+                stationList: [],
+            },         
+            statistics:{},  
+            stationList: [],
         }
     },
     components: {
@@ -135,6 +142,8 @@ export default {
     props: {
     },
     mounted() {
+        let id = this.$route.params&&this.$route.params.id
+        this.getuserfranchiseDetailfun(id)
     },
     methods: {
         handleClick(tab, event) {
@@ -142,6 +151,28 @@ export default {
         },
         timeChange() {
 
+        },
+        //获取用户详情
+        getuserfranchiseDetailfun(id){
+            userfranchiseDetail({Id:id}).then(res=>{
+                const nowTime = Math.floor(Date.now() / 1000);
+                // 目标时间戳
+                const targetTime = res.data.addtime;
+                // 相差秒数
+                const diffSec = nowTime - targetTime;
+                // 换算成天数
+                const diffDay = diffSec / (24 * 60 * 60);
+
+                res.data.diffDay = Math.ceil(diffDay)
+                this.franchisedata= res.data
+                this.stationList = res.data.stationList
+                console.log(res)
+            })
+            userfranchisestatistics({Id:id}).then(res=>{
+                console.log('电站数量的')
+                console.log(res)
+                this.statistics = res.data
+            })
         }
     }
 }

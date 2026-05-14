@@ -112,7 +112,7 @@
                     <span class="t2">{{userdata.products.total}}</span>
                     <div class="t3">
                         <span>出售中{{userdata.products.inSale}}</span>
-                        <span class="t4">厂库中{{userdata.products.inWarehouse}}</span>
+                        <span class="t4">仓库中{{userdata.products.inWarehouse}}</span>
                     </div>
                 </div>
             </div>

@@ -2,71 +2,57 @@
     <div class="content tablestyle" style="width: 100%;">
         <el-table  v-loading="loadingtype" :data.sync="tabledata" @sort-change="sortchange" :max-height="tableAotoHeight" style="width: 100%"  highlight-current-row  :header-cell-style="tableRowClassName">
             <!-- <el-table-column label="电站信息" min-width="260" prop="addtime"></el-table-column> -->
-            <el-table-column label="用户ID" min-width="70">
-                <template>
-                    <span>0001</span>
-                </template>
+            <el-table-column label="用户ID" min-width="70" prop="customerId">
             </el-table-column>
-            <el-table-column label="登录账号" min-width="140">
-                <template>
-                    <span>15536101000</span>
-                </template>
+            <el-table-column label="登录账号" min-width="140" prop="user">
             </el-table-column>
-            <el-table-column label="用户昵称" min-width="160">
-                <template>
-                    <span>蜂潮智行_2A8MH</span>
-                </template>
+            <el-table-column label="用户昵称" min-width="160" prop="nickname">
             </el-table-column>
             <el-table-column label="性别" min-width="80">
-                <template>
-                    <span>女</span>
+                <template slot-scope="scope">
+                    <span>{{ scope.row.sex == 0?'保密': scope.row.sex == 1?'男':scope.row.sex == 2?'女':'未知' }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="手机号码" min-width="140">
-                <template>
-                    <span>15536101000</span>
+            <el-table-column label="手机号码" min-width="140" prop="phone">
+            </el-table-column>
+            <el-table-column label="用户星级">
+                <template slot-scope="scope">
+                    <span style="color: #F56D1C;" v-if="scope.row.level!=0">VIP {{scope.row.level}}</span>
+                    <span v-else>-</span>
                 </template>
             </el-table-column>
-            <el-table-column label="用户星级" min-width="100">
-                <template>
-                    <span style="color: #F56D1C;">VIP 1</span>
+            <el-table-column label="用户头衔" width="140" prop="title">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.title" style="color: #F56D1C;">{{scope.row.title}}</span>
+                    <span v-else>-</span>
                 </template>
             </el-table-column>
-            <el-table-column label="用户头衔" min-width="140">
-                <template>
-                    <span style="color: #F56D1C;">先锋体验官</span>
+            <el-table-column label="首次来源" width="140">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.source==40001">微信小程序</span>
+                    <span v-else-if="scope.row.source==40002">APP</span>
+                    <span v-else>-</span>
                 </template>
             </el-table-column>
-            <el-table-column label="首次来源" min-width="120">
-                <template>
-                    <span>微信小程序</span>
+            <el-table-column label="系统属性" width="100">
+                <template slot-scope="scope">
+                    <span v-if="scope.row.systemSource==41002">Android</span>
+                    <span v-else-if="scope.row.systemSource==41001">IOS</span>
+                    <span v-else>-</span>
                 </template>
             </el-table-column>
-            <el-table-column label="系统属性" min-width="100">
-                <template>
-                    <span>Android</span>
-                </template>
+            <el-table-column label="余额" width="100" prop="balance" sortable>
             </el-table-column>
-            <el-table-column label="余额" min-width="100" sortable="custom" prop="banla">
-                <template>
-                    <span>3000</span>
-                </template>
+            <el-table-column label="米豆" width="100" prop="integral" sortable>
             </el-table-column>
-            <el-table-column label="米豆" min-width="100" sortable="custom" prop="topup">
-                <template>
-                    <span>3000</span>
-                </template>
-            </el-table-column>
-            <el-table-column label="E值" min-width="100" sortable="custom" prop="consumption">
-                <template>
-                    <span>3000</span>
-                </template>
+            <el-table-column label="E值" width="100" prop="evalue" sortable>
             </el-table-column>
             <el-table-column fixed="right" label="详情" width="160">
                 <!-- consumption -->
-                <template>
+                <template slot-scope="scope">
                     <el-button type="text" size="small">充值</el-button>
-                    <el-button type="text" size="small">查看详情</el-button> <el-popconfirm
+                    <el-button type="text" size="small" @click="todetail(scope.row.customerId)">查看详情</el-button>
+                    <el-popconfirm
                         confirm-button-text='确定'
                         cancel-button-text='取消'
                         icon="el-icon-info"
@@ -119,6 +105,11 @@ export default {
     },
     methods: {
         
+        todetail(id){            
+            // this.$router.push({ path: "/platformusers/user/detail/100" });
+            
+            this.$router.push({ path: "/platformusers/user-data/detail/"+id});
+        },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};
         

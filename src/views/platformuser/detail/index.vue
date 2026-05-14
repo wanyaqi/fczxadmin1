@@ -196,7 +196,7 @@ import midou from "./components/midou";
 import balancee from "./components/balancee";
 import articleitem from "./components/articleitem";
 
-import { usercustomerDetail } from "@/api/order/index"
+import { usercustomerDetail,historyList } from "@/api/order/index"
 export default {
     name: 'realorder',
     data() {
@@ -212,6 +212,10 @@ export default {
                 shopOrderStatistics:[],
                 vehicleList:[]
             },
+            querycharge:{
+                pageNum:1,
+                pageSize:20,
+            }
         }
     },
     components: {
@@ -238,6 +242,12 @@ export default {
         handleClick(tab, event) {
             console.log(tab, event);
         },
+        historyListfun(){
+            historyList({user:this.userdata.patronInfo.user,...this.querycharge}).then(response => {
+                console.log('永不定单')
+               console.log(response)
+            })
+        },
         customerDetail(id){
             let that = this
             usercustomerDetail({Id:id}).then(response => {
@@ -253,6 +263,7 @@ export default {
                 console.log('相差天数：', Math.ceil(diffDay));
                 response.data.patronInfo.diffDay = Math.ceil(diffDay)
                 this.userdata = response.data
+                this.historyListfun()
             })
         },
         

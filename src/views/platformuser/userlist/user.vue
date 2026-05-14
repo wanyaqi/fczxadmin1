@@ -97,7 +97,7 @@
                 <span class="t2">共{{total}}条信息</span>
             </div>
             <div> 
-                <useritem :loadingtype="loading" :tabledata="tabledata"></useritem>
+                <useritem :loadingtype="loading" :tabledata="tabledata" @showtopupfun="showtopupfun"></useritem>
                 <div style="width: 100%; height: 10px"></div>
                 <div class="pagination">
                     <!-- <el-pagination background layout="prev, pager, next" :total="1000">
@@ -117,20 +117,24 @@
             </div>
 
         </div>
+        <topup :showtopup="showtopup" @showtopupfun="showtopupfun"></topup>
     </div>
 </template>
 
 <script>
 import { stationList,patronlist } from "@/api/order/index"
 import useritem from "../components/useritem";
+import topup from "../components/topup";
+
 export default {
     name: 'period',
     dicts: ['charge_mode','user_level'],
     components: {
-        useritem
+        useritem,topup
     },
     data() {
         return {
+            showtopup:false,
             inputaccount: '',
             radio: 1,
             dialogTableVisible: false,
@@ -171,6 +175,9 @@ export default {
         this.getstatistics()
     },
     methods: {
+        showtopupfun(val){
+            this.showtopup = val
+        },
         exportfun(){
             let that = this
             this.download('/statistics/hourStatistics/export', {

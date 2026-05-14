@@ -49,7 +49,7 @@
             </el-table-column>
             <el-table-column fixed="right" label="详情" width="160">
                 <template slot-scope="scope">
-                    <el-button type="text" size="small">充值</el-button>
+                    <el-button type="text" size="small" @click="showtopupfun">充值</el-button>
                     <el-button type="text" size="small" @click="todetail(scope.row.customerId)">查看详情</el-button>
                     <el-popconfirm
                         confirm-button-text='确定'
@@ -107,6 +107,9 @@ export default {
             // this.$router.push({ path: "/platformusers/user/detail/100" });
             
             this.$router.push({ path: "/platformusers/user-data/detail/"+id});
+        },
+        showtopupfun(){
+            this.$emit('showtopupfun',true)
         },
         sortChange(column, prop, order ){
             console.log(column, prop, order )

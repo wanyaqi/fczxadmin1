@@ -30,31 +30,28 @@
                     <span>0.00</span>
                 </template>
             </el-table-column>
-            <el-table-column label="登录账号" width="140" prop="phone">
+            <el-table-column label="登录账号" width="140" prop="userName">
             </el-table-column>
             <el-table-column label="联系人" width="100" prop="legalName">
             </el-table-column>
-            <el-table-column label="手机号码" width="140" prop="legalMobile">
+            <el-table-column label="手机号码" width="140" prop="phone">
             </el-table-column>
-            <el-table-column label="电站数量" width="100">
-                <template>
-                    <span>2</span>
-                </template>
+            <el-table-column label="电站数量" width="100"  prop="stationCount">
             </el-table-column>
-            <el-table-column label="终端数量" width="100">
-                <template>
-                    <span>200</span>
-                </template>
+            <el-table-column label="终端数量" width="100"  prop="gunCount">
             </el-table-column>
-            <el-table-column label="商品数量" width="100">
-                <template>
-                    <span>3000</span>
+            <el-table-column label="商品数量" width="100" prop="productCount">
+            </el-table-column>
+            <el-table-column label="状态" width="80" prop="state">
+                <template slot-scope="scope">
+                    <span style="color: red" v-if=" scope.row.state == 100">禁用</span>
+                    <span style="color: #03BF8F;" v-if=" scope.row.state == 110">启用</span>
                 </template>
             </el-table-column>
             <el-table-column fixed="right" label="详情" width="160">
-                <template >
-                    <el-button type="text" size="small">编辑</el-button>
-                    <el-button type="text" size="small" @click="todetail">查看详情</el-button>
+                <template  slot-scope="scope">
+                    <el-button type="text" size="small" @click="toedit(scope.row)">编辑</el-button>
+                    <el-button type="text" size="small" @click="todetail(scope.row)">查看详情</el-button>
                     <el-popconfirm
                         confirm-button-text='确定'
                         cancel-button-text='取消'
@@ -107,8 +104,11 @@ export default {
        
     },
     methods: {  
-        todetail(){
-            this.$router.push({ path: "/platformusers/user-commercial/detail/"+20});
+        todetail(data){
+            this.$router.push({ path: "/platformusers/user-commercial/detail/"+data.merchantId});
+        },
+        toedit(data){
+            this.$router.push({ path: "/platformusers/add-commercial/add?id="+data.merchantId});
         },
         tableRowClassName({ row, column, rowIndex, columnIndex }) {
         let rowBackground = {};

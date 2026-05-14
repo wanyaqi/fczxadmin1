@@ -124,12 +124,12 @@
                             </div>
                            
                         </div>
-                        <!-- <img class="toleft" src="../../../assets/images/order/iconjia.png" alt=""> -->
+                        <img class="toleft" src="../../../assets/images/order/iconjian.png" alt="">
                     </div>
                 </el-col>
-                <el-col :xs="24" :sm="24" :md="24" :lg="6">
+                <el-col :xs="24" :sm="24" :md="12" :lg="4">
                     <div class="occupynameleft occupynameleftimg" >
-                        <span class="t1">蜂潮智行平台活动优惠补贴</span>
+                        <span class="t1">蜂潮智行平台活动</span>
                         <div class="t2"> 
                             <span>{{staticsData.subsidyAmount}}</span>  
                         </div>
@@ -145,10 +145,25 @@
                                 </div>
                                 <span>{{item.price}}</span>
                             </div>
-                            <img v-if="index != 2" src="../../../assets/images/order/addicon.png" alt="">
+                            <img v-if="index != 1" src="../../../assets/images/order/addicon.png" alt="">
                             </div>
                            
                         </div>
+                    </div>
+                </el-col>
+                <el-col :xs="24" :sm="24" :md="12" :lg="2">
+                    <div class="occupynameleft" style="background: #fee5af;">
+                        <span class="t1">米豆
+
+                            <el-tooltip class="item"  effect="light" placement="top">
+                                        <div slot="content">米豆是平台虚拟资产，可抵扣充电费用。</div>
+                                        <img style="width: 10px;height: 10px;" src="../../../assets/images/order/ywicon.png" alt="">
+                                    </el-tooltip>
+                        </span>
+                        <div class="t2"> 
+                            <span>{{itemlist1md}}</span>  
+                        </div>
+                        
                     </div>
                 </el-col>
             </el-row>
@@ -280,9 +295,10 @@ export default {
             ],
             itemlist1:[
                 {name:'平台卡券',remark:'平台营销发放，用户抵扣消费。',price:0,id:1},
-                {name:'米豆',remark:'米豆是平台虚拟资产，可抵扣充电费用。',price:0,id:2},
                 {name:'会员折扣',remark:'平台星级用户可享受的充电服务费折扣。',price:0,id:3}
             ],
+            itemlist1md:0,
+            itemlist2:[{name:'米豆',remark:'米豆是平台虚拟资产，可抵扣充电费用。',price:0,id:2},],
             queryParams: {
                 stationId:null,
                 endTime:null,
@@ -338,10 +354,12 @@ export default {
             plastatics(this.queryParams).then(response => {
                 
                 if(response.code == 200){
+                    response.data.subsidyAmount = parseFloat(response.data.discountAmount)+parseFloat(response.data.levelRateAmount)
                     this.staticsData = response.data
                     this.itemlist1[0].price = response.data.discountAmount
-                    this.itemlist1[1].price = response.data.integralAmount
-                    this.itemlist1[2].price = response.data.levelRateAmount
+                    this.itemlist1[1].price = response.data.levelRateAmount
+                    // this.itemlist2[0].price = response.data.integralAmount
+                    this.itemlist1md=response.data.integralAmount
                     this.itemlist[0].price = response.data.merchantCouponAmount
                     this.itemlist[1].price = response.data.merchantDiscountAmount
                     this.itemlist[2].price = response.data.sassAmount

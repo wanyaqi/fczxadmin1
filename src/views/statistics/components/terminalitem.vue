@@ -31,7 +31,7 @@
         <template slot-scope="scope">
                     <span>{{(scope.row.chargeOrderDuration / 60).toFixed(2)}}</span>
                 </template>
-      </el-table-column>
+      </el-table-column>a
       <el-table-column
         prop="chargeOrderCount"
         label="充电次数（次)"

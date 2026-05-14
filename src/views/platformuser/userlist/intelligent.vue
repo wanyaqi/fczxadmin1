@@ -97,7 +97,7 @@
 </template>
 
 <script>
-import { stationList,statistics_hourStatistics } from "@/api/order/index"
+import { stationList,statistics_hourStatistics,patronlist } from "@/api/order/index"
 import intelligentitem from "../components/intelligentitem";
 export default {
     name: 'period',
@@ -125,6 +125,7 @@ export default {
                 time:null,
                 pageNum:1,
                 name:null,
+                userType:2,
                 pageSize:20
             },
             total:0,
@@ -151,6 +152,7 @@ export default {
                 startTime:null,
                 time:null,
                 pageNum:1,
+                userType:2,
                 pageSize:20
             }
             this.dateRange = null
@@ -164,7 +166,7 @@ export default {
         getstatistics(){
             this.loading = true
             let that = this
-            statistics_hourStatistics(this.queryParams).then(response => {
+            patronlist(this.queryParams).then(response => {
                 
                 that.tabledata=[]
                 

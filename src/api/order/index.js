@@ -190,6 +190,23 @@ export function usertenantDetail(data) {
     params: data
   })
 }
+//商户用户详情
+export function userfranchiseDetail(data) {
+  return request({
+    url: '/franchise/'+data.Id,
+    method: 'get',
+    params: data
+  })
+}
+//商户电站数量
+
+export function userfranchisestatistics(data) {
+  return request({
+    url: '/franchise/statistics/'+data.Id,
+    method: 'get',
+    params: data
+  })
+}
 //经营总览header
 export function busheader(data) {
   return request({
@@ -636,7 +653,14 @@ export function tenantbalance(data) {
     params: data
   })
 }
-
+//新增商户
+export function franchiseadd(data) {
+  return request({
+    url: '/franchise',
+    method: 'post',
+    data: data
+  })
+}
 //
 export function profitstatistics(data) {
   return request({

@@ -119,7 +119,7 @@
                         <img src="../../../../assets/images/accicon02.png" alt="">
                         <span>收货地址</span>
                     </div>
-                    <div class="usernameinfo">
+                    <div class="usernameinfo" style="overflow-y: scroll;height: 160px;">
                         <div class="userlist" v-for="(item,index) in addressList" :key="index">
                             <div class="userlistchile">
                                 <span class="t1">收件人 ：</span>
@@ -133,6 +133,10 @@
                                 <span class="t1">收货地址：</span>
                                 <span class="t2" style="flex: 1;">{{item.province+item.city+item.county+item.address}}</span>
                             </div>
+                        </div>
+                        <div class="noaddress" v-if="addressList.length == 0">
+                            <img src="../../../../assets/images/nopage.png" alt="">
+                            <span>暂无收货地址</span>
                         </div>
                     </div>
                 </div>
@@ -285,7 +289,22 @@ export default {
         width: 94px;
         height: 94px;
     }
-
+    .noaddress{
+        width: 100%;
+        img{
+            width: 114px;
+            height: 100px;
+            margin: 0 auto;
+            display: block;
+        }
+        span{
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #74726B;
+        }
+    }
     .userlist {
         display: flex;
     flex-wrap: wrap;  /* 自动换行 */

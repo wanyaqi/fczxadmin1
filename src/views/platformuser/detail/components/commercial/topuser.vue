@@ -7,22 +7,22 @@
             <div class="usernameinfo">
                 <div style="display: flex;">
                 <div class="userlist">
-                    <span class="tnumber">入驻蜂潮智行的第 525 天</span>
+                    <span class="tnumber">入驻蜂潮智行的第 {{franchisedata.diffDay}} 天</span>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">运营商名称：</span>
-                        <span class="t2">乐聪（山西）智能科技有限公司</span>
+                        <span class="t2">{{franchisedata.corporatePaymentAccountName}}</span>
                         <img src="../../../../../assets/images/useredit.png" alt="">
                     </div>
                     <div class="userlistchile">
                         <span class="t1">加入日期：：</span>
-                        <span class="t2">2023-02-19</span>
+                        <span class="t2">{{parseTime(franchisedata.addtime)}}</span>
                     </div>
                 </div>
                 </div>
                 <div class="userlist">
                     <div class="userlistchile">
                         <span class="t1">登录账号：</span>
-                        <span class="t2">18396568956</span>
+                        <span class="t2">{{franchisedata.userName||'-'}}</span>
                     </div>
                     <div class="userlistchile  userlistchile1">
                         <span class="t1">登录密码：</span>
@@ -31,37 +31,37 @@
                     </div>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">归属地区：：</span>
-                        <span class="t2">长治市 潞州区</span>
+                        <span class="t2">{{franchisedata.bankAddress}}</span>
                     </div>
                 </div>
                 <div class="userlist">
                     <div class="userlistchile">
                         <span class="t1">联系人：</span>
-                        <span class="t2">霍凯泽</span>
+                        <span class="t2">{{franchisedata.contacts}}</span>
                     </div>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">联系电话：</span>
-                        <span class="t2">183 3550 5061</span>
+                        <span class="t2">{{franchisedata.phone}}</span>
                     </div>
                     <div class="userlistchile">
                         <span class="t1">加盟属性：</span>
-                        <span class="t2">加盟</span>
+                        <span class="t2">{{franchisedata.merchantType==5100?'自营':'加盟'}}</span>
                     </div>
                 </div>
                 <div class="userlist" style="min-width: 240px;">
                     <div class="userlistchile">
                         <span class="t1">抽佣比例：</span>
-                        <span class="t2">6%</span>
+                        <span class="t2">{{franchisedata.commissionRate?franchisedata.commissionRate+'%':'-'}}</span>
                         <img src="../../../../../assets/images/useredit.png" alt="">
                     </div>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">电站名称：</span>
-                        <span class="t2">蜂潮智行-乐聪【定昌卫生院】</span>
+                        <span class="t2">{{franchisedata.stationList?franchisedata.stationList[0]?franchisedata.stationList[0].name:'-':'-'}}</span>
                         <img src="../../../../../assets/images/useredit.png" alt="">
                     </div>
                     <div class="userlistchile userlistchile1">
                         <span class="t1">店铺名称：</span>
-                        <span class="t2">北方水城旗舰店</span>
+                        <span class="t2">-</span>
                         <img src="../../../../../assets/images/useredit.png" alt="">
                     </div>
                     <!-- <div style="height: 20px;">
@@ -82,6 +82,12 @@ export default {
     computed: {
     },
     props: {
+        franchisedata: {
+            type: Object,
+            default: () => {
+                return {}
+            }
+        }
     },
     mounted() {
     },
