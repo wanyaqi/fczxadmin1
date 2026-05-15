@@ -2,7 +2,7 @@
     <div class="content">
         <div class="topflextitle">
             <div class="titlename">话题列表</div>
-            <div class="opartice" @click="topublish()">
+            <div class="opartice" @click="openshowadd = true">
                 <img src="../../../assets/images/fy03.png" alt="">
                 <span>新增话题</span>
             </div>
@@ -102,7 +102,7 @@
                                             <img src="../../../assets/images/profile.jpg" alt="">
                                         </div>
                                         <span class="t11">333人参与</span>
-                                        <span class="t12" @click="openshow=true">详情</span>
+                                        <span class="t12" @click="openshow = true">详情</span>
                                         <span class="t13">删除</span>
                                     </div>
                                 </div>
@@ -122,12 +122,7 @@
             </div>
         </div>
         <div class="openarticle">
-            <el-drawer
-                title="话题详情"
-                :wrapperClosable="false"
-                :visible.sync="openshow"
-                size="800px"
-                direction="rtl">
+            <el-drawer title="话题详情" :wrapperClosable="false" :visible.sync="openshow" size="800px" direction="rtl">
                 <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
                 <div class="topicinfo">
                     <span class="t4">基本信息</span>
@@ -138,7 +133,8 @@
                         </div>
                         <div class="t5">
                             <span class="t1">话题内容：</span>
-                            <span class="t2">话题公发布内容仅限【文章】形式公发布内容仅限形式公发布内容仅限形式公发布内容仅限【文章】形式公发布内容仅形式公发布内容仅形式公发布话题公发布内容仅限【文章】形式公发布内容仅限形式公发布内容仅限形式公发布内容仅限话题公发布内容仅限【文章】形式公发布内容仅限形式公发布内容仅限形式公发布内容仅限【文章】形式公发布内容仅形式公发布内容仅形式公发布话题公发布内容仅限【文章】形式公发布内容仅限形式公发布内容仅限形式公发布内容仅限</span>
+                            <span
+                                class="t2">话题公发布内容仅限【文章】形式公发布内容仅限形式公发布内容仅限形式公发布内容仅限【文章】形式公发布内容仅形式公发布内容仅形式公发布话题公发布内容仅限【文章】形式公发布内容仅限形式公发布内容仅限形式公发布内容仅限话题公发布内容仅限【文章】形式公发布内容仅限形式公发布内容仅限形式公发布内容仅限【文章】形式公发布内容仅形式公发布内容仅形式公发布话题公发布内容仅限【文章】形式公发布内容仅限形式公发布内容仅限形式公发布内容仅限</span>
                         </div>
                         <div class="t5">
                             <span class="t1">活动时间：</span>
@@ -170,7 +166,59 @@
                         </div>
                     </div>
                 </div>
-                </el-drawer>
+            </el-drawer>
+        </div>
+
+        <div class="openarticle">
+            <el-drawer title="新增话题" :wrapperClosable="false" :visible.sync="openshowadd" size="800px" direction="rtl">
+                <div style="width: 100%;height: 10px;background-color: #f5f5f5;"></div>
+                <div class="topicinfo">
+                    <span class="t4">基本信息</span>
+                    <div style="background-color: #f5f5f5;padding: 20px;box-sizing: border-box;">
+                        <el-form ref="form" :model="form" label-width="80px">
+                            <el-form-item label="话题名称">
+                                <el-input v-model="form.name" placeholder="请输入话题名称"></el-input>
+                            </el-form-item>
+                            <el-form-item label="话题内容">
+                                <el-input v-model="form.name1" placeholder="请输入话题内容" type="textarea" :rows="5"></el-input>
+                            </el-form-item>
+                           
+                            <el-form-item label="活动时间">
+                                <el-col :span="11">
+                                    <el-date-picker type="date" placeholder="选择日期" v-model="form.date1"
+                                        style="width: 100%;"></el-date-picker>
+                                </el-col>
+                                <el-col class="line" :span="2">-</el-col>
+                                <el-col :span="11">
+                                    <el-time-picker placeholder="选择时间" v-model="form.date2"
+                                        style="width: 100%;"></el-time-picker>
+                                </el-col>
+                            </el-form-item>
+                            <el-form-item label="活动对象">
+                                <el-radio-group v-model="form.resource">
+                                    <el-radio label="蜂潮智行C端用户"></el-radio>
+                                    <el-radio label="星级用户"></el-radio>
+                                    <el-radio label="全网用户"></el-radio>
+                                </el-radio-group>
+                            </el-form-item>
+                            <el-form-item label="奖励类型">
+                                <el-radio-group v-model="form.resource">
+                                    <el-radio label="否"></el-radio>
+                                    <el-radio label="米豆奖励"></el-radio>
+                                    <el-radio label="红包奖励"></el-radio>
+                                </el-radio-group>
+                            </el-form-item>
+                            <el-form-item label="奖励数量">
+                                <el-input  v-model="form.desc" placeholder="请输入奖励米豆数量"></el-input>
+                            </el-form-item>
+                            <el-form-item>
+                                <el-button type="primary" @click="onSubmit">创建</el-button>
+                                <el-button @click="openshowadd = false">取消</el-button>
+                            </el-form-item>
+                        </el-form>
+                    </div>
+                </div>
+            </el-drawer>
         </div>
     </div>
 </template>
@@ -191,7 +239,8 @@ export default {
             total: 0,
             loading: true,
             tabledata: [],
-            openshow:false,
+            openshow: false,
+            openshowadd: false,
             statuslist: [{ value: 0, label: '默认排序' }, { value: 1, label: '点击量' }, { value: 2, label: '点赞量' }, { value: 3, label: '收藏量' }, { value: 4, label: '转发数' }, { value: 5, label: '评论数' }],
             statuslist1: [{ value: 0, label: '推荐文章' }, { value: 1, label: '一级精华帖' }, { value: 2, label: '二级精华帖' }, { value: 3, label: '三级精华帖' }],
             statuslist2: [{ value: 0, label: '待审核' }, { value: 1, label: '审核通过' }, { value: 2, label: '审核驳回' }],
@@ -205,6 +254,17 @@ export default {
                 userId: '',
                 pageNum: 1,
                 pageSize: 10
+            },
+            form: {
+                name: '',
+                name1: '',
+                region: '',
+                date1: '',
+                date2: '',
+                delivery: false,
+                type: [],
+                resource: '',
+                desc: ''
             }
         }
     },
@@ -242,7 +302,9 @@ export default {
                 that.tabledata = response.rows
             })
         },
-
+        onSubmit() {
+            console.log('submit!');
+        },
         handleSizeChange(val) {
             this.queryParams.pageNum = 1
             this.queryParams.pageSize = val
@@ -265,49 +327,58 @@ export default {
 
     width: 100%;
 }
-.topicinfo{
+
+.topicinfo {
     padding: 0px 20px;
-    .t4{
+
+    .t4 {
         height: 54px;
         font-weight: 500;
-font-size: 14px;
-color: #333333;
-display: block;
-line-height: 54px;
+        font-size: 14px;
+        color: #333333;
+        display: block;
+        line-height: 54px;
     }
-    .t3{
-        background: #FAFAFA;
-border-radius: 4px 4px 4px 4px;
-padding: 20px;box-sizing: border-box;
-        .t5{
-display: flex;
-margin-bottom: 14px;
-.t1{
-    font-weight: 500;
-font-size: 14px;
-color: #7E7E7E;
-}
-.t2{
-    flex: 1;
-    font-weight: 500;
-font-size: 14px;
-color: #333333;
-.t10{
-    display: flex;
-            padding-left: 15px;
 
-            img {
-                width: 30px;
-                height: 30px;
-                margin-left: -15px;
-                border-radius: 15px;
-                border: 2px solid #ffffff;
+    .t3 {
+        background: #FAFAFA;
+        border-radius: 4px 4px 4px 4px;
+        padding: 20px;
+        box-sizing: border-box;
+
+        .t5 {
+            display: flex;
+            margin-bottom: 14px;
+
+            .t1 {
+                font-weight: 500;
+                font-size: 14px;
+                color: #7E7E7E;
             }
-}
-}
+
+            .t2 {
+                flex: 1;
+                font-weight: 500;
+                font-size: 14px;
+                color: #333333;
+
+                .t10 {
+                    display: flex;
+                    padding-left: 15px;
+
+                    img {
+                        width: 30px;
+                        height: 30px;
+                        margin-left: -15px;
+                        border-radius: 15px;
+                        border: 2px solid #ffffff;
+                    }
+                }
+            }
         }
     }
 }
+
 .listboxthree {
     border: 1px solid #DDDDDD;
     background: linear-gradient(0deg, #FFFFFF 0%, #FFF9F7 100%);
@@ -655,7 +726,8 @@ color: #333333;
         margin-left: 12px;
     }
 }
-::v-deep .openarticle .el-drawer__header{
+
+::v-deep .openarticle .el-drawer__header {
     margin-bottom: 20px;
 }
 </style>
